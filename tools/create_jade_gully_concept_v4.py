@@ -219,9 +219,9 @@ def sky_panel_material(name):
     sep = nodes.new('ShaderNodeSeparateXYZ')
     ramp = nodes.new('ShaderNodeValToRGB')
     ramp.color_ramp.elements[0].position = .30
-    ramp.color_ramp.elements[0].color = (.50, .70, 1.0, 1)
+    ramp.color_ramp.elements[0].color = (.20, .38, 1.0, 1)
     ramp.color_ramp.elements[1].position = .95
-    ramp.color_ramp.elements[1].color = (.03, .12, .55, 1)
+    ramp.color_ramp.elements[1].color = (.03, .10, .85, 1)
     emission = nodes.new('ShaderNodeEmission')
     emission.inputs['Strength'].default_value = 1.0
     links.new(coord.outputs['Generated'], sep.inputs[0])
@@ -235,7 +235,7 @@ def build_palette():
     """Colours sampled by eye from the approved painting (sRGB-ish linear)."""
     return {
         # V6 colours re-sampled against the painting's measured class means.
-        'grass': checker('grass checker (painting top)', (.07, .34, .004), (.22, .56, .006), 4.0),
+        'grass': checker('grass checker (painting top)', (.11, .43, .0), (.30, .66, .0), 4.0),
         'grass_dark': checker('grass checker arch shade', (.03, .26, .02), (.10, .40, .03), 3.0),
         'cliff': checker('ochre/brown checker cliff', (.66, .16, .018), (.24, .06, .01), 4.0),
         'underside': flat('floating island rock underside', (.28, .14, .06), .95),
@@ -263,7 +263,7 @@ def build_palette():
         'hud_violet': hud_material('legend alternate', (.65, .25, 1.0)),
         'hud_green': hud_material('legend island top', (.10, .55, .05)),
         'hud_brown': hud_material('legend island side', (.55, .22, .04)),
-        'abyss': flat('blue void under the clouds', (.02, .10, .55), 1.0, emission=.9),
+        'abyss': flat('blue void under the clouds', (.07, .20, .85), 1.0, emission=1.1),
         'bark': flat('giant tree bark', (.16, .08, .03), .9),
         # V6: the painted giant-tree crown and back forest are deep green.
         'canopy': leafy('tree canopy', (.008, .07, .012), (.035, .20, .02), .45),
@@ -298,7 +298,7 @@ def build_palette():
     }
 
 
-HAZE_RGB = (.42, .58, .95)      # painted aerial-perspective blue
+HAZE_RGB = (.22, .40, .98)      # painted aerial-perspective blue
 HAZE_NEAR, HAZE_FAR, HAZE_MAX = 420.0, 950.0, .42
 
 
@@ -1472,9 +1472,9 @@ def setup_world(data):
     sep = nodes.new('ShaderNodeSeparateXYZ')
     ramp = nodes.new('ShaderNodeValToRGB')
     ramp.color_ramp.elements[0].position = 0.0
-    ramp.color_ramp.elements[0].color = (.50, .70, 1.0, 1)
+    ramp.color_ramp.elements[0].color = (.20, .38, 1.0, 1)
     ramp.color_ramp.elements[1].position = .45
-    ramp.color_ramp.elements[1].color = (.03, .12, .55, 1)
+    ramp.color_ramp.elements[1].color = (.03, .10, .85, 1)
     links.new(coord.outputs['Generated'], sep.inputs[0])
     links.new(sep.outputs['Z'], ramp.inputs['Fac'])
     links.new(ramp.outputs['Color'], bg.inputs['Color'])

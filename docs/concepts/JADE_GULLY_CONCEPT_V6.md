@@ -3,8 +3,8 @@
 **Status:** V6 makes "match the painting 1:1" measurable and moves the Blender
 concept closer to the approved painting
 [`jade-gully-act1-concept.png`](jade-gully-act1-concept.png). It then builds
-**Entry Hills only** on Saturn. The keypoint gate passes. The layout and colour
-gates **do not pass yet**. The Saturn slice passes all four Ymir cases (run 7,
+**Entry Hills only** on Saturn. The keypoint and colour gates pass. The two layout
+gates (IoU, dominant agreement) **do not pass yet**. The Saturn slice passes all four Ymir cases (run 7,
 status `pass`, emulator only). Mednafen and real hardware have **not** been run.
 The SONIC X-TREME logo and characters are not reproduced.
 
@@ -66,11 +66,14 @@ width, and the gate is ≤1.5.
 | V6 first quick | 0.298 | 0.371 | 2.04 (incl. arch_pool) |
 | iteration d | 0.313 | 0.418 | 0.63 |
 | iteration j (dark far jungle) | 0.330 | 0.426 | 0.63 |
-| **full build** | **0.330** | **0.425** | **0.63** |
+| full build (first) | 0.330 | 0.425 | 0.63 |
+| **colour pass (saturated grass, sky, void, haze)** | **0.337** | **0.449** | **0.63** |
 
-Full-build ΔE per class:
-- Within the 12 gate: jungle 3.7, cliff 7.0, white 7.2, gold 7.5, dark 7.5.
-- Fail the gate: blue 12.1, grass 15.3.
+Full-build ΔE per class after the colour pass: jungle 2.7, dark 4.9, white 6.0,
+cliff 7.0, gold 7.5, grass 8.1, blue 10.7 — all within the 12 gate (before it:
+blue 12.1, grass 15.3). The pass brightened and yellowed the grass checker, deepened
+the sky ramp and void emission, and made the aerial haze a saturated blue,
+after measuring the painting/render Lab means per class and per screen band.
 
 The render still has too much grass (29% of pixels against 20% in the
 painting) and too little jungle (10% against 14%).
@@ -82,7 +85,7 @@ painting) and too little jungle (10% against 14%).
 | Keypoints | ≤1.5% | **pass** |
 | Area-weighted IoU | ≥0.6 | **fail** |
 | Dominant-class agreement | ≥0.65 | **fail** |
-| Class ΔE | ≤12 | **fail** |
+| Class ΔE | ≤12 | **pass** |
 
 Calibration of the IoU gate:
 
@@ -106,7 +109,7 @@ Whether to recalibrate it is the owner's decision.
 - `concept-v6-score.json`
 - the `.blend` file
 
-It takes 5 min 59 s wall time on Blender 5.2.2 LTS (hash d13f752e3b9c) on the
+The colour-pass build took 5 min 34 s wall time (first build 5 min 59 s) on Blender 5.2.2 LTS (hash d13f752e3b9c) on the
 Mac.
 
 ## M5 — Saturn Entry Hills vertical slice

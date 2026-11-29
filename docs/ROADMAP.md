@@ -129,7 +129,7 @@ The v1–v3 Blender concept used region names and a +Y strip layout that are not
 
 **Blender concept:**
 - Area-weighted class IoU rose from 0.285 to 0.330, dominant agreement from 0.333 to 0.425, and keypoint RMS fell from 8.11% to 0.63% of width. Measured with Blender 5.2.2 LTS, full build 5 min 59 s.
-- Only the keypoint gate passes. IoU (gate 0.6), agreement (gate 0.65) and ΔE (blue 12.1, grass 15.3 against a gate of 12) fail. The gates were not relaxed.
+- After a measured colour pass (IoU 0.337, agreement 0.449), the keypoint and colour gates pass (every class ΔE ≤12; blue 10.7, grass 8.1). Layout IoU (gate 0.6) and agreement (gate 0.65) still fail. The gates were not relaxed.
 
 **Saturn:** `XTREME_STAGE_LAYOUT=entry_hills` builds only Entry Hills:
 - 348 of 448 render triangles.
