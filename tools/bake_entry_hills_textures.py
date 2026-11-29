@@ -1,0 +1,210 @@
+#!/usr/bin/env python3
+"""Bake ORIGINAL Entry Hills 64x64 VDP1 indexed8 textures from the V6 palette.
+
+M5 of the V6 painting match. The colours are the class means measured on the
+approved painting by tools/score_jade_concept.py (no pixels are copied from
+the painting or from any third-party texture); patterns are deterministic
+integer noise written here. Output has the same symbols as
+tools/bake_stage_textures.py (stage_palette / stage_fallback_rgb /
+stage_pixels[8][4096]) so src/stage_textures.c uploads it unchanged:
+8 x 4096 = 32,768 bytes of VDP1 VRAM and one 256-entry CRAM bank.
+
+Each Saturn face shows the WHOLE 64x64 texture (no UVs), and the stage baker
+triangulates quads, so textures carry no borders or cell grids: the painted
+checker is produced by alternating grass A / grass B materials per terrain
+cell in tools/create_jade_entry_hills.py.
+
+  python3 tools/bake_entry_hills_textures.py OUT.h [--preview DIR]
+"""
+import argparse
+import struct
+import zlib
+from pathlib import Path
+
+SIZE = 64
+COLORS_PER_TEXTURE = 31
+# Slot order is the stage baker's colour index (tools/bake_greybox.py PALETTE).
+# (name, base sRGB, shade sRGB, highlight sRGB, pattern)
+TEXTURES = (
+    ('grass_a', (112, 184, 44), (92, 160, 34), (150, 214, 70), 'blades'),
+    ('bark_thatch', (176, 122, 52), (128, 84, 36), (222, 178, 84), 'fibre'),
+    ('cliff_a', (196, 104, 46), (160, 82, 36), (232, 140, 72), 'strata'),
+    ('leaves', (26, 84, 40), (14, 56, 26), (56, 120, 50), 'leaves'),
+    ('cliff_b', (124, 64, 30), (96, 48, 22), (156, 86, 42), 'strata'),
+    ('water', (70, 118, 214), (44, 86, 186), (190, 220, 252), 'ripples'),
+    ('grass_b', (74, 146, 30), (58, 124, 22), (104, 174, 48), 'blades'),
+    ('soil', (66, 44, 30), (46, 30, 22), (92, 64, 40), 'strata'),
+)
+
+
+def _hash(x, y, seed):
+    h = (x * 374761393 + y * 668265263 + seed * 2246822519) & 0xffffffff
+    h = ((h ^ (h >> 13)) * 1274126177) & 0xffffffff
+    return (h ^ (h >> 16)) & 0xffff
+
+
+def _value_noise(x, y, cell, seed):
+    """Tileable bilinear value noise in [0, 65535] (period SIZE)."""
+    n = SIZE // cell
+    gx, gy = x // cell, y // cell
+    fx, fy = x % cell, y % cell
+    a = _hash(gx % n, gy % n, seed)
+    b = _hash((gx + 1) % n, gy % n, seed)
+    c = _hash(gx % n, (gy + 1) % n, seed)
+    d = _hash((gx + 1) % n, (gy + 1) % n, seed)
+    top = a * (cell - fx) + b * fx
+    bot = c * (cell - fx) + d * fx
+    return (top * (cell - fy) + bot * fy) // (cell * cell)
+
+
+def _mix(c0, c1, t):
+    """t in [0, 256]."""
+    return tuple((p * (256 - t) + q * t + 128) >> 8 for p, q in zip(c0, c1))
+
+
+def texture_rgb(index):
+    name, base, shade, light, pattern = TEXTURES[index]
+    out = []
+    for y in range(SIZE):
+        for x in range(SIZE):
+            n = (_value_noise(x, y, 16, index) * 5 + _value_noise(x, y, 4, index + 40) * 3) >> 11
+            # n in [0, 255]: broad painterly mottling.
+            c = _mix(shade, base, min(256, 64 + n))
+            h = _hash(x, y, index + 99)
+            if pattern == 'blades':
+                # Short vertical light/dark blade strokes.
+                if h % 23 == 0 or _hash(x, y - 1, index + 99) % 23 == 0:
+                    c = light
+                elif h % 31 == 0:
+                    c = shade
+            elif pattern == 'strata':
+                band = (y + (_value_noise(x, 0, 16, index + 7) >> 13)) % 16
+                if band in (0, 1):
+                    c = _mix(c, shade, 200)
+                elif band == 8:
+                    c = _mix(c, light, 120)
+            elif pattern == 'leaves':
+                if (x * 3 + y * 5 + (h & 7)) % 11 == 0:
+                    c = light
+                elif h % 5 == 0:
+                    c = shade
+            elif pattern == 'fibre':
+                if (x + (h & 3)) % 6 == 0:
+                    c = shade
+                elif (x + y // 3) % 9 == 0:
+                    c = light
+            elif pattern == 'ripples':
+                wave = (y * 4 + (_value_noise(x, y, 16, index + 3) >> 11)) % 64
+                if wave < 3:
+                    c = _mix(c, light, 170)
+                elif 18 <= wave < 22:
+                    c = _mix(c, shade, 160)
+            out.append(c)
+    return name, out
+
+
+def _quantize(pixels):
+    """Deterministic: keep up to 31 most frequent RGB555 colours, then map."""
+    def to555(c):
+        return tuple(v >> 3 for v in c)
+    q = [to555(c) for c in pixels]
+    freq = {}
+    for c in q:
+        freq[c] = freq.get(c, 0) + 1
+    chosen = sorted(freq, key=lambda c: (-freq[c], c))[:COLORS_PER_TEXTURE]
+    cache = {}
+
+    def nearest(c):
+        if c not in cache:
+            cache[c] = min(range(len(chosen)), key=lambda i: (
+                sum((c[k] - chosen[i][k]) ** 2 for k in range(3)), i))
+        return cache[c]
+    return chosen, [nearest(c) + 1 for c in q]
+
+
+def rgb555(c5):
+    r, g, b = c5
+    return 0x8000 | (b << 10) | (g << 5) | r
+
+
+def build():
+    palette = [0x8000] * 256
+    pixels, fallback, summary, rgb = [], [], [], []
+    for i in range(len(TEXTURES)):
+        name, px = texture_rgb(i)
+        colours, slots = _quantize(px)
+        if len(set(slots)) < 4:
+            raise ValueError(f'texture {name} lacks detail')
+        for j, c in enumerate(colours):
+            palette[i * 32 + 1 + j] = rgb555(c)
+        pixels.append([i * 32 + s for s in slots])
+        fallback.append(rgb555(colours[0]))
+        rgb.append([tuple(v << 3 for v in colours[s - 1]) for s in slots])
+        summary.append((name, len(set(slots))))
+    return palette, pixels, fallback, summary, rgb
+
+
+def _arr(values, wrap, width):
+    return '\n'.join('    ' + ', '.join(f'0x{v:0{width}X}u' for v in values[j:j + wrap]) + ','
+                     for j in range(0, len(values), wrap))
+
+
+def emit(palette, pixels, fallback):
+    lines = [
+        '/* AUTOGENERATED by tools/bake_entry_hills_textures.py: ORIGINAL procedural',
+        ' * Entry Hills textures in the V6 painting-measured palette. Not copied art.',
+        ' * Eight 64x64 indexed8 patterns / one 256-entry RGB555 palette bank. */',
+        '#ifndef XTREME_GENERATED_STAGE_TEXTURE_DATA_H',
+        '#define XTREME_GENERATED_STAGE_TEXTURE_DATA_H',
+        'static const uint16_t stage_palette[256] = {', _arr(palette, 8, 4), '};',
+        'static const uint16_t stage_fallback_rgb[8] = {', _arr(fallback, 8, 4), '};',
+        'static const uint8_t stage_pixels[8][4096] = {',
+    ]
+    for (name, *_), values in zip(TEXTURES, pixels):
+        lines += [f'  {{ /* {name} */', _arr(values, 16, 2), '  },']
+    lines += ['};', '#endif', '']
+    return '\n'.join(lines)
+
+
+def write_png(path, width, height, rgb_rows):
+    raw = b''.join(b'\x00' + bytes(v for px in row for v in px) for row in rgb_rows)
+
+    def chunk(tag, data):
+        return struct.pack('>I', len(data)) + tag + data + struct.pack('>I', zlib.crc32(tag + data) & 0xffffffff)
+    path.write_bytes(b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', width, height, 8, 2, 0, 0, 0))
+                     + chunk(b'IDAT', zlib.compress(raw, 9)) + chunk(b'IEND', b''))
+
+
+def preview(directory, rgb):
+    """Contact sheet of the quantized (RGB555) textures, 2x scale."""
+    directory.mkdir(parents=True, exist_ok=True)
+    scale, gap = 2, 4
+    w = len(rgb) * (SIZE * scale + gap)
+    rows = []
+    for y in range(SIZE * scale):
+        row = []
+        for px in rgb:
+            for x in range(SIZE * scale):
+                row.append(px[(y // scale) * SIZE + x // scale])
+            row.extend([(255, 255, 255)] * gap)
+        rows.append(row)
+    write_png(directory / 'entry-hills-textures.png', w, SIZE * scale, rows)
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('output', type=Path)
+    p.add_argument('--preview', type=Path)
+    a = p.parse_args()
+    palette, pixels, fallback, summary, rgb = build()
+    a.output.parent.mkdir(parents=True, exist_ok=True)
+    a.output.write_text(emit(palette, pixels, fallback), encoding='ascii')
+    if a.preview:
+        preview(a.preview, rgb)
+    for name, used in summary:
+        print(f'[entry-hills] {name}: {used} INDEX8 colours (original procedural)')
+    print('[entry-hills] VDP1 total: 8 x 64x64 = 32,768 bytes; one 256-colour CRAM bank')
+
+
+if __name__ == '__main__':
+    main()

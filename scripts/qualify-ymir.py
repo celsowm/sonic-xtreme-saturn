@@ -237,6 +237,11 @@ ADVENTURE_CASES=[
     ("offroad_right",180,[(65,"RIGHT",52)],[64,90,115,145,179]),
 ]
 
+ENTRY_HILLS_CASES=[
+    # Hold UP from the Entry Hills spawn (z=-7.43 m) across the checker lawn.
+    ("entry_run",200,[(65,"UP",60)],[64,100,140,199]),
+]
+
 def check_sonic_snapshot_alignment(sonic, controller):
     """Both SXAC and XTDB must represent the same COMPLETED game frame.
     The rendered Sonic world translation shares exact X/Z fixed-point
@@ -258,6 +263,9 @@ def checks(name,t):
         out.update(jump_observed=t["jumps"]>=1,landed=t["landings"]>=2 and t["grounded"]==1,no_respawn=t["respawns"]==0)
     if name=="fall_reset":out.update(respawn_observed=t["respawns"]>=2)
     if name=="curve_route":out.update(progress=t["pos_z"]<-24*65536,steered=t["pos_x"]>2*65536,no_respawn=t["respawns"]==0,grounded=t["grounded"]==1)
+    if name=="entry_run":
+        out.update(progress=t["pos_z"]<-20*65536,still_grounded=t["grounded"]==1,
+                   no_respawn=t["respawns"]==0)
     if name=="offroad_right":
         out.update(left_original_road=t["pos_x"]>12*65536,
                    still_grounded=t["grounded"]==1,
@@ -360,7 +368,8 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--probe",type=Path);p.add_argument("--bios",type=Path)
     is_adventure=os.environ.get("XTREME_STAGE_LAYOUT")=="adventure"
-    active_cases=CASES + (ADVENTURE_CASES if is_adventure else [])
+    layout=os.environ.get("XTREME_STAGE_LAYOUT","classic")
+    active_cases=CASES + (ADVENTURE_CASES if is_adventure else []) + (ENTRY_HILLS_CASES if layout=="entry_hills" else [])
     p.add_argument("--case",action="append",choices=[c[0] for c in active_cases])
     p.add_argument("--timeout",type=int,default=600)
     p.add_argument("--require-sonic",action="store_true",help="fail if private Sonic R C/H/SKA are missing")

@@ -17,6 +17,17 @@ LIMIT = Decimal(256)
 # Decorative geometry is presentation-only; its semantic groups never appear
 # in the collision mesh. Indices must match src/main.c colors[].
 PALETTE = {
+    # Entry Hills slice (XTREME_STAGE_LAYOUT=entry_hills): one texture slot
+    # per suffix, see tools/bake_entry_hills_textures.py. Listed first so no
+    # older suffix (e.g. "water") can shadow them; older layouts never use them.
+    "eh_grass_a": (0, 0),
+    "eh_bark": (1, 1),
+    "eh_cliff_a": (2, 2),
+    "eh_leaves": (3, 3),
+    "eh_cliff_b": (4, 4),
+    "eh_water": (5, 5),
+    "eh_grass_b": (6, 6),
+    "eh_soil": (7, 7),
     "main_route": (0, 3),
     "upper_route": (1, 4),
     "river_route": (0, 3),

@@ -8,6 +8,16 @@
 #ifdef XTREME_STAGE_ADVENTURE
 #include "stage_textures.h"
 #endif
+#ifdef XTREME_STAGE_ENTRY_HILLS
+#include <saturn/vdp2_layers.h>
+#include <saturn/video.h>
+/* VDP2 back-screen colour per line: the V6 painting's sky gradient (deep
+ * blue at the top to pale haze at the horizon), 224 words in VDP2 VRAM at
+ * the same table address as LibSaturn's heterogeneous_3d_bench example.
+ * The VDP1 erase is transparent so the sky shows behind the stage. */
+#define ENTRY_SKY_TABLE 0x7F800u
+static uint16_t entry_sky[224];
+#endif
 #ifdef XTREME_HAS_SONIC
 #include "sonic_actor.h"
 #endif
@@ -607,6 +617,17 @@ int main(void) {
     if(rc!=SAT_OK)return fail(rc);
     stage_prepare_bounds();
 #endif
+#ifdef XTREME_STAGE_ENTRY_HILLS
+    for (unsigned y=0;y<HEIGHT;++y) {
+        /* Painting sky: (40,86,190) at the top -> (150,184,240) at line 223. */
+        const unsigned r=5u+(13u*y)/(HEIGHT-1u);
+        const unsigned g=10u+(13u*y)/(HEIGHT-1u);
+        const unsigned b=23u+(7u*y)/(HEIGHT-1u);
+        entry_sky[y]=SAT_RGB555(r,g,b);
+    }
+    rc=sat_vdp2_back_screen_set_lines(ENTRY_SKY_TABLE,entry_sky,HEIGHT);
+    if(rc!=SAT_OK)return fail(rc);
+#endif
     for (unsigned i=0;i<STAGE_ENTITY_COUNT;++i)
         if (stage_entities[i].kind==0) xtreme_reset(&player,&stage_entities[i].pos);
     rc=sat_follow_camera3d_init(&chase,&player.feet,4,6,4);
@@ -620,7 +641,17 @@ int main(void) {
     for (;;) {
         xtreme_boot_debug.stage=7u;
         sat_pad_state_t pad = {0};
+#ifdef XTREME_STAGE_ENTRY_HILLS
+        /* sat_app_frame_begin would reset a single backdrop colour and make
+         * the VDP1 erase opaque; drive the same steps with a transparent
+         * erase so the per-line VDP2 sky stays visible. */
+        rc = sat_wait_vblank();
+        if (rc == SAT_OK) rc = sat_vdp1_set_erase_transparent();
+        if (rc == SAT_OK) rc = sat_begin_frame();
+        if (rc == SAT_OK) rc = sat_pad_poll(&pad);
+#else
         rc = sat_app_frame_begin(SAT_RGB555(10,19,27),SAT_RGB555(10,19,27),&pad);
+#endif
         if (rc != SAT_OK) return fail(rc);
         if (pad.pressed & SAT_PAD_START) {
             rc = sat_app_frame_end();

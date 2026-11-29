@@ -57,8 +57,12 @@ case "$STAGE_LAYOUT" in
         STAGE_DIR="$ROOT/build/jade-gully-adventure"
         python3 tools/validate_adventure_layout.py
         ;;
+    entry_hills)
+        STAGE_SCRIPT="tools/create_jade_entry_hills.py"
+        STAGE_DIR="$ROOT/build/jade-entry-hills"
+        ;;
     *)
-        die "unknown XTREME_STAGE_LAYOUT '$STAGE_LAYOUT' (expected classic or adventure)"
+        die "unknown XTREME_STAGE_LAYOUT '$STAGE_LAYOUT' (expected classic, adventure or entry_hills)"
         ;;
 esac
 echo "[xtreme] Building stage layout: $STAGE_LAYOUT"
@@ -78,6 +82,8 @@ cmake --fresh -S "$ROOT" -B "$ROOT/build/game" -G Ninja -DCMAKE_BUILD_TYPE=Relea
 cmake --build "$ROOT/build/game" --target xtreme_disc
 if [[ "$STAGE_LAYOUT" == "adventure" ]]; then
     python3 tools/check_adventure_bake.py "$ROOT/build/game/generated/greybox.h" "$ROOT/build/game/generated/collision.h"
+elif [[ "$STAGE_LAYOUT" == "entry_hills" ]]; then
+    python3 tools/entry_hills_slice.py --check-bake "$ROOT/build/game/generated/greybox.h" "$ROOT/build/game/generated/collision.h"
 fi
 CUE="$ROOT/build/game/disc/xtreme.cue"
 [[ -f "$CUE" ]] || die "disc missing"
