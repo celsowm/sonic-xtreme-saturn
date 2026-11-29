@@ -179,7 +179,7 @@ Visible issues:
 - Cliff strata stretch on large quads.
 - Painter-order overlap at terrace edges.
 
-**Not done:** Mednafen measurements (the build boots and runs in Mednafen 1.32 for play; no
+**Not done:** Mednafen measurements (the build was launched in Mednafen 1.32.1 for the owner to play; boot not confirmed, no
 timings recorded), physical Saturn, VDP2 cloud and far-jungle layers, distance fade, ring collection, hills
 (dropped for budget), and anything beyond Entry Hills.
 
