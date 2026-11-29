@@ -727,6 +727,13 @@ int main(void) {
      * 6 -> 20/s with late swaps, 2 -> 30/s). Needs LibSaturn 3856ee4f+. */
     rc=sat_render3d_set_offscreen_scale(XTREME_OFFSCREEN_SCALE);
     if(rc!=SAT_OK)return fail(rc);
+    /* Steady 30 Hz without a blocking VBlank wait: the CPU builds the next
+     * list while the VDP1 draws, the library paces swaps to every second
+     * field and latches VDP2 layers in each swap's VBlank (LibSaturn
+     * sat_vdp1_set_min_swap_fields / set_swap_commits_vdp2). */
+    rc=sat_vdp1_set_min_swap_fields(2u);
+    if(rc==SAT_OK)rc=sat_vdp1_set_swap_commits_vdp2(1u);
+    if(rc!=SAT_OK)return fail(rc);
 #endif
     stage_prepare_bounds();
 #endif
@@ -759,10 +766,10 @@ int main(void) {
         /* sat_app_frame_begin would reset a single backdrop colour and make
          * the VDP1 erase opaque; drive the same steps with a transparent
          * erase so the per-line VDP2 sky stays visible. */
-        rc = sat_wait_vblank();
-        /* Latch last frame's NBG0 scroll and the priority/colour-calc shadow. */
-        if (rc == SAT_OK) rc = sat_vdp2_layers_commit();
-        if (rc == SAT_OK) rc = sat_vdp1_set_erase_transparent();
+        /* No VBlank wait: in ON_SUBMIT mode sat_end_frame waits for the
+         * previous list's swap, so the CPU builds this frame while the VDP1
+         * still draws the last one (as the sm64sd-saturn castle does). */
+        rc = sat_vdp1_set_erase_transparent();
         if (rc == SAT_OK) rc = sat_begin_frame();
         if (rc == SAT_OK) rc = sat_pad_poll(&pad);
 #else
@@ -854,10 +861,6 @@ int main(void) {
         if (rc != SAT_OK) return fail(rc);
         rc=draw_player();
         if (rc!=SAT_OK) return fail(rc);
-#ifdef XTREME_STAGE_ENTRY_HILLS
-        rc=xtreme_entry_backdrop_follow(&camera,HEIGHT);
-        if (rc!=SAT_OK) return fail(rc);
-#endif
         const uint32_t flush_start=sat_time_ms();
         xtreme_debug.scene_ms=flush_start-scene_start;
 #ifdef XTREME_STAGE_ADVENTURE
@@ -893,6 +896,14 @@ int main(void) {
         if(sat_vdp1_command_stats(&post)==SAT_OK&&pre_ok&&post.used>=pre.used)
             xtreme_debug.hud_used=post.used-pre.used;
         xtreme_debug.hud_ms=sat_time_ms()-hud_start;
+#ifdef XTREME_STAGE_ENTRY_HILLS
+        /* The library commits VDP2 layers in each list's swap VBlank. Once the
+         * previous list's swap is asked for, this frame's NBG0 scroll/window
+         * may go into the shadow: it then appears with this list's sprites. */
+        rc = sat_vdp1_wait_swap_requested();
+        if (rc == SAT_OK) rc = xtreme_entry_backdrop_follow(&camera,HEIGHT);
+        if (rc != SAT_OK) return fail(rc);
+#endif
         rc = sat_app_frame_end();
         if (rc != SAT_OK) return fail(rc);
         ++xtreme_frames;
