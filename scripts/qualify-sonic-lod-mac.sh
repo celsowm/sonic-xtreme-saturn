@@ -96,4 +96,4 @@ PY
 export XTREME_SONIC_DIR="$OUT"
 echo "[sonic-lod] Building tracked LOD candidate (source GLB untouched)."
 echo "[sonic-lod] LOD output is in tracked assets/sonic-r/lod-$TRIS; commit generated C/H/SKA after validation."
-python3 scripts/qualify-ymir.py --require-sonic --case idle
+python3 scripts/qualify-ymir.py --require-sonic --no-publish --case idle

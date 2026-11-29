@@ -1,0 +1,27 @@
+[sonic-lod] Trying texture-scale=0.25, max-face=96x96
+import_model: error: Face (material 'sonic_add_signed', OBJ line 4) needs 24x112 but the limit is 96x96; raise --max-texture-width/height (hardware max 504x255) or lower --texture-scale
+[sonic-lod] Texture resolution/budget gate; trying a lower scale
+[sonic-lod] Trying texture-scale=0.1875, max-face=96x96
+import_model: error: Face (material 'sonic_add_signed', OBJ line 10) needs 144x168 but the limit is 96x96; raise --max-texture-width/height (hardware max 504x255) or lower --texture-scale
+[sonic-lod] Texture resolution/budget gate; trying a lower scale
+[sonic-lod] Trying texture-scale=0.125, max-face=96x96
+import_model: error: Face (material 'sonic_add_signed', OBJ line 10) needs 96x112 but the limit is 96x96; raise --max-texture-width/height (hardware max 504x255) or lower --texture-scale
+[sonic-lod] Texture resolution/budget gate; trying a lower scale
+[sonic-lod] Trying texture-scale=0.09375, max-face=96x96
+SKELETON: joints=11
+SKIN: vertices=155 rigid=155 blend=0 pos_shift=14
+CLIPS: count=8
+  clip idle: 11 frames @ 30 fps [LOOP]
+  clip jump: 6 frames @ 30 fps [ONESHOT]
+  clip turn_left: 5 frames @ 30 fps [ONESHOT]
+  clip turn_right: 5 frames @ 30 fps [ONESHOT]
+  clip brake: 5 frames @ 30 fps [ONESHOT]
+  clip landing: 5 frames @ 30 fps [ONESHOT]
+  clip falling: 2 frames @ 30 fps [LOOP]
+  clip highspeed: 2 frames @ 30 fps [LOOP]
+ROM: skeleton=396B  skin=1240B  clips=9020B  indices=1752B  total=12408B
+DEFORM BUFFER: 1860 bytes (155 x vec3, runtime only)
+VERIFY: rest_error=0.0001  max_error=0.0025
+TEXTURES: count=208 bytes=87208
+OK: /Users/celso/dev/sonic-xtreme-saturn/assets/sonic-r/lod-220/sonic.h + /Users/celso/dev/sonic-xtreme-saturn/assets/sonic-r/lod-220/sonic.c
+[sonic-lod] Texture bake succeeded at scale=0.09375

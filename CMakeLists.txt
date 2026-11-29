@@ -67,7 +67,7 @@ endif()
 # The requested Sonic R source and generated LOD are ordinary tracked
 # repository assets, not dependencies on an individual Mac's private folder.
 # Alternate LODs may be selected explicitly for performance comparisons.
-set(XTREME_SONIC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/assets/sonic-r/lod-160"
+set(XTREME_SONIC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/assets/sonic-r/lod-220"
     CACHE PATH "Generated Sonic R C/H directory (versioned in this repository)")
 set(XTREME_SONIC_SOURCE "${CMAKE_CURRENT_SOURCE_DIR}/assets/sonic-r/source/sonic.glb")
 if(EXISTS "${XTREME_SONIC_DIR}/sonic.c" AND EXISTS "${XTREME_SONIC_DIR}/sonic.h")
