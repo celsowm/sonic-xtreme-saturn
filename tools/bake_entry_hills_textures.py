@@ -73,11 +73,18 @@ def texture_rgb(index):
             c = _mix(shade, base, min(256, 64 + n))
             h = _hash(x, y, index + 99)
             if pattern == 'blades':
-                # Short vertical light/dark blade strokes.
-                if h % 23 == 0 or _hash(x, y - 1, index + 99) % 23 == 0:
-                    c = light
-                elif h % 31 == 0:
-                    c = shade
+                # Coherent blade strokes on an 8 px lattice: each cell may hold
+                # one 2 px wide, slanted 5 px stroke (light) with a dark twin.
+                # Single random dots read as speckle at Saturn scale.
+                cx, cy = x // 8, y // 8
+                hc = _hash(cx, cy, index + 77)
+                if hc % 3 == 0:
+                    bx, by = 1 + (hc >> 4) % 5, 1 + (hc >> 8) % 2
+                    lx, ly = x % 8 - bx - (y % 8) // 3, y % 8 - by
+                    if 0 <= ly < 5 and lx in (0, 1):
+                        c = light
+                    elif 0 <= ly < 5 and lx == 2 and hc % 2 == 0:
+                        c = shade
             elif pattern == 'strata':
                 band = (y + (_value_noise(x, 0, 16, index + 7) >> 13)) % 16
                 if band in (0, 1):
