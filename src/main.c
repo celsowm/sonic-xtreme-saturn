@@ -279,7 +279,7 @@ static const uint16_t colors[] = {
 static const uint16_t marker_colors[] = {
     SAT_RGB555(4,12,31), SAT_RGB555(31,26,2), SAT_RGB555(31,4,4),
     SAT_RGB555(3,25,28), SAT_RGB555(22,5,20), SAT_RGB555(31,31,31),
-    SAT_RGB555(13,20,31), SAT_RGB555(18,18,18), SAT_RGB555(5,20,5)
+    SAT_RGB555(13,20,31), SAT_RGB555(18,18,18)
 };
 
 static sat_vec3_t vec(int x, int y, int z) {
@@ -454,7 +454,7 @@ static sat_result_t draw_stage(void) {
             continue;
         }
 #ifdef XTREME_STAGE_ENTRY_HILLS
-        if(e->kind==8u) {
+        if(e->kind==7u) {   /* toolkit "prop": the palm sprite in Entry Hills */
             rc=draw_palm(&p);
             if(rc!=SAT_OK)return rc;
             continue;

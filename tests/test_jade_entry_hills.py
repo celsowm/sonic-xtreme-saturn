@@ -52,9 +52,10 @@ class Slice(unittest.TestCase):
 
     def test_palms_are_sprites_not_meshes(self):
         self.assertFalse(any('palm' in m.name for m in self.meshes))
-        self.assertEqual(sum(e['kind'] == 'palm' for e in self.ents), len(eh.PALMS))
-        self.assertIn('palm', baker.KINDS)
-        self.assertEqual(baker.KINDS.index('palm'), 8)    # src/main.c kind 8u
+        props = [e for e in self.ents if e['kind'] == 'prop']
+        self.assertEqual(len(props), len(eh.PALMS))
+        self.assertTrue(all(e['id'].startswith('palm_') for e in props))
+        self.assertEqual(baker.KINDS.index('prop'), 7)    # src/main.c kind 7u
 
     def test_checker_alternates(self):
         names = [m.name for m in self.meshes]
@@ -66,7 +67,7 @@ class Slice(unittest.TestCase):
         terraces = [t for t in data['terraces'] if t.get('region') == eh.REGION]
         slopes = [s for s in data['slopes'] if s['region'] == eh.REGION]
         for e in self.ents:
-            if e['kind'] in ('player_spawn', 'goal', 'ring', 'palm'):
+            if e['kind'] in ('player_spawn', 'goal', 'ring', 'prop'):
                 x, y, z = e['position']
                 top = eh.surface_height(terraces, x, y, slopes)
                 self.assertIsNotNone(top, e['id'])

@@ -209,9 +209,10 @@ def entities(data, terraces):
         z = surface_height(terraces, x, y)
         if z is None:
             raise ValueError(f'palm {k} not on a terrace')
-        out.append({'id': f'palm_{k}', 'kind': 'palm', 'position': (x, y, z)})
-    for k, p in enumerate(q for q in data['monitors'] if inside(q)):
-        out.append({'id': f'monitor_{k}', 'kind': 'prop', 'position': (p[0], p[1], p[2] + .8)})
+        # The toolkit contract has no palm kind; in this slice 'prop' == palm sprite.
+        out.append({'id': f'palm_{k}', 'kind': 'prop', 'position': (x, y, z)})
+    # Monitors are omitted: the pinned toolkit contract has no monitor kind
+    # and 'prop' is the palm sprite here (add a monitor kind upstream first).
     return [dict(e, position=tuple(round(c, 3) for c in e['position'])) for e in out]
 
 
