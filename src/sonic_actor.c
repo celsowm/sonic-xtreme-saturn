@@ -157,7 +157,7 @@ sat_result_t xtreme_sonic_init(void) {
     return SAT_OK;
 }
 
-#define AIR_GRACE_TICKS 6u
+#define AIR_GRACE_TICKS 12u   /* 0.2 s: longer than any ground-probe miss while running */
 static uint8_t air_grace=0;
 sat_result_t xtreme_sonic_tick(const xtreme_player_t* player) {
     if(!player||!actor.ready)return fail(SAT_ERR_INVALID_ARG);
@@ -174,7 +174,8 @@ sat_result_t xtreme_sonic_tick(const xtreme_player_t* player) {
     if(player->grounded)air_grace=0;
     else if(air_grace<255u)++air_grace;
     if(!player->grounded&&player->velocity.y>0)next=SONIC_JUMP;
-    else if(!player->grounded&&air_grace>=AIR_GRACE_TICKS)next=SONIC_FALLING;
+    else if(!player->grounded&&air_grace>=AIR_GRACE_TICKS&&
+            player->velocity.y<-SAT_FX16_ONE/8)next=SONIC_FALLING;
     else if(!player->grounded)next=actor.current_clip;
     else {
         const sat_fx16_t vx=player->velocity.x;
