@@ -9,6 +9,8 @@
 #include "stage_textures.h"
 #endif
 #ifdef XTREME_STAGE_ENTRY_HILLS
+#include "entry_ring.h"
+#include <saturn/render3d.h>
 #include <saturn/vdp2_layers.h>
 #include <saturn/video.h>
 /* VDP2 back-screen colour per line: the V6 painting's sky gradient (deep
@@ -39,7 +41,12 @@ static uint16_t entry_sky[224];
 #ifdef XTREME_STAGE_ADVENTURE
 /* Octagonal, untextured authored ring silhouettes replace editor diamonds.
  * Eight world quads per ring; non-ring markers remain debug-only. */
+#ifdef XTREME_STAGE_ENTRY_HILLS
+/* Rings are one sprite quad each; debug markers use two. */
+#define MARKER_FACE_RESERVE (2u * STAGE_ENTITY_COUNT)
+#else
 #define MARKER_FACE_RESERVE (8u * STAGE_ENTITY_COUNT)
+#endif
 #else
 #define MARKER_FACE_RESERVE (2u * STAGE_ENTITY_COUNT)
 #endif
@@ -312,6 +319,17 @@ static sat_result_t submit(const sat_quad3_t* q, uint16_t rgb) {
 }
 #ifdef XTREME_STAGE_ADVENTURE
 static sat_result_t draw_gold_ring(const sat_vec3_t* pos) {
+#ifdef XTREME_STAGE_ENTRY_HILLS
+    /* One camera-facing textured sprite, 1.5 m across, centred on the ring
+     * position. The chase camera keeps a fixed world heading, so its right
+     * vector is +X. */
+    const sat_scene3d_material_t* material=xtreme_entry_ring_material();
+    if(!material)return SAT_ERR_INVALID_ARG;
+    sat_quad3_t q;
+    sat_quad3_billboard(&q,pos->x,pos->z,FX(1),0,FX(3)/4,FX(3)/2);
+    for(unsigned k=0;k<4;++k)q.v[k].y+=pos->y-FX(3)/4;
+    return sat_scene_submit_quad(&scene,&q,material,0u);
+#else
     /* World-space eight-sided annulus, approximately 1.5 m high.
      * Not yet a collectible: it visualizes placement, not gameplay state. */
     static const int32_t outer_x[8]={0,34756,49152,34756,0,-34756,-49152,-34756};
@@ -328,6 +346,7 @@ static sat_result_t draw_gold_ring(const sat_vec3_t* pos) {
         if(rc!=SAT_OK)return rc;
     }
     return SAT_OK;
+#endif
 }
 #endif
 
@@ -615,6 +634,10 @@ int main(void) {
      * managed CRAM palette, before the first frame; no per-frame upload. */
     rc=xtreme_stage_textures_init();
     if(rc!=SAT_OK)return fail(rc);
+#ifdef XTREME_STAGE_ENTRY_HILLS
+    rc=xtreme_entry_ring_init();
+    if(rc!=SAT_OK)return fail(rc);
+#endif
     stage_prepare_bounds();
 #endif
 #ifdef XTREME_STAGE_ENTRY_HILLS

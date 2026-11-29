@@ -65,8 +65,7 @@ class Slice(unittest.TestCase):
                 top = eh.surface_height(terraces, x, y, slopes)
                 self.assertIsNotNone(top, e['id'])
                 self.assertGreater(z, top - 1.0, e['id'])
-        # 16 m spacing: rings cost 8 VDP1 quads each (see RING_SPACING).
-        self.assertGreaterEqual(sum(e['kind'] == 'ring' for e in self.ents), 5)
+        self.assertGreaterEqual(sum(e['kind'] == 'ring' for e in self.ents), 8)
 
     def test_entry_run_lane_is_continuous_lawn(self):
         """The Ymir entry_run case holds UP (+Y) from the spawn."""
@@ -88,6 +87,18 @@ class Textures(unittest.TestCase):
             self.assertEqual(len(px), 64 * 64)
             self.assertTrue(all(i * 32 < p <= i * 32 + 31 for p in px))
         self.assertTrue(all(used >= 4 for _, used in summary))
+
+    def test_ring_sprite_is_transparent_outside_and_in_hole(self):
+        px = tex.ring_pixels()
+        self.assertEqual(len(px), 32 * 32)
+        self.assertEqual(px[0], 0)                       # corner
+        self.assertEqual(px[16 * 32 + 16], 0)            # hole
+        self.assertGreaterEqual(px[16 * 32 + 3], tex.RING_FIRST_SLOT)   # annulus
+        self.assertTrue(all(p == 0 or tex.RING_FIRST_SLOT <= p <= 31 for p in px))
+        palette = tex.build()[0]
+        band = tex.RING_BAND * 32
+        self.assertTrue(all(palette[band + tex.RING_FIRST_SLOT + k] & 0x8000
+                            for k in range(len(tex.RING_COLOURS))))
 
     def test_deterministic_header(self):
         a = tex.emit(*tex.build()[:3])

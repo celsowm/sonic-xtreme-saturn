@@ -26,13 +26,15 @@ if(XTREME_STAGE_LAYOUT STREQUAL "entry_hills")
     # procedural indexed8 textures in the painting palette, VDP2 sky lines.
     target_compile_definitions(xtreme PRIVATE XTREME_STAGE_ADVENTURE=1 XTREME_STAGE_ENTRY_HILLS=1)
     set(STAGE_TEXTURE_HEADER "${CMAKE_CURRENT_BINARY_DIR}/generated/stage_texture_data.h")
-    add_custom_command(OUTPUT "${STAGE_TEXTURE_HEADER}"
+    set(ENTRY_RING_HEADER "${CMAKE_CURRENT_BINARY_DIR}/generated/entry_ring_data.h")
+    add_custom_command(OUTPUT "${STAGE_TEXTURE_HEADER}" "${ENTRY_RING_HEADER}"
         COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tools/bake_entry_hills_textures.py"
-            "${STAGE_TEXTURE_HEADER}"
+            "${STAGE_TEXTURE_HEADER}" --ring-output "${ENTRY_RING_HEADER}"
         DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/tools/bake_entry_hills_textures.py"
         COMMENT "Baking original Entry Hills indexed8 textures (V6 palette)"
         VERBATIM)
-    target_sources(xtreme PRIVATE src/stage_textures.c "${STAGE_TEXTURE_HEADER}")
+    target_sources(xtreme PRIVATE src/stage_textures.c src/entry_ring.c
+        "${STAGE_TEXTURE_HEADER}" "${ENTRY_RING_HEADER}")
 elseif(XTREME_STAGE_LAYOUT STREQUAL "adventure")
     target_compile_definitions(xtreme PRIVATE XTREME_STAGE_ADVENTURE=1)
     # Real Kenney CC0 art is committed as PNGs. Generate just the SH-2 native
