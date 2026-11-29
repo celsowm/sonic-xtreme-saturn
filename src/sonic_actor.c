@@ -34,7 +34,7 @@ enum {
     SONIC_LANDING, SONIC_BRAKE, SONIC_LEFT, SONIC_RIGHT
 };
 static const sat_skeleton_clip_t* const clips[] = {
-    &sonic_clip_idle, &sonic_clip_highspeed, &sonic_clip_jump,
+    &sonic_clip_still, &sonic_clip_highspeed, &sonic_clip_jump,
     &sonic_clip_falling, &sonic_clip_landing, &sonic_clip_brake,
     &sonic_clip_turn_left, &sonic_clip_turn_right
 };
@@ -116,7 +116,7 @@ sat_result_t xtreme_sonic_init(void) {
     if(rc!=SAT_OK)return fail(rc);
     rc=sat_skeleton_rest_pose(&sonic_skeleton,actor.pose,SONIC_MAX_JOINTS);
     if(rc!=SAT_OK)return fail(rc);
-    rc=sat_skel_clip_player_init(&actor.animation,&sonic_clip_idle);
+    rc=sat_skel_clip_player_init(&actor.animation,&sonic_clip_still);
     if(rc!=SAT_OK)return fail(rc);
     sonic_debug_live.init_stage=4u;
     rc=sat_mesh_init(&actor.mesh,actor.vertices,SONIC_VERTEX_COUNT,

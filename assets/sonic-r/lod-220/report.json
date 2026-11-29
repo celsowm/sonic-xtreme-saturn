@@ -1,25 +1,25 @@
 {
   "compression": {
-    "constant_channel_bytes": 8932,
+    "constant_channel_bytes": 23532,
     "constant_channel_integer_pose_error": 0,
-    "host_constant_decode_us_per_pose": 1.4584977634513052,
-    "host_native_decode_us_per_pose": 1.66560721481801,
+    "host_constant_decode_us_per_pose": 1.3845210560248233,
+    "host_native_decode_us_per_pose": 1.522136699350085,
     "max_translation_error": 1.52587890625e-05,
-    "native_pose_bytes": 9020,
+    "native_pose_bytes": 29920,
     "reason": "No per-frame decompression; each resident clip supports arbitrary time sampling.",
     "selected": "native random-access poses",
-    "translation_q16_bytes": 6314
+    "translation_q16_bytes": 20944
   },
   "skin": {
     "blend": 0,
-    "clip_bytes": 9020,
+    "clip_bytes": 29920,
     "deformed_vertex_bytes": 1860,
     "joints": 11,
     "pos_shift": 14,
     "rigid": 155,
     "skeleton_bytes": 396,
     "skin_bytes": 1240,
-    "total_rom_bytes": 12408,
+    "total_rom_bytes": 33308,
     "triangles": 219,
     "vertices": 155
   },
@@ -33,13 +33,13 @@
       "animated_bounds_fx": [
         [
           -107424,
-          -90438,
+          -89930,
           -71176
         ],
         [
           95734,
           160621,
-          70640
+          82614
         ]
       ],
       "command_capacity": 2048,
