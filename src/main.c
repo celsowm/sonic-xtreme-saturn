@@ -32,6 +32,7 @@ static uint16_t entry_sky[224];
 #include "debug_clock.h"
 #include <saturn/time.h>
 #include <saturn/follow_camera3d.h>
+#include <saturn/math3d.h>
 #include <saturn/hud.h>
 #include <saturn/fmt.h>
 #include <saturn/vdp1.h>
@@ -228,6 +229,16 @@ static int ground_query(void* ctx,const sat_vec3_t* origin,sat_fx16_t length,
     debug_vec(xtreme_debug.ray_normal,normal);
     return 1;
 }
+#ifdef XTREME_STAGE_ENTRY_HILLS
+/* SM64 manual camera: L/R turn it (2 degrees a tick); the D-pad is relative
+ * to where it points, as in sm64sd-saturn. 0 puts the camera behind Sonic's
+ * spawn heading (-Z), at +Z looking toward -Z. */
+static int eh_yaw=0;
+static void eh_turn_camera(const sat_pad_state_t* pad) {
+    if(pad->held&SAT_PAD_L)eh_yaw=(eh_yaw+358)%360;
+    if(pad->held&SAT_PAD_R)eh_yaw=(eh_yaw+2)%360;
+}
+#endif
 static sat_result_t chase_step(void) {
 #ifdef XTREME_STAGE_ADVENTURE
     /* Sonic Adventure-inspired chase: close to the actor, show the ground
@@ -235,25 +246,14 @@ static sat_result_t chase_step(void) {
     const sat_vec3_t eye={0,FX(7)/2,FX(7)};
     const sat_vec3_t target={player.velocity.x*3,FX(1),-FX(3)+player.velocity.z*3};
 #elif defined(XTREME_STAGE_ENTRY_HILLS)
-    /* SM64-style orbit (as sm64sd-saturn castle.c camera_candidate): the
-     * camera sits behind the direction of motion, at height 30/65 of its
-     * distance, and keeps its last heading while Sonic stands still. */
-    static sat_fx16_t back_x=0,back_z=-FX(1);
-    const sat_fx16_t vx=player.velocity.x, vz=player.velocity.z;
-    const sat_fx16_t ax=vx<0?-vx:vx, az=vz<0?-vz:vz;
-    const sat_fx16_t hi=ax>az?ax:az, lo=ax>az?az:ax;
-    const sat_fx16_t speed=hi+lo*3/8;
-    if (speed>FX(.05)) {
-        /* Ease the heading toward the motion; the offset is unit length. */
-        const sat_fx16_t dx=-(sat_fx16_t)((int64_t)vx*FX(1)/speed);
-        const sat_fx16_t dz=-(sat_fx16_t)((int64_t)vz*FX(1)/speed);
-        back_x+=(dx-back_x)/8;
-        back_z+=(dz-back_z)/8;
-    }
+    /* SM64 castle camera (castle.c camera_candidate): the eye sits at
+     * distance d from the target along the camera yaw, and at height 30/65 of
+     * d above it. Yaw changes only with L/R, not with Sonic's motion. */
+    const int64_t sn=sat_sin_deg(eh_yaw*FX(1)), cs=sat_cos_deg(eh_yaw*FX(1));
     const sat_fx16_t dist=FX(10);
     const sat_fx16_t height=(sat_fx16_t)((int64_t)dist*30/65);
-    const sat_vec3_t eye={(sat_fx16_t)((int64_t)back_x*dist/FX(1)),height,(sat_fx16_t)((int64_t)back_z*dist/FX(1))};
-    const sat_vec3_t target={0,FX(1),0};
+    const sat_vec3_t eye={(sat_fx16_t)(sn*dist/FX(1)),height,(sat_fx16_t)(cs*dist/FX(1))};
+    const sat_vec3_t target={0,FX(1.5),0};
 #else
     const sat_vec3_t eye={0,FX(5),FX(10)};
     const sat_vec3_t target={player.velocity.x*4,FX(1),-FX(4)+player.velocity.z*4};
@@ -279,6 +279,15 @@ static xtreme_input_t sample_input(const sat_pad_state_t* pad) {
     xtreme_input_t in={0,0,0};
     in.x=127*(!!(pad->held&SAT_PAD_RIGHT)-!!(pad->held&SAT_PAD_LEFT));
     in.z=127*(!!(pad->held&SAT_PAD_DOWN)-!!(pad->held&SAT_PAD_UP));
+#ifdef XTREME_STAGE_ENTRY_HILLS
+    {
+        /* Camera looks along -(sin, cos); right is (cos, -sin); UP is forward. */
+        const int64_t sn=sat_sin_deg(eh_yaw*FX(1)), cs=sat_cos_deg(eh_yaw*FX(1));
+        const int64_t x=in.x, z=in.z;
+        in.x=(int16_t)((cs*x+sn*z)/FX(1));
+        in.z=(int16_t)((cs*z-sn*x)/FX(1));
+    }
+#endif
     sat_analog_state_t analog={0};
     xtreme_debug.analog_valid=0;
     if (sat_pad_analog(0,0,&analog)==SAT_OK && analog.axis_count>=2) {
@@ -286,6 +295,12 @@ static xtreme_input_t sample_input(const sat_pad_state_t* pad) {
         int x=(int)analog.x-128,z=(int)analog.y-128;
         if (x>12 || x<-12 || z>12 || z<-12) {
             in.x=(int16_t)x; in.z=(int16_t)z;
+#ifdef XTREME_STAGE_ENTRY_HILLS
+            const int64_t sn=sat_sin_deg(eh_yaw*FX(1)), cs=sat_cos_deg(eh_yaw*FX(1));
+            /* Same convention as the D-pad: x right, z down. */
+            in.x=(int16_t)((cs*x+sn*z)/FX(1));
+            in.z=(int16_t)((cs*z-sn*x)/FX(1));
+#endif
         }
     }
     xtreme_debug.input_x=in.x;xtreme_debug.input_z=in.z;
@@ -831,8 +846,15 @@ int main(void) {
                 xtreme_debug.ray_valid=0;
             }
             if (pad.pressed&(SAT_PAD_A|SAT_PAD_C)) jump_pending=1;
+#ifdef XTREME_STAGE_ENTRY_HILLS
+            /* L/R turn the camera here, so the debug pause and step are off. */
+            eh_turn_camera(&pad);
+            const int toggle=0;
+            const int step=0;
+#else
             const int toggle=(pad.pressed&SAT_PAD_L)!=0u;
             const int step=(pad.pressed&SAT_PAD_R)!=0u;
+#endif
             if(toggle)jump_pending=0;
             const unsigned ticks=xtreme_clock_frame(&sim_clock,elapsed,toggle,step,0);
             if(sim_clock.paused&&ticks)++xtreme_debug.steps;
