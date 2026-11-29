@@ -350,6 +350,17 @@ static sat_result_t draw_gold_ring(const sat_vec3_t* pos) {
 }
 #endif
 
+#ifdef XTREME_STAGE_ENTRY_HILLS
+/* The chase camera sits 7 m behind the player looking -Z: geometry more than
+ * 12 m behind the feet is off screen, so cull it before projection. */
+#define CULL_SIDE FX(50)
+#define CULL_AHEAD FX(85)
+#define CULL_BEHIND FX(12)
+#else
+#define CULL_SIDE FX(55)
+#define CULL_AHEAD FX(85)
+#define CULL_BEHIND FX(60)
+#endif
 #ifdef XTREME_STAGE_ADVENTURE
 typedef struct {
     sat_fx16_t lo_x,hi_x,lo_z,hi_z;
@@ -388,10 +399,10 @@ static int stage_quad_relevant(unsigned i) {
 #ifdef XTREME_STAGE_ADVENTURE
     if(!viewer){
         const stage_face_bounds_t* b=&stage_bounds[i];
-        if((int64_t)b->hi_x<(int64_t)player.feet.x-FX(55) ||
-           (int64_t)b->lo_x>(int64_t)player.feet.x+FX(55) ||
-           (int64_t)b->hi_z<(int64_t)player.feet.z-FX(85) ||
-           (int64_t)b->lo_z>(int64_t)player.feet.z+FX(60))
+        if((int64_t)b->hi_x<(int64_t)player.feet.x-CULL_SIDE ||
+           (int64_t)b->lo_x>(int64_t)player.feet.x+CULL_SIDE ||
+           (int64_t)b->hi_z<(int64_t)player.feet.z-CULL_AHEAD ||
+           (int64_t)b->lo_z>(int64_t)player.feet.z+CULL_BEHIND)
             return 0;
     }
 #else
@@ -422,10 +433,10 @@ static sat_result_t draw_stage(void) {
         const stage_entity_t* e = &stage_entities[i];
         const sat_vec3_t p = e->pos;
 #ifdef XTREME_STAGE_ADVENTURE
-        if(!viewer && ((int64_t)p.x<(int64_t)player.feet.x-FX(55) ||
-                        (int64_t)p.x>(int64_t)player.feet.x+FX(55) ||
-                        (int64_t)p.z<(int64_t)player.feet.z-FX(85) ||
-                        (int64_t)p.z>(int64_t)player.feet.z+FX(60))) continue;
+        if(!viewer && ((int64_t)p.x<(int64_t)player.feet.x-CULL_SIDE ||
+                        (int64_t)p.x>(int64_t)player.feet.x+CULL_SIDE ||
+                        (int64_t)p.z<(int64_t)player.feet.z-CULL_AHEAD ||
+                        (int64_t)p.z>(int64_t)player.feet.z+CULL_BEHIND)) continue;
         if(e->kind==1u) {
             rc=draw_gold_ring(&p);
             if(rc!=SAT_OK)return rc;
