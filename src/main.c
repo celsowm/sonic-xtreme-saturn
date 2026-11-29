@@ -712,6 +712,12 @@ int main(void) {
     if(rc!=SAT_OK)return fail(rc);
     rc=xtreme_entry_backdrop_init();
     if(rc!=SAT_OK)return fail(rc);
+    /* Present a VDP1 list only once it has finished drawing. The default
+     * AUTO mode swaps every field, so a slow list shows half drawn: Mednafen
+     * dropped the near ground and Sonic (drawn last) while Ymir, which does
+     * not model VDP1 draw time, looked complete. Also makes late_swaps count. */
+    rc=sat_vdp1_set_frame_mode(SAT_VDP1_FRAME_ON_SUBMIT);
+    if(rc!=SAT_OK)return fail(rc);
 #endif
     stage_prepare_bounds();
 #endif
