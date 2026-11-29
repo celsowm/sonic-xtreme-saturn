@@ -15,6 +15,10 @@
 #include <saturn/render3d.h>
 #include <saturn/vdp2_layers.h>
 #include <saturn/video.h>
+#include <saturn/render3d.h>
+#ifndef XTREME_OFFSCREEN_SCALE
+#define XTREME_OFFSCREEN_SCALE 2u
+#endif
 /* VDP2 back-screen colour per line: the V6 painting's sky gradient (deep
  * blue at the top to pale haze at the horizon), 224 words in VDP2 VRAM at
  * the same table address as LibSaturn's heterogeneous_3d_bench example.
@@ -717,6 +721,11 @@ int main(void) {
      * dropped the near ground and Sonic (drawn last) while Ymir, which does
      * not model VDP1 draw time, looked complete. Also makes late_swaps count. */
     rc=sat_vdp1_set_frame_mode(SAT_VDP1_FRAME_ON_SUBMIT);
+    if(rc!=SAT_OK)return fail(rc);
+    /* Big textured terrain right under a low camera: corners far past the
+     * screen cost more VDP1 fill than the CPU fallback (measured in Ymir:
+     * 6 -> 20/s with late swaps, 2 -> 30/s). Needs LibSaturn 3856ee4f+. */
+    rc=sat_render3d_set_offscreen_scale(XTREME_OFFSCREEN_SCALE);
     if(rc!=SAT_OK)return fail(rc);
 #endif
     stage_prepare_bounds();
