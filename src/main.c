@@ -364,8 +364,8 @@ static sat_result_t draw_gold_ring(const sat_vec3_t* pos) {
 #ifdef XTREME_STAGE_ENTRY_HILLS
 /* The chase camera sits 7 m behind the player looking -Z: geometry more than
  * 12 m behind the feet is off screen, so cull it before projection. */
-#define CULL_SIDE FX(50)
-#define CULL_AHEAD FX(85)
+#define CULL_SIDE FX(40)
+#define CULL_AHEAD FX(70)
 #define CULL_BEHIND FX(12)
 #else
 #define CULL_SIDE FX(55)
