@@ -11,3 +11,4 @@
 *.elf
 *.map
 .env
+__pycache__/
