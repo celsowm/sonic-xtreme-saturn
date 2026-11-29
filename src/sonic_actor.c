@@ -188,8 +188,12 @@ sat_result_t xtreme_sonic_tick(const xtreme_player_t* player) {
     sat_clip_event_t events[4];
     uint16_t count=0;
     sat_vec3_t root={0,0,0};
+    /* The jump clip is 6 frames (0.2 s at 30 fps) but the airtime is about
+     * 0.67 s, so it played out before the apex and held its last pose for
+     * the rest of the jump. Stretch it over the airtime: a third speed. */
+    const sat_fx16_t step=(actor.current_clip==SONIC_JUMP)?SAT_FX16_ONE/180:SONIC_DELTA;
     sat_result_t rc=sat_skel_clip_player_advance(&actor.animation,
-                 SONIC_DELTA,events,4,&count,&root);
+                 step,events,4,&count,&root);
     if(rc!=SAT_OK)return fail(rc);
     ++sonic_debug_live.ticks;
     sonic_debug_live.clip=actor.current_clip;
