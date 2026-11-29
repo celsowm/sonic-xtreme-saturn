@@ -10,7 +10,8 @@ import_model: error: Face (material 'sonic_add_signed', OBJ line 10) needs 96x11
 [sonic-lod] Trying texture-scale=0.09375, max-face=96x96
 SKELETON: joints=11
 SKIN: vertices=155 rigid=155 blend=0 pos_shift=14
-CLIPS: count=8
+CLIPS: count=9
+  clip idle: 11 frames @ 30 fps [LOOP]
   clip jump: 6 frames @ 30 fps [ONESHOT]
   clip still: 106 frames @ 30 fps [LOOP]
   clip turn_left: 5 frames @ 30 fps [ONESHOT]
@@ -19,7 +20,7 @@ CLIPS: count=8
   clip landing: 5 frames @ 30 fps [ONESHOT]
   clip falling: 2 frames @ 30 fps [LOOP]
   clip highspeed: 2 frames @ 30 fps [LOOP]
-ROM: skeleton=396B  skin=1240B  clips=29920B  indices=1752B  total=33308B
+ROM: skeleton=396B  skin=1240B  clips=32340B  indices=1752B  total=35728B
 DEFORM BUFFER: 1860 bytes (155 x vec3, runtime only)
 VERIFY: rest_error=0.0001  max_error=0.0025
 TEXTURES: count=208 bytes=87208

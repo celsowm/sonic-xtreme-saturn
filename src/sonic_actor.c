@@ -34,7 +34,9 @@ enum {
     SONIC_LANDING, SONIC_BRAKE, SONIC_LEFT, SONIC_RIGHT
 };
 static const sat_skeleton_clip_t* const clips[] = {
-    &sonic_clip_still, &sonic_clip_highspeed, &sonic_clip_jump,
+    /* RUN uses the short looping 'idle' cycle: the source 'highspeed' is a
+     * single frozen pose (the flying look), and the GLB has no other run. */
+    &sonic_clip_still, &sonic_clip_idle, &sonic_clip_jump,
     &sonic_clip_falling, &sonic_clip_landing, &sonic_clip_brake,
     &sonic_clip_turn_left, &sonic_clip_turn_right
 };

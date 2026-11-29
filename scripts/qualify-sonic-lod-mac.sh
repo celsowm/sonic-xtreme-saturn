@@ -42,8 +42,8 @@ for TEX_SCALE in 0.25 0.1875 0.125 0.09375 0.0625 0.03125; do
     --symbol sonic \
     --target skeletal \
     --skeletal-binary "$OUT/sonic.ska" \
-    --animation still,highspeed,jump,falling,landing,brake,turn_left,turn_right \
-    --loop-clips still,highspeed,falling \
+    --animation still,idle,highspeed,jump,falling,landing,brake,turn_left,turn_right \
+    --loop-clips still,idle,highspeed,falling \
     --animation-fps 30 \
     --scale 0.03265 \
     --max-triangles "$TRIS" \

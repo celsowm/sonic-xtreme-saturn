@@ -15,6 +15,7 @@ extern const sat_model_asset_t sonic_asset;
 extern const sat_vec3_t sonic_bind_min, sonic_bind_max;
 extern const sat_vec3_t sonic_animated_min, sonic_animated_max;
 #define SONIC_TEXTURE_COUNT 208
+extern const sat_skeleton_clip_t sonic_clip_idle;
 extern const sat_skeleton_clip_t sonic_clip_jump;
 extern const sat_skeleton_clip_t sonic_clip_still;
 extern const sat_skeleton_clip_t sonic_clip_turn_left;
