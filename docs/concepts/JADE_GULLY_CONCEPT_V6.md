@@ -119,7 +119,8 @@ manifest. Classic and Adventure are unchanged.
 - **Terraces:** five terraces with checker tops (alternating grass A/B cells;
   pool areas become water cells). Higher terraces cut out the cells of lower
   ones. Each terrace has a tapered 7 m cliff skirt alternating two ochre tones.
-- **Other geometry:** both ramps, the grass arch, two falls and three palms.
+- **Other geometry:** both ramps, the grass arch and two falls. Palms are 2D:
+  eight 64×64 indexed8 sprites, one billboard quad each (exported as `prop`).
 - **Budget:** 12 m cells, 348 render triangles and 130 collision triangles
   (limit 448). There are 21 entities: spawn, goal, 10 rings, 4 springs and
   5 monitors.
@@ -148,6 +149,7 @@ manifest. Classic and Adventure are unchanged.
 | 2 `ef2fea2` | 12 m cells, 5 rings | 50 ms | 50 ms | 50 ms |
 | 3 `f9c533a` | rings as sprites, 10 rings | **34 ms pass** | 51 ms (50, 20/s) | 50 ms |
 | 4 `848b61f` | rear cull 12 m, 7 m cliffs | **34 ms pass** | 50 ms (34, 29.4/s) | 50 ms |
+| 5 `5a674f3` | 8 palms as 2D sprites, monitors dropped (306 tris) | **pass** (30/s, ~275 commands) | fails p95 only (30.0/s, terminal 34 ms) | 50 ms (24.2/s) |
 
 Run 4:
 - `idle` and `jump_in_place` pass every gate: about 313 world commands, scene
