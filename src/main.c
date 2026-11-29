@@ -367,6 +367,7 @@ static sat_result_t draw_gold_ring(const sat_vec3_t* pos) {
 #define CULL_SIDE FX(40)
 #define CULL_AHEAD FX(70)
 #define CULL_BEHIND FX(12)
+#define VIEWER_CULL FX(45)
 #else
 #define CULL_SIDE FX(55)
 #define CULL_AHEAD FX(85)
@@ -407,6 +408,17 @@ static void stage_prepare_bounds(void) {
  * Use the face bounding box, not its centroid, to avoid culling long ground
  * quads at the sector border. */
 static int stage_quad_relevant(unsigned i) {
+#ifdef XTREME_STAGE_ENTRY_HILLS
+    /* The debug viewer culls a square around the point it looks at instead
+     * of drawing the whole stage, so it keeps the 30 Hz frame budget. */
+    if(viewer){
+        const stage_face_bounds_t* b=&stage_bounds[i];
+        return !((int64_t)b->hi_x<(int64_t)camera.target.x-VIEWER_CULL ||
+                 (int64_t)b->lo_x>(int64_t)camera.target.x+VIEWER_CULL ||
+                 (int64_t)b->hi_z<(int64_t)camera.target.z-VIEWER_CULL ||
+                 (int64_t)b->lo_z>(int64_t)camera.target.z+VIEWER_CULL);
+    }
+#endif
 #ifdef XTREME_STAGE_ADVENTURE
     if(!viewer){
         const stage_face_bounds_t* b=&stage_bounds[i];
