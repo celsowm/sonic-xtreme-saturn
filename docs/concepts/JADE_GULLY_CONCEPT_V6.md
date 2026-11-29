@@ -224,3 +224,32 @@ python3 tools/warp_jade_concept_v6.py
 bash scripts/build-jade-concept-v6-mac.sh
 bash scripts/qualify-jade-entry-hills-mac.sh      # add --publish to push evidence
 ```
+
+## Runs 11–13: VDP1 presentation and off-screen bound (2026-11-29)
+
+Mednafen (headless, SDL dummy driver, `-qtrecord`, 25 s, no input) showed the
+panorama, palms and rings but not Sonic or the near ground. Cause: the default
+`SAT_VDP1_FRAME_AUTO` swaps every field, so an unfinished VDP1 list was shown
+half drawn (Ymir does not model VDP1 draw time). Fixes:
+
+- Game 3f6dd3b: `SAT_VDP1_FRAME_ON_SUBMIT` (same fix as the sm64sd-saturn
+  castle). Mednafen now shows Sonic and the full scene. Ymir then reports the
+  real cost: idle/jump 20/s, 38–64 late swaps.
+- LibSaturn 3856ee4f (local `main`, not pushed):
+  `sat_render3d_set_offscreen_scale(1..6)`, default 6 unchanged, plus a host
+  test. Host suite: 195 pass; `test_parallel_completion` is skipped on macOS
+  (exit 77); `test_vdp1_upload` link failure exists before the change.
+- Game 63c0b82: bound 2.
+
+Ymir (`bash scripts/qualify-jade-entry-hills-mac.sh`, evidence 8kgut_uv, local):
+
+| case | p50 | p95 | submissions/s | late swaps |
+|---|---|---|---|---|
+| idle | 33 | 34 | 29.5 | 0 |
+| jump_in_place | 33 | 34 | 30.0 | 0 |
+| hud_pages | 33 | 34 | 36.9 | 16 |
+| entry_run | 35 | 50 | 25.1 | 36 |
+
+Bound 1 gives entry_run 1 late swap but 20/s (CPU fallback), so 2 is kept.
+**entry_run still fails the p95 ≤ 38 ms gate.** The next lever is
+subdividing the big ground faces offline. Real hardware has not been run.
