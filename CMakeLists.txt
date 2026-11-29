@@ -33,8 +33,16 @@ if(XTREME_STAGE_LAYOUT STREQUAL "entry_hills")
         DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/tools/bake_entry_hills_textures.py"
         COMMENT "Baking original Entry Hills indexed8 textures (V6 palette)"
         VERBATIM)
-    target_sources(xtreme PRIVATE src/stage_textures.c src/entry_sprites.c
-        "${STAGE_TEXTURE_HEADER}" "${ENTRY_RING_HEADER}")
+    set(ENTRY_BACKDROP_HEADER "${CMAKE_CURRENT_BINARY_DIR}/generated/entry_backdrop_data.h")
+    add_custom_command(OUTPUT "${ENTRY_BACKDROP_HEADER}"
+        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tools/bake_entry_hills_backdrop.py"
+            "${ENTRY_BACKDROP_HEADER}"
+        DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/tools/bake_entry_hills_backdrop.py"
+                "${CMAKE_CURRENT_SOURCE_DIR}/tools/bake_entry_hills_textures.py"
+        COMMENT "Baking original Entry Hills VDP2 NBG0 panorama"
+        VERBATIM)
+    target_sources(xtreme PRIVATE src/stage_textures.c src/entry_sprites.c src/entry_backdrop.c
+        "${STAGE_TEXTURE_HEADER}" "${ENTRY_RING_HEADER}" "${ENTRY_BACKDROP_HEADER}")
 elseif(XTREME_STAGE_LAYOUT STREQUAL "adventure")
     target_compile_definitions(xtreme PRIVATE XTREME_STAGE_ADVENTURE=1)
     # Real Kenney CC0 art is committed as PNGs. Generate just the SH-2 native

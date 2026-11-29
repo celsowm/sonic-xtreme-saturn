@@ -10,6 +10,8 @@
 #endif
 #ifdef XTREME_STAGE_ENTRY_HILLS
 #include "entry_sprites.h"
+#include "entry_backdrop.h"
+#include <saturn/fade3d.h>
 #include <saturn/render3d.h>
 #include <saturn/vdp2_layers.h>
 #include <saturn/video.h>
@@ -368,6 +370,11 @@ static sat_result_t draw_gold_ring(const sat_vec3_t* pos) {
 #define CULL_AHEAD FX(70)
 #define CULL_BEHIND FX(12)
 #define VIEWER_CULL FX(45)
+/* LibSaturn stepped distance fade (camera depth): faces dissolve into the
+ * VDP2 panorama over 8 alpha slots instead of popping at the cull edge. */
+static const sat_fade3d_slots_t stage_fade_cfg={
+    {FX(46),FX(76),8u,SAT_FADE3D_CULL_AFTER_END,0u},FX(2),0u,1u,1u,0u};
+#define FADE_TEST_AHEAD FX(34)   /* nearer faces (from the feet) skip depth */
 #else
 #define CULL_SIDE FX(55)
 #define CULL_AHEAD FX(85)
@@ -379,6 +386,10 @@ typedef struct {
 } stage_face_bounds_t;
 static stage_face_bounds_t stage_bounds[STAGE_FACE_COUNT];
 static sat_quad3_t stage_cached_quads[STAGE_FACE_COUNT];
+#ifdef XTREME_STAGE_ENTRY_HILLS
+static sat_vec3_t stage_centres[STAGE_FACE_COUNT];
+static uint8_t stage_fade_state[STAGE_FACE_COUNT];
+#endif
 /* Baked scenery is immutable. Build its indexed quads and AABBs once during
  * startup instead of gathering four Q16.16 vertices or recalculating
  * bounding boxes every rendered frame. No change to collision or painter. */
@@ -388,6 +399,12 @@ static void stage_prepare_bounds(void) {
         sat_quad3_t* q=&stage_cached_quads[i];
         for(unsigned j=0;j<4;++j)q->v[j]=stage_vertices[f->v[j]];
         const sat_vec3_t* p=&q->v[0];
+#ifdef XTREME_STAGE_ENTRY_HILLS
+        stage_centres[i].x=(sat_fx16_t)(((int64_t)q->v[0].x+q->v[1].x+q->v[2].x+q->v[3].x)/4);
+        stage_centres[i].y=(sat_fx16_t)(((int64_t)q->v[0].y+q->v[1].y+q->v[2].y+q->v[3].y)/4);
+        stage_centres[i].z=(sat_fx16_t)(((int64_t)q->v[0].z+q->v[1].z+q->v[2].z+q->v[3].z)/4);
+        stage_fade_state[i]=SAT_INDEXED_SOLID_OPAQUE;
+#endif
         stage_face_bounds_t* out=&stage_bounds[i];
         out->lo_x=out->hi_x=p->x;
         out->lo_z=out->hi_z=p->z;
@@ -441,8 +458,23 @@ static sat_result_t draw_stage(void) {
 #ifdef XTREME_STAGE_ADVENTURE
         /* No flat RGB polygon in Adventure: every baked stage face
          * receives its real resident indexed8 landscape material. */
+#ifdef XTREME_STAGE_ENTRY_HILLS
+        uint8_t slot=SAT_INDEXED_SOLID_OPAQUE;
+        if(!viewer && (int64_t)player.feet.z-stage_bounds[i].hi_z>(int64_t)FADE_TEST_AHEAD){
+            sat_fx16_t depth=0;
+            rc=sat_scene_depth(&scene,&stage_centres[i],&depth);
+            if(rc==SAT_OK)rc=sat_fade3d_slot(&stage_fade_cfg,depth,&stage_fade_state[i],&slot);
+            if(rc!=SAT_OK)return rc;
+            if(slot==SAT_FADE3D_SLOT_CULLED)continue;
+        } else {
+            stage_fade_state[i]=SAT_INDEXED_SOLID_OPAQUE;
+        }
+        const sat_scene3d_material_t* material=
+            xtreme_stage_texture_material_slot(f->color,slot);
+#else
         const sat_scene3d_material_t* material=
             xtreme_stage_texture_material(f->color);
+#endif
         if(!material)return SAT_ERR_INVALID_ARG;
         rc=sat_scene_submit_quad(&scene,&stage_cached_quads[i],material,0u);
 #else
@@ -678,6 +710,8 @@ int main(void) {
 #ifdef XTREME_STAGE_ENTRY_HILLS
     rc=xtreme_entry_sprites_init();
     if(rc!=SAT_OK)return fail(rc);
+    rc=xtreme_entry_backdrop_init();
+    if(rc!=SAT_OK)return fail(rc);
 #endif
     stage_prepare_bounds();
 #endif
@@ -710,6 +744,8 @@ int main(void) {
          * the VDP1 erase opaque; drive the same steps with a transparent
          * erase so the per-line VDP2 sky stays visible. */
         rc = sat_wait_vblank();
+        /* Latch last frame's NBG0 scroll and the priority/colour-calc shadow. */
+        if (rc == SAT_OK) rc = sat_vdp2_layers_commit();
         if (rc == SAT_OK) rc = sat_vdp1_set_erase_transparent();
         if (rc == SAT_OK) rc = sat_begin_frame();
         if (rc == SAT_OK) rc = sat_pad_poll(&pad);
@@ -802,6 +838,10 @@ int main(void) {
         if (rc != SAT_OK) return fail(rc);
         rc=draw_player();
         if (rc!=SAT_OK) return fail(rc);
+#ifdef XTREME_STAGE_ENTRY_HILLS
+        rc=xtreme_entry_backdrop_follow(&camera,HEIGHT);
+        if (rc!=SAT_OK) return fail(rc);
+#endif
         const uint32_t flush_start=sat_time_ms();
         xtreme_debug.scene_ms=flush_start-scene_start;
 #ifdef XTREME_STAGE_ADVENTURE

@@ -115,6 +115,20 @@ class Textures(unittest.TestCase):
         self.assertTrue(all(p == 0 or tex.PALM_FIRST_SLOT <= p < 32 for p in px))
         self.assertGreater(sum(p != 0 for p in px), 600)
 
+    def test_backdrop_fits_nbg0_and_is_seamless(self):
+        from tools import bake_entry_hills_backdrop as bd
+        px = bd.pixels()
+        self.assertEqual(len(px), bd.WIDTH * bd.HEIGHT)
+        self.assertTrue(bd.WIDTH % 8 == 0 and bd.HEIGHT % 8 == 0 and bd.WIDTH <= 512 and bd.HEIGHT <= 512)
+        self.assertTrue(all(0 <= p <= len(bd.COLOURS) for p in px))
+        self.assertEqual(px[0], 0)                                   # sky transparent
+        self.assertNotEqual(px[(bd.HEIGHT - 1) * bd.WIDTH], 0)       # void opaque
+        self.assertGreaterEqual(bd.HEIGHT - bd.HORIZON_ROW, 224 // 2 + 40)  # no wrap below horizon
+        # Seam: the first and last columns differ no more than neighbours do.
+        col = lambda x: [px[y * bd.WIDTH + x] != 0 for y in range(bd.HEIGHT)]
+        self.assertLessEqual(sum(a != b for a, b in zip(col(0), col(bd.WIDTH - 1))), 8)
+        self.assertEqual(bd.emit(), bd.emit())
+
     def test_deterministic_header(self):
         a = tex.emit(*tex.build()[:3])
         b = tex.emit(*tex.build()[:3])

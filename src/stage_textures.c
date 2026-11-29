@@ -9,6 +9,7 @@
 
 static sat_vdp1_texture_t stage_textures[XTREME_STAGE_TEXTURE_COUNT];
 static sat_scene3d_material_t stage_materials[XTREME_STAGE_TEXTURE_COUNT];
+static sat_scene3d_material_t stage_faded[XTREME_STAGE_TEXTURE_COUNT][8];
 static uint8_t stage_ready;
 
 sat_result_t xtreme_stage_textures_init(void) {
@@ -35,9 +36,17 @@ sat_result_t xtreme_stage_textures_init(void) {
         m->rgb555=stage_fallback_rgb[i];
         m->color_calc_slot=255u;
         m->sprite_flags=SAT_SPRITE_FLAG_HIGH_SPEED_SHRINK;
+        for(uint8_t k=0;k<8u;++k){
+            stage_faded[i][k]=*m;
+            stage_faded[i][k].color_calc_slot=k;
+        }
     }
     stage_ready=1u;
     return SAT_OK;
+}
+const sat_scene3d_material_t* xtreme_stage_texture_material_slot(uint8_t id, uint8_t slot) {
+    if(!stage_ready || id>=XTREME_STAGE_TEXTURE_COUNT)return 0;
+    return slot<8u ? &stage_faded[id][slot] : &stage_materials[id];
 }
 const sat_scene3d_material_t* xtreme_stage_texture_material(uint8_t id) {
     if(!stage_ready || id>=XTREME_STAGE_TEXTURE_COUNT)return 0;
