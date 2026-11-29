@@ -4,8 +4,8 @@
 concept closer to the approved painting
 [`jade-gully-act1-concept.png`](jade-gully-act1-concept.png). It then builds
 **Entry Hills only** on Saturn. The keypoint and colour gates pass. The two layout
-gates (IoU, dominant agreement) **do not pass yet**. The Saturn slice passes all four Ymir cases (run 7,
-status `pass`, emulator only). Mednafen and real hardware have **not** been run.
+gates (IoU, dominant agreement) **do not pass yet**. The Saturn slice, now with a VDP2 panorama and
+distance fade, passes all four Ymir cases (run 10, status `pass`, emulator only). Mednafen and real hardware have **not** been run.
 The SONIC X-TREME logo and characters are not reproduced.
 
 ![V6 compare: painting, render, 50% blend](v6/concept-v6-compare.jpg)
@@ -136,6 +136,18 @@ manifest. Classic and Adventure are unchanged.
   The flat 8-quad octagon is no longer used here.
 - **Sky:** a per-line VDP2 back-screen gradient from
   `sat_vdp2_back_screen_set_lines`, with a transparent VDP1 erase.
+- **VDP2 panorama (run 10):** `tools/bake_entry_hills_backdrop.py` makes an
+  original 512×128 indexed8 NBG0 band — snowy range, dark far-jungle ridge and
+  a cumulus cloud sea into the blue void — seamless horizontally, index 0
+  transparent over the line sky. NBG0 sits at priority 3 under VDP1 (6), only
+  inside VDP2 window 0 fitted each frame to the band's on-screen rows; the
+  back-screen lines from row 120 continue the void colour, so nothing repeats.
+  Its horizon row tracks the chase camera pitch; CRAM bank claimed through
+  `sat_palette_register`; layers committed once per vblank.
+- **Distance fade (run 10):** stage faces whose camera depth passes 46 m take
+  one of eight VDP2 alpha colour-calc slots (`sat_fade3d_slot`, 2 m hysteresis,
+  `sat_vdp2_sprite_color_calc_configure_alpha(6)`) and dissolve into the
+  panorama by 76 m instead of popping at the cull edge.
 
 ### Ymir results (emulator only)
 
@@ -155,6 +167,9 @@ manifest. Classic and Adventure are unchanged.
 | 5 `5a674f3` | 8 palms as 2D sprites, monitors dropped (306 tris) | **pass** (30/s, ~275 commands) | fails p95 only (30.0/s, terminal 34 ms) | 50 ms (24.2/s) |
 | 6 `7129cf5` | cull box 40 m side / 70 m ahead | **pass** (~214 commands) | **pass** p95 34 (33, 30/s) | 50 ms: viewer draws whole stage |
 | 7 `c4b1ec9` | debug viewer culls 45 m around its look-at point | **pass** | **pass** p95 34 (33, 30/s, scene 17) | **pass** p95 34 |
+| 8 `e4e70c4` | VDP2 NBG0 panorama 512×256 + distance fade | start-up `SAT_ERR_CAPACITY`: 128 KiB > the 80 KiB NBG0 cell window | — | — |
+| 9 `2914f0f` | panorama 512×128 in a VDP2 window | **pass** | **pass** | world error −1 (viewer: window rect inverted) |
+| 10 `da434b5` | window clamped when band off screen | **pass** p95 34 (29.5–30/s) | **pass** p95 34 (30/s, scene 18) | **pass** p95 34 |
 
 Run 4:
 - `idle` and `jump_in_place` pass every gate: about 313 world commands, scene
@@ -172,9 +187,12 @@ Run 7 (idle; entry_run fields 100 and 199; debug viewer with the memory page). P
 
 ![Ymir run 7](v6/ymir-entry-hills-run7.png)
 
-Run 7 trade-offs: scenery beyond 70 m ahead or 40 m to the side pops in
-(LibSaturn `world_lod3d` / `world_lod_fade3d` are the planned fix), and the
-debug viewer shows only 45 m around its target.
+Run 10 (VDP2 panorama, far terraces fading into it):
+
+![Ymir run 10](v6/ymir-entry-hills-run10.png)
+
+Run 7 trade-off (fixed in run 10 by the distance fade): scenery beyond 70 m
+ahead popped in. The debug viewer still shows only 45 m around its target.
 
 Visible issues:
 - The SDK draws near-plane-clipped faces in their flat fallback colour (the
@@ -193,7 +211,7 @@ yet (the qualification harness reads telemetry only from Ymir), so it is an open
 
 ![Mednafen boot, 25 s, no input](v6/mednafen-entry-hills-boot.png)
 
-**Not done:** Mednafen timings and the missing-Sonic investigation, physical Saturn, VDP2 cloud and far-jungle layers, distance fade, ring collection, hills
+**Not done:** Mednafen timings and the missing-Sonic investigation, physical Saturn, ring collection, hills
 (dropped for budget), and anything beyond Entry Hills.
 
 ## Commands
