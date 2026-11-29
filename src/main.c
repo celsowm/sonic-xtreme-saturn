@@ -236,9 +236,9 @@ static sat_result_t chase_step(void) {
     const sat_vec3_t target={player.velocity.x*3,FX(1),-FX(3)+player.velocity.z*3};
 #else
 #ifdef XTREME_STAGE_ENTRY_HILLS
-    /* Higher than the classic 5 m so the player sees obstacles and the
-     * terrace edges ahead (owner request). */
-    const sat_vec3_t eye={0,FX(8),FX(10)};
+    /* Between the Adventure preset and the classic chase: enough height and
+     * distance to see obstacles and terrace edges ahead (owner request). */
+    const sat_vec3_t eye={0,FX(5),FX(8)};
 #else
     const sat_vec3_t eye={0,FX(5),FX(10)};
 #endif
