@@ -253,3 +253,40 @@ Ymir (`bash scripts/qualify-jade-entry-hills-mac.sh`, evidence 8kgut_uv, local):
 Bound 1 gives entry_run 1 late swap but 20/s (CPU fallback), so 2 is kept.
 **entry_run still fails the p95 ≤ 38 ms gate.** The next lever is
 subdividing the big ground faces offline. Real hardware has not been run.
+
+## Run 15: paced ON_SUBMIT with overlapped CPU/VDP1 (2026-11-29)
+
+Before this run, the loop's `sat_wait_vblank` made each frame cost CPU
+time plus VDP1 time. Shrinking the ground cells did not help: a 9 m cell
+gave 1 late swap but a 24 ms scene, so entry_run still ran at 20/s.
+
+LibSaturn 1ace07a3 (local `main`, not pushed) adds three opt-in functions:
+
+- `sat_vdp1_set_min_swap_fields` — a minimum number of fields between
+  swaps.
+- `sat_vdp1_set_swap_commits_vdp2` — the library commits the VDP2 layers in
+  each swap's VBlank.
+- `sat_vdp1_wait_swap_requested` — waits until the last list's swap has
+  been requested.
+
+Host tests cover the swap-interval logic, the VDP1 hardware model (swaps
+exactly two fields apart, no added late swaps, the commit made inside the
+VBlank) and API validation. The commit also fixes the existing
+`test_vdp1_upload` link failure. Suite: 198 pass;
+`test_parallel_completion` is skipped on macOS.
+
+The game drops the loop-top wait. It sets the backdrop after
+`sat_vdp1_wait_swap_requested`, then calls `sat_end_frame`.
+
+Ymir (`bash scripts/qualify-jade-entry-hills-mac.sh`, evidence h5gkyg52, local,
+game 7cf34e1 + this change, SDK 1ace07a3): **pass**.
+
+| case | p50 | p95 | submissions/s | late swaps |
+|---|---|---|---|---|
+| idle | 33 | 34 | 31.0 | 0 |
+| jump_in_place | 33 | 34 | 30.0 | 0 |
+| hud_pages | 33 | 34 | 30.0 | 0 |
+| entry_run | 33 | 34 | 30.0 | 0 |
+
+Mednafen 1.32.1 (headless, 25 s, no input): the full scene with Sonic is
+drawn. Mednafen gives no timing figures. Real hardware has not been run.
