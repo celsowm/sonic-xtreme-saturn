@@ -182,8 +182,18 @@ Visible issues:
 - Cliff strata stretch on large quads.
 - Painter-order overlap at terrace edges.
 
-**Not done:** Mednafen measurements (the build was launched in Mednafen 1.32.1 for the owner to play; boot not confirmed, no
-timings recorded), physical Saturn, VDP2 cloud and far-jungle layers, distance fade, ring collection, hills
+### Mednafen (emulator only, no timings)
+
+Game `c4b1ec9`, same disc as Ymir run 7, Mednafen 1.32.1 on macOS, launched with
+`mednafen -force_module ss -ss.bios_na_eu <US BIOS> -ss.bios_jp <JP BIOS> build/game/disc/xtreme.cue`,
+no input, window captured with `screencapture` after 25 s. The game boots and
+draws Entry Hills: VDP2 sky gradient, textured terraces, palm and ring sprites.
+**Sonic is not visible in that frame**, while Ymir shows him. This is not explained
+yet (the qualification harness reads telemetry only from Ymir), so it is an open defect.
+
+![Mednafen boot, 25 s, no input](v6/mednafen-entry-hills-boot.png)
+
+**Not done:** Mednafen timings and the missing-Sonic investigation, physical Saturn, VDP2 cloud and far-jungle layers, distance fade, ring collection, hills
 (dropped for budget), and anything beyond Entry Hills.
 
 ## Commands
