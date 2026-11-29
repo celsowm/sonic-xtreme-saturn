@@ -54,19 +54,27 @@ sat_result_t xtreme_entry_backdrop_follow(const sat_camera3d_t* camera, uint16_t
     int32_t horizon = (int32_t)screen_h / 2;
     if (dz > 0) {
         const int64_t f_q8 = (int64_t)screen_h * 222;   /* (h/2)/tan30 = h*0.866 -> *256 */
-        horizon -= (int32_t)((f_q8 * dy / dz) >> 8);
+        int64_t shift = (f_q8 * dy / dz) >> 8;
+        if (shift > 4096) shift = 4096;
+        if (shift < -4096) shift = -4096;
+        horizon -= (int32_t)shift;
+    } else {
+        horizon = -4096;    /* looking straight down: band far above */
     }
     /* Screen row r shows band row r + y: the band covers rows -y .. H-1-y. */
     const int32_t y = (int32_t)ENTRY_BACKDROP_HORIZON_ROW - horizon;
     int32_t top = -y, bottom = (int32_t)ENTRY_BACKDROP_H - 1 - y;
     if (top < 0) top = 0;
     if (bottom > (int32_t)screen_h - 1) bottom = (int32_t)screen_h - 1;
-    const sat_vdp2_window_rect_t band = {0u, (uint16_t)top, 319u, (uint16_t)bottom};
+    /* Band entirely off screen (steep debug overview): empty window. */
+    const sat_vdp2_window_rect_t band = top > bottom
+        ? (sat_vdp2_window_rect_t){1u, 1u, 0u, 0u}
+        : (sat_vdp2_window_rect_t){0u, (uint16_t)top, 319u, (uint16_t)bottom};
     sat_result_t rc = sat_vdp2_window_set_rect(0u, &band);
     if (rc != SAT_OK) return rc;
     /* Very slow parallax: far scenery drifts 1 px per 4 m of lateral motion. */
     const uint16_t x = (uint16_t)(((camera->eye.x >> 16) / 4) & (ENTRY_BACKDROP_W - 1u));
-    const sat_vdp2_scroll_t scroll = {x, 0u, (uint16_t)(y & 511), 0u};
+    const sat_vdp2_scroll_t scroll = {x, 0u, (uint16_t)((uint32_t)y & 511u), 0u};
     return sat_vdp2_nbg0_set_scroll(&scroll);
 }
 
