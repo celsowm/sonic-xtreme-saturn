@@ -3,6 +3,7 @@
 #include "entry_ring.h"
 #include "stage_textures.h"
 #include "entry_ring_data.h"
+#include <saturn/color.h>
 #include <saturn/vdp1.h>
 
 static sat_vdp1_texture_t ring_texture;
