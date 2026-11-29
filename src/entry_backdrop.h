@@ -13,6 +13,8 @@
 #define XTREME_ENTRY_BACKDROP_PRIORITY 3u
 
 sat_result_t xtreme_entry_backdrop_init(void);
+/* Back-screen colour below the band (the painting's deep blue void). */
+uint16_t xtreme_entry_backdrop_void_rgb555(void);
 /* Scroll the panorama so its horizon row tracks the camera horizon. */
 sat_result_t xtreme_entry_backdrop_follow(const sat_camera3d_t* camera, uint16_t screen_h);
 

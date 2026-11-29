@@ -4,6 +4,7 @@
 #include <saturn/palette.h>
 #include <saturn/vdp2.h>
 #include <saturn/vdp2_color_calc.h>
+#include <saturn/vdp2_compose.h>
 
 static uint16_t map_scratch[SAT_VDP2_NBG0_MAP_CELLS];
 static sat_palette_t backdrop_palette;
@@ -25,6 +26,18 @@ sat_result_t xtreme_entry_backdrop_init(void) {
     rc = sat_vdp2_nbg0_upload_indexed8(entry_backdrop_pixels, ENTRY_BACKDROP_W,
                                        ENTRY_BACKDROP_H, bank, map_scratch);
     if (rc != SAT_OK) return rc;
+    /* NBG0 shows only inside window 0, which follow() fits to the band's
+     * on-screen rows each frame; window 1 is defined empty (start > end). */
+    const sat_vdp2_window_rect_t band = {0u, 0u, 319u, ENTRY_BACKDROP_H - 1u};
+    const sat_vdp2_window_rect_t none = {1u, 1u, 0u, 0u};
+    rc = sat_vdp2_window_set_rect(0u, &band);
+    if (rc == SAT_OK) rc = sat_vdp2_window_set_rect(1u, &none);
+    if (rc != SAT_OK) return rc;
+    sat_vdp2_screen_window_t win;
+    sat_vdp2_screen_window_default(SAT_VDP2_SCREEN_NBG0, &win);
+    win.w0 = SAT_VDP2_WINDOW_AREA_INSIDE;
+    rc = sat_vdp2_screen_window_set(&win);
+    if (rc != SAT_OK) return rc;
     rc = sat_vdp2_nbg0_set_priority(XTREME_ENTRY_BACKDROP_PRIORITY);
     if (rc != SAT_OK) return rc;
     rc = sat_vdp2_sprite_set_priority(XTREME_ENTRY_SPRITE_PRIORITY);
@@ -43,11 +56,20 @@ sat_result_t xtreme_entry_backdrop_follow(const sat_camera3d_t* camera, uint16_t
         const int64_t f_q8 = (int64_t)screen_h * 222;   /* (h/2)/tan30 = h*0.866 -> *256 */
         horizon -= (int32_t)((f_q8 * dy / dz) >> 8);
     }
-    int32_t y = (int32_t)ENTRY_BACKDROP_HORIZON_ROW - horizon;
-    if (y < 0) y = 0;
-    if (y > (int32_t)(ENTRY_BACKDROP_H - screen_h)) y = (int32_t)(ENTRY_BACKDROP_H - screen_h);
+    /* Screen row r shows band row r + y: the band covers rows -y .. H-1-y. */
+    const int32_t y = (int32_t)ENTRY_BACKDROP_HORIZON_ROW - horizon;
+    int32_t top = -y, bottom = (int32_t)ENTRY_BACKDROP_H - 1 - y;
+    if (top < 0) top = 0;
+    if (bottom > (int32_t)screen_h - 1) bottom = (int32_t)screen_h - 1;
+    const sat_vdp2_window_rect_t band = {0u, (uint16_t)top, 319u, (uint16_t)bottom};
+    sat_result_t rc = sat_vdp2_window_set_rect(0u, &band);
+    if (rc != SAT_OK) return rc;
     /* Very slow parallax: far scenery drifts 1 px per 4 m of lateral motion. */
     const uint16_t x = (uint16_t)(((camera->eye.x >> 16) / 4) & (ENTRY_BACKDROP_W - 1u));
-    const sat_vdp2_scroll_t scroll = {x, 0u, (uint16_t)y, 0u};
+    const sat_vdp2_scroll_t scroll = {x, 0u, (uint16_t)(y & 511), 0u};
     return sat_vdp2_nbg0_set_scroll(&scroll);
+}
+
+uint16_t xtreme_entry_backdrop_void_rgb555(void) {
+    return ENTRY_BACKDROP_VOID_RGB555;
 }

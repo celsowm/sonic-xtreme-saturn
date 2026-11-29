@@ -717,11 +717,12 @@ int main(void) {
 #endif
 #ifdef XTREME_STAGE_ENTRY_HILLS
     for (unsigned y=0;y<HEIGHT;++y) {
-        /* Painting sky: (40,86,190) at the top -> (150,184,240) at line 223. */
+        /* Painting sky: (40,86,190) at the top, paler toward the horizon. */
         const unsigned r=5u+(13u*y)/(HEIGHT-1u);
         const unsigned g=10u+(13u*y)/(HEIGHT-1u);
         const unsigned b=23u+(7u*y)/(HEIGHT-1u);
-        entry_sky[y]=SAT_RGB555(r,g,b);
+        /* Below the VDP2 panorama band the void continues (no band repeat). */
+        entry_sky[y]=y>=120u?xtreme_entry_backdrop_void_rgb555():SAT_RGB555(r,g,b);
     }
     rc=sat_vdp2_back_screen_set_lines(ENTRY_SKY_TABLE,entry_sky,HEIGHT);
     if(rc!=SAT_OK)return fail(rc);

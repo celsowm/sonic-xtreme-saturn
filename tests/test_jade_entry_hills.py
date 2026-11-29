@@ -123,7 +123,9 @@ class Textures(unittest.TestCase):
         self.assertTrue(all(0 <= p <= len(bd.COLOURS) for p in px))
         self.assertEqual(px[0], 0)                                   # sky transparent
         self.assertNotEqual(px[(bd.HEIGHT - 1) * bd.WIDTH], 0)       # void opaque
-        self.assertGreaterEqual(bd.HEIGHT - bd.HORIZON_ROW, 224 // 2 + 40)  # no wrap below horizon
+        self.assertLessEqual(bd.WIDTH * bd.HEIGHT, 0x76000 - 0x62000)   # NBG0 cell window
+        last = px[(bd.HEIGHT - 2) * bd.WIDTH:]                          # band ends in the void
+        self.assertTrue(all(p == len(bd.COLOURS) for p in last))
         # Seam: the first and last columns differ no more than neighbours do.
         col = lambda x: [px[y * bd.WIDTH + x] != 0 for y in range(bd.HEIGHT)]
         self.assertLessEqual(sum(a != b for a, b in zip(col(0), col(bd.WIDTH - 1))), 8)
