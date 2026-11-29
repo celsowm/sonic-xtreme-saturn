@@ -1,9 +1,9 @@
 {
-  "status": "review",
-  "game_commit": "6bba31fc2b0f3880a2a3ec826c08973b2077efde",
-  "sdk_commit": "f4ca95f21259e3771e4788fc27064a9bffad51ff",
+  "status": "pass",
+  "game_commit": "b8c267f89b74b6764acc18ab9d12a1e046154486",
+  "sdk_commit": "1ace07a3f6fb1f528fe79f819115d1183778d43d",
   "game_dirty": "",
-  "sdk_dirty": "",
+  "sdk_dirty": "M harness/src/probe_main.cpp",
   "boot": "Ymir injection via CUE + app.bin, not optical boot",
   "cases": {
     "idle": {
@@ -21,9 +21,9 @@
         "stage": 7,
         "error": 0,
         "main_entries": 1,
-        "frames": 42
+        "frames": 61
       },
-      "boot_address": "0x604a45c",
+      "boot_address": "0x6034604",
       "boot_method": "map",
       "sonic": {
         "magic": 1398292803,
@@ -31,27 +31,27 @@
         "enabled": 1,
         "ready": 1,
         "error": 0,
-        "vertices": 125,
-        "faces": 159,
-        "textures": 148,
+        "vertices": 186,
+        "faces": 280,
+        "textures": 268,
         "joints": 11,
         "clip": 0,
-        "ticks": 122,
-        "draws": 42,
+        "ticks": 120,
+        "draws": 61,
         "animation_ms": 1,
         "skin_ms": 1,
-        "draw_ms": 4,
+        "draw_ms": 7,
         "pos_x": 0,
         "pos_y": 727569,
         "pos_z": -131072,
-        "registry_capacity": 164,
+        "registry_capacity": 284,
         "init_stage": 7,
-        "vram_free": 264232,
+        "vram_free": 321440,
         "clip_mask": 25,
         "clip_changes": 3,
         "takeoffs": 0,
         "landings": 1,
-        "ground_ticks": 109,
+        "ground_ticks": 107,
         "air_ticks": 13,
         "position_m": [
           0.0,
@@ -59,2220 +59,39 @@
           -2.0
         ]
       },
-      "sonic_address": "0x60669d8",
+      "sonic_address": "0x6042888",
       "sonic_method": "map",
-      "pc_after_run": "0x601d4e2",
+      "pc_after_run": "0x6020a16",
       "telemetry": {
         "magic": 1481917506,
         "version": 3,
         "bytes": 336,
-        "frames": 42,
-        "ticks": 122,
-        "ticks_frame": 3,
-        "dropped_ms": 0,
-        "error": 0,
-        "hud_error": 0,
-        "page": 0,
-        "geometry": 0,
-        "viewer": 0,
-        "grounded": 1,
-        "respawns": 0,
-        "pos_x": 0,
-        "pos_y": 643985,
-        "pos_z": -131072,
-        "vel_x": 0,
-        "vel_y": 0,
-        "vel_z": 0,
-        "normal_x": 0,
-        "normal_y": 65290,
-        "normal_z": -5665,
-        "eye_x": 0,
-        "eye_y": 873366,
-        "eye_z": 327680,
-        "target_x": 0,
-        "target_y": 709526,
-        "target_z": -327680,
-        "input_x": 0,
-        "input_z": 0,
-        "held": 0,
-        "pressed": 0,
-        "analog_valid": 0,
-        "analog_x": 0,
-        "analog_y": 0,
-        "jump_pending": 0,
-        "ray_valid": 1,
-        "ray_hit": 1,
-        "ray_face": 120,
-        "ray_origin_x": 0,
-        "ray_origin_y": 686584,
-        "ray_origin_z": -131072,
-        "ray_point_x": 0,
-        "ray_point_y": 643985,
-        "ray_point_z": -131072,
-        "ray_normal_x": 0,
-        "ray_normal_y": 65290,
-        "ray_normal_z": -5665,
-        "ray_length": 98303,
-        "ray_distance": 42599,
-        "frame_ms": 50,
-        "submit_x10": 200,
-        "sim_ms": 4,
-        "camera_ms": 1,
-        "scene_ms": 22,
-        "flush_ms": 9,
-        "hud_ms": 0,
-        "submitted": 320,
-        "flushed": 314,
-        "culled": 92,
-        "clipped": 11,
-        "skipped": 0,
-        "rejected": 0,
-        "blocked": 0,
-        "world_commands": 311,
-        "command_capacity": 2048,
-        "hud_reserved": 0,
-        "hud_used": 0,
-        "frame_stats_valid": 1,
-        "late_swaps": 0,
-        "draw_waits": 0,
-        "draw_timeouts": 0,
-        "vram_free": 231464,
-        "paused": 0,
-        "steps": 0,
-        "ray_tick": 122,
-        "ray_sampled": 1,
-        "sweep_queries": 0,
-        "sweep_hits": 0,
-        "jumps": 0,
-        "landings": 1,
-        "snapshot_begin": 42,
-        "snapshot_end": 42,
-        "position_m": [
-          0.0,
-          9.826431274414062,
-          -2.0
-        ],
-        "velocity_m_s": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "submission_rate_hz": 20.0
-      },
-      "telemetry_address": "0x6052928",
-      "address_method": "map",
-      "checks": {
-        "guest_running": true,
-        "world_error_zero": true,
-        "hud_error_zero": true,
-        "overlay_within_reservation": true,
-        "expected_pause": true,
-        "frame_history_available": true,
-        "frame_p95_30_target": false,
-        "sonic_rendered": true,
-        "actor_sim_sync": true,
-        "actor_position_sync": true,
-        "idle_clip_visited": true,
-        "submission_rate_30_target": false,
-        "terminal_frame_budget": false,
-        "no_draw_timeout": true,
-        "no_late_swap": true,
-        "no_dropped_physics_time": true,
-        "command_headroom": true
-      },
-      "frame_pacing": {
-        "version": 1,
-        "count": 42,
-        "total_frames_recorded": 42,
-        "last_frames": [
-          {
-            "frame_ms": 3,
-            "sim_ms": 0,
-            "scene_ms": 22,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 33,
-            "sim_ms": 2,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 3,
-            "scene_ms": 22,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 3,
-            "scene_ms": 22,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 3,
-            "scene_ms": 22,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 3,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 22,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 22,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 22,
-            "flush_ms": 9
-          }
-        ],
-        "frame_ms_p50": 50,
-        "frame_ms_p95": 50,
-        "frame_ms_p99": 50,
-        "frame_ms_max": 50,
-        "scene_ms_p95": 23,
-        "sim_ms_p95": 4,
-        "flush_ms_p95": 10
-      },
-      "frame_pacing_address": "0x604a04c",
-      "frame_pacing_method": "map",
-      "performance_frame_pacing": {
-        "recent_samples": 42,
-        "frame_ms_p50": 50,
-        "frame_ms_p95": 50,
-        "frame_ms_p99": 50,
-        "frame_ms_max": 50,
-        "scene_ms_p95": 23,
-        "independent_display_fps": null
-      },
-      "actor_snapshot_alignment": {
-        "sonic_ticks": 122,
-        "controller_ticks": 122,
-        "delta_ticks": 0,
-        "x_delta_fixed": 0,
-        "z_delta_fixed": 0
-      },
-      "performance": {
-        "target_display_fps": 30,
-        "measured_submission_rate_hz": 20.0,
-        "terminal_frame_ms": 50,
-        "simulated_physics_hz": 60,
-        "display_cadence_independently_verified": false
-      }
-    },
-    "jump_in_place": {
-      "exit": 0,
-      "frames_requested": 200,
-      "screenshots_expected": [
-        64,
-        72,
-        84,
-        105,
-        150,
-        199
-      ],
-      "screenshots_missing": [],
-      "boot": {
-        "magic": 1480741937,
-        "version": 1,
-        "stage": 7,
-        "error": 0,
-        "main_entries": 1,
-        "frames": 68
-      },
-      "boot_address": "0x604a45c",
-      "boot_method": "map",
-      "sonic": {
-        "magic": 1398292803,
-        "version": 3,
-        "enabled": 1,
-        "ready": 1,
-        "error": 0,
-        "vertices": 125,
-        "faces": 159,
-        "textures": 148,
-        "joints": 11,
-        "clip": 0,
-        "ticks": 191,
-        "draws": 68,
-        "animation_ms": 1,
-        "skin_ms": 1,
-        "draw_ms": 4,
-        "pos_x": 0,
-        "pos_y": 727569,
-        "pos_z": -131072,
-        "registry_capacity": 164,
-        "init_stage": 7,
-        "vram_free": 264232,
-        "clip_mask": 29,
-        "clip_changes": 7,
-        "takeoffs": 1,
-        "landings": 2,
-        "ground_ticks": 139,
-        "air_ticks": 52,
-        "position_m": [
-          0.0,
-          11.101821899414062,
-          -2.0
-        ]
-      },
-      "sonic_address": "0x60669d8",
-      "sonic_method": "map",
-      "pc_after_run": "0x6013fbc",
-      "telemetry": {
-        "magic": 1481917506,
-        "version": 3,
-        "bytes": 336,
-        "frames": 68,
-        "ticks": 191,
-        "ticks_frame": 3,
-        "dropped_ms": 0,
-        "error": 0,
-        "hud_error": 0,
-        "page": 0,
-        "geometry": 0,
-        "viewer": 0,
-        "grounded": 1,
-        "respawns": 0,
-        "pos_x": 0,
-        "pos_y": 643985,
-        "pos_z": -131072,
-        "vel_x": 0,
-        "vel_y": 0,
-        "vel_z": 0,
-        "normal_x": 0,
-        "normal_y": 65290,
-        "normal_z": -5665,
-        "eye_x": 0,
-        "eye_y": 873366,
-        "eye_z": 327680,
-        "target_x": 0,
-        "target_y": 709526,
-        "target_z": -327680,
-        "input_x": 0,
-        "input_z": 0,
-        "held": 0,
-        "pressed": 0,
-        "analog_valid": 0,
-        "analog_x": 0,
-        "analog_y": 0,
-        "jump_pending": 0,
-        "ray_valid": 1,
-        "ray_hit": 1,
-        "ray_face": 120,
-        "ray_origin_x": 0,
-        "ray_origin_y": 686584,
-        "ray_origin_z": -131072,
-        "ray_point_x": 0,
-        "ray_point_y": 643985,
-        "ray_point_z": -131072,
-        "ray_normal_x": 0,
-        "ray_normal_y": 65290,
-        "ray_normal_z": -5665,
-        "ray_length": 98303,
-        "ray_distance": 42599,
-        "frame_ms": 50,
-        "submit_x10": 200,
-        "sim_ms": 4,
-        "camera_ms": 1,
-        "scene_ms": 22,
-        "flush_ms": 9,
-        "hud_ms": 0,
-        "submitted": 319,
-        "flushed": 313,
-        "culled": 93,
-        "clipped": 11,
-        "skipped": 0,
-        "rejected": 0,
-        "blocked": 0,
-        "world_commands": 310,
-        "command_capacity": 2048,
-        "hud_reserved": 0,
-        "hud_used": 0,
-        "frame_stats_valid": 1,
-        "late_swaps": 0,
-        "draw_waits": 0,
-        "draw_timeouts": 0,
-        "vram_free": 231464,
-        "paused": 0,
-        "steps": 0,
-        "ray_tick": 191,
-        "ray_sampled": 1,
-        "sweep_queries": 0,
-        "sweep_hits": 0,
-        "jumps": 1,
-        "landings": 2,
-        "snapshot_begin": 68,
-        "snapshot_end": 68,
-        "position_m": [
-          0.0,
-          9.826431274414062,
-          -2.0
-        ],
-        "velocity_m_s": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "submission_rate_hz": 20.0
-      },
-      "telemetry_address": "0x6052928",
-      "address_method": "map",
-      "checks": {
-        "guest_running": true,
-        "world_error_zero": true,
-        "hud_error_zero": true,
-        "overlay_within_reservation": true,
-        "expected_pause": true,
-        "jump_observed": true,
-        "landed": true,
-        "no_respawn": true,
-        "frame_history_available": true,
-        "frame_p95_30_target": false,
-        "sonic_rendered": true,
-        "actor_sim_sync": true,
-        "actor_position_sync": true,
-        "jump_clip_visited": true,
-        "falling_clip_visited": true,
-        "landing_clip_visited": true,
-        "takeoff_observed": true,
-        "landing_observed": true,
-        "submission_rate_30_target": false,
-        "terminal_frame_budget": false,
-        "no_draw_timeout": true,
-        "no_late_swap": true,
-        "no_dropped_physics_time": true,
-        "command_headroom": true
-      },
-      "frame_pacing": {
-        "version": 1,
-        "count": 64,
-        "total_frames_recorded": 68,
-        "last_frames": [
-          {
-            "frame_ms": 50,
-            "sim_ms": 3,
-            "scene_ms": 22,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 3,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 22,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 0,
-            "scene_ms": 22,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 33,
-            "sim_ms": 1,
-            "scene_ms": 22,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 34,
-            "sim_ms": 0,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 33,
-            "sim_ms": 0,
-            "scene_ms": 22,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 33,
-            "sim_ms": 1,
-            "scene_ms": 22,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 34,
-            "sim_ms": 0,
-            "scene_ms": 22,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 33,
-            "sim_ms": 0,
-            "scene_ms": 23,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 33,
-            "sim_ms": 1,
-            "scene_ms": 22,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 34,
-            "sim_ms": 0,
-            "scene_ms": 23,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 33,
-            "sim_ms": 1,
-            "scene_ms": 23,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 3,
-            "scene_ms": 23,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 3,
-            "scene_ms": 23,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 3,
-            "scene_ms": 23,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 3,
-            "scene_ms": 23,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 3,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 3,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 22,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 22,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 22,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 22,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 22,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 22,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 22,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 22,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 22,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 22,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 22,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 22,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 22,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 22,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 22,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 22,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 22,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 22,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 22,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 22,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 22,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 22,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 22,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 22,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 22,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 22,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 22,
-            "flush_ms": 9
-          }
-        ],
-        "frame_ms_p50": 50,
-        "frame_ms_p95": 50,
-        "frame_ms_p99": 50,
-        "frame_ms_max": 50,
-        "scene_ms_p95": 23,
-        "sim_ms_p95": 4,
-        "flush_ms_p95": 10
-      },
-      "frame_pacing_address": "0x604a04c",
-      "frame_pacing_method": "map",
-      "performance_frame_pacing": {
-        "recent_samples": 64,
-        "frame_ms_p50": 50,
-        "frame_ms_p95": 50,
-        "frame_ms_p99": 50,
-        "frame_ms_max": 50,
-        "scene_ms_p95": 23,
-        "independent_display_fps": null
-      },
-      "actor_snapshot_alignment": {
-        "sonic_ticks": 191,
-        "controller_ticks": 191,
-        "delta_ticks": 0,
-        "x_delta_fixed": 0,
-        "z_delta_fixed": 0
-      },
-      "performance": {
-        "target_display_fps": 30,
-        "measured_submission_rate_hz": 20.0,
-        "terminal_frame_ms": 50,
-        "simulated_physics_hz": 60,
-        "display_cadence_independently_verified": false
-      }
-    },
-    "curve_route": {
-      "exit": 0,
-      "frames_requested": 145,
-      "screenshots_expected": [
-        64,
-        95,
-        108,
-        125,
-        144
-      ],
-      "screenshots_missing": [],
-      "boot": {
-        "magic": 1480741937,
-        "version": 1,
-        "stage": 7,
-        "error": 0,
-        "main_entries": 1,
-        "frames": 47
-      },
-      "boot_address": "0x604a45c",
-      "boot_method": "map",
-      "sonic": {
-        "magic": 1398292803,
-        "version": 3,
-        "enabled": 1,
-        "ready": 1,
-        "error": 0,
-        "vertices": 125,
-        "faces": 159,
-        "textures": 148,
-        "joints": 11,
-        "clip": 1,
-        "ticks": 137,
-        "draws": 47,
-        "animation_ms": 1,
-        "skin_ms": 1,
-        "draw_ms": 4,
-        "pos_x": 273046,
-        "pos_y": 259046,
-        "pos_z": -2168812,
-        "registry_capacity": 164,
-        "init_stage": 7,
-        "vram_free": 264232,
-        "clip_mask": 27,
-        "clip_changes": 4,
-        "takeoffs": 0,
-        "landings": 1,
-        "ground_ticks": 124,
-        "air_ticks": 13,
-        "position_m": [
-          4.166351318359375,
-          3.952728271484375,
-          -33.09344482421875
-        ]
-      },
-      "sonic_address": "0x60669d8",
-      "sonic_method": "map",
-      "pc_after_run": "0x6018b4c",
-      "telemetry": {
-        "magic": 1481917506,
-        "version": 3,
-        "bytes": 336,
-        "frames": 47,
-        "ticks": 137,
-        "ticks_frame": 3,
-        "dropped_ms": 0,
-        "error": 0,
-        "hud_error": 0,
-        "page": 0,
-        "geometry": 0,
-        "viewer": 0,
-        "grounded": 1,
-        "respawns": 0,
-        "pos_x": 273046,
-        "pos_y": 175462,
-        "pos_z": -2168812,
-        "vel_x": 101,
-        "vel_y": 0,
-        "vel_z": -29399,
-        "normal_x": 6377,
-        "normal_y": 63082,
-        "normal_z": -16581,
-        "eye_x": 272723,
-        "eye_y": 446158,
-        "eye_z": -1618980,
-        "target_x": 273026,
-        "target_y": 282318,
-        "target_z": -2362537,
-        "input_x": 0,
-        "input_z": 0,
-        "held": 0,
-        "pressed": 0,
-        "analog_valid": 0,
-        "analog_x": 0,
-        "analog_y": 0,
-        "jump_pending": 0,
-        "ray_valid": 1,
-        "ray_hit": 1,
-        "ray_face": 125,
-        "ray_origin_x": 273046,
-        "ray_origin_y": 225797,
-        "ray_origin_z": -2168812,
-        "ray_point_x": 273046,
-        "ray_point_y": 175462,
-        "ray_point_z": -2168812,
-        "ray_normal_x": 6377,
-        "ray_normal_y": 63082,
-        "ray_normal_z": -16581,
-        "ray_length": 98303,
-        "ray_distance": 50335,
-        "frame_ms": 50,
-        "submit_x10": 200,
-        "sim_ms": 4,
-        "camera_ms": 0,
-        "scene_ms": 22,
-        "flush_ms": 11,
-        "hud_ms": 0,
-        "submitted": 293,
-        "flushed": 264,
-        "culled": 124,
-        "clipped": 24,
-        "skipped": 0,
-        "rejected": 0,
-        "blocked": 0,
-        "world_commands": 257,
-        "command_capacity": 2048,
-        "hud_reserved": 0,
-        "hud_used": 0,
-        "frame_stats_valid": 1,
-        "late_swaps": 0,
-        "draw_waits": 3,
-        "draw_timeouts": 0,
-        "vram_free": 231464,
-        "paused": 0,
-        "steps": 0,
-        "ray_tick": 137,
-        "ray_sampled": 1,
-        "sweep_queries": 0,
-        "sweep_hits": 0,
-        "jumps": 0,
-        "landings": 1,
-        "snapshot_begin": 47,
-        "snapshot_end": 47,
-        "position_m": [
-          4.166351318359375,
-          2.677337646484375,
-          -33.09344482421875
-        ],
-        "velocity_m_s": [
-          0.09246826171875,
-          0.0,
-          -26.91558837890625
-        ],
-        "submission_rate_hz": 20.0
-      },
-      "telemetry_address": "0x6052928",
-      "address_method": "map",
-      "checks": {
-        "guest_running": true,
-        "world_error_zero": true,
-        "hud_error_zero": true,
-        "overlay_within_reservation": true,
-        "expected_pause": true,
-        "progress": true,
-        "steered": true,
-        "no_respawn": true,
-        "grounded": true,
-        "frame_history_available": true,
-        "frame_p95_30_target": false,
-        "sonic_rendered": true,
-        "actor_sim_sync": true,
-        "actor_position_sync": true,
-        "run_clip_visited": true,
-        "animation_transitions": true,
-        "submission_rate_30_target": false,
-        "terminal_frame_budget": false,
-        "no_draw_timeout": true,
-        "no_late_swap": true,
-        "no_dropped_physics_time": true,
-        "command_headroom": true
-      },
-      "frame_pacing": {
-        "version": 1,
-        "count": 47,
-        "total_frames_recorded": 47,
-        "last_frames": [
-          {
-            "frame_ms": 3,
-            "sim_ms": 0,
-            "scene_ms": 22,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 33,
-            "sim_ms": 2,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 3,
-            "scene_ms": 22,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 3,
-            "scene_ms": 22,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 3,
-            "scene_ms": 22,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 3,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 22,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 22,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 22,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 22,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 22,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 24,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 24,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 24,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 25,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 25,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 25,
-            "flush_ms": 11
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 25,
-            "flush_ms": 12
-          },
-          {
-            "frame_ms": 51,
-            "sim_ms": 4,
-            "scene_ms": 25,
-            "flush_ms": 14
-          },
-          {
-            "frame_ms": 49,
-            "sim_ms": 4,
-            "scene_ms": 24,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 24,
-            "flush_ms": 12
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 24,
-            "flush_ms": 12
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 24,
-            "flush_ms": 13
-          },
-          {
-            "frame_ms": 53,
-            "sim_ms": 3,
-            "scene_ms": 25,
-            "flush_ms": 12
-          },
-          {
-            "frame_ms": 47,
-            "sim_ms": 4,
-            "scene_ms": 24,
-            "flush_ms": 11
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 24,
-            "flush_ms": 11
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 24,
-            "flush_ms": 12
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 11
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 24,
-            "flush_ms": 11
-          },
-          {
-            "frame_ms": 51,
-            "sim_ms": 4,
-            "scene_ms": 24,
-            "flush_ms": 11
-          },
-          {
-            "frame_ms": 49,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 12
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 22,
-            "flush_ms": 11
-          }
-        ],
-        "frame_ms_p50": 50,
-        "frame_ms_p95": 51,
-        "frame_ms_p99": 53,
-        "frame_ms_max": 53,
-        "scene_ms_p95": 25,
-        "sim_ms_p95": 4,
-        "flush_ms_p95": 12
-      },
-      "frame_pacing_address": "0x604a04c",
-      "frame_pacing_method": "map",
-      "performance_frame_pacing": {
-        "recent_samples": 47,
-        "frame_ms_p50": 50,
-        "frame_ms_p95": 51,
-        "frame_ms_p99": 53,
-        "frame_ms_max": 53,
-        "scene_ms_p95": 25,
-        "independent_display_fps": null
-      },
-      "actor_snapshot_alignment": {
-        "sonic_ticks": 137,
-        "controller_ticks": 137,
-        "delta_ticks": 0,
-        "x_delta_fixed": 0,
-        "z_delta_fixed": 0
-      },
-      "performance": {
-        "target_display_fps": 30,
-        "measured_submission_rate_hz": 20.0,
-        "terminal_frame_ms": 50,
-        "simulated_physics_hz": 60,
-        "display_cadence_independently_verified": false
-      }
-    },
-    "hud_pages": {
-      "exit": 0,
-      "frames_requested": 260,
-      "screenshots_expected": [
-        45,
-        75,
-        105,
-        135,
-        165,
-        195,
-        245,
-        259
-      ],
-      "screenshots_missing": [],
-      "boot": {
-        "magic": 1480741937,
-        "version": 1,
-        "stage": 7,
-        "error": 0,
-        "main_entries": 1,
-        "frames": 85
-      },
-      "boot_address": "0x604a45c",
-      "boot_method": "map",
-      "sonic": {
-        "magic": 1398292803,
-        "version": 3,
-        "enabled": 1,
-        "ready": 1,
-        "error": 0,
-        "vertices": 125,
-        "faces": 159,
-        "textures": 148,
-        "joints": 11,
-        "clip": 0,
-        "ticks": 203,
-        "draws": 85,
-        "animation_ms": 0,
-        "skin_ms": 1,
-        "draw_ms": 3,
-        "pos_x": 0,
-        "pos_y": 727570,
-        "pos_z": -131072,
-        "registry_capacity": 164,
-        "init_stage": 7,
-        "vram_free": 264232,
-        "clip_mask": 25,
-        "clip_changes": 3,
-        "takeoffs": 0,
-        "landings": 1,
-        "ground_ticks": 190,
-        "air_ticks": 13,
-        "position_m": [
-          0.0,
-          11.101837158203125,
-          -2.0
-        ]
-      },
-      "sonic_address": "0x60669d8",
-      "sonic_method": "map",
-      "pc_after_run": "0x60056bc",
-      "telemetry": {
-        "magic": 1481917506,
-        "version": 3,
-        "bytes": 336,
-        "frames": 85,
-        "ticks": 203,
-        "ticks_frame": 0,
-        "dropped_ms": 0,
-        "error": 0,
-        "hud_error": 0,
-        "page": 5,
-        "geometry": 0,
-        "viewer": 1,
-        "grounded": 1,
-        "respawns": 0,
-        "pos_x": 0,
-        "pos_y": 643986,
-        "pos_z": -131072,
-        "vel_x": 0,
-        "vel_y": 0,
-        "vel_z": 0,
-        "normal_x": 0,
-        "normal_y": 65290,
-        "normal_z": -5665,
-        "eye_x": 4915200,
-        "eye_y": 6225920,
-        "eye_z": -2293760,
-        "target_x": 0,
-        "target_y": 196608,
-        "target_z": -4325376,
-        "input_x": 0,
-        "input_z": 0,
-        "held": 0,
-        "pressed": 0,
-        "analog_valid": 0,
-        "analog_x": 0,
-        "analog_y": 0,
-        "jump_pending": 0,
-        "ray_valid": 1,
-        "ray_hit": 1,
-        "ray_face": 120,
-        "ray_origin_x": 0,
-        "ray_origin_y": 686583,
-        "ray_origin_z": -131072,
-        "ray_point_x": 0,
-        "ray_point_y": 643986,
-        "ray_point_z": -131072,
-        "ray_normal_x": 0,
-        "ray_normal_y": 65290,
-        "ray_normal_z": -5665,
-        "ray_length": 98303,
-        "ray_distance": 42597,
-        "frame_ms": 50,
-        "submit_x10": 200,
-        "sim_ms": 0,
-        "camera_ms": 1,
-        "scene_ms": 35,
-        "flush_ms": 7,
-        "hud_ms": 1,
-        "submitted": 458,
-        "flushed": 458,
-        "culled": 147,
-        "clipped": 0,
-        "skipped": 0,
-        "rejected": 0,
-        "blocked": 0,
-        "world_commands": 458,
-        "command_capacity": 2048,
-        "hud_reserved": 273,
-        "hud_used": 120,
-        "frame_stats_valid": 1,
-        "late_swaps": 0,
-        "draw_waits": 0,
-        "draw_timeouts": 0,
-        "vram_free": 231464,
-        "paused": 0,
-        "steps": 0,
-        "ray_tick": 203,
-        "ray_sampled": 0,
-        "sweep_queries": 0,
-        "sweep_hits": 0,
-        "jumps": 0,
-        "landings": 1,
-        "snapshot_begin": 85,
-        "snapshot_end": 85,
-        "position_m": [
-          0.0,
-          9.826446533203125,
-          -2.0
-        ],
-        "velocity_m_s": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "submission_rate_hz": 20.0
-      },
-      "telemetry_address": "0x6052928",
-      "address_method": "map",
-      "checks": {
-        "guest_running": true,
-        "world_error_zero": true,
-        "hud_error_zero": true,
-        "overlay_within_reservation": true,
-        "expected_pause": true,
-        "frame_history_available": true,
-        "frame_p95_30_target": false,
-        "sonic_rendered": true,
-        "actor_sim_sync": true,
-        "actor_position_sync": true,
-        "submission_rate_30_target": false,
-        "terminal_frame_budget": false,
-        "no_draw_timeout": true,
-        "no_late_swap": true,
-        "no_dropped_physics_time": true,
-        "command_headroom": true
-      },
-      "frame_pacing": {
-        "version": 1,
-        "count": 64,
-        "total_frames_recorded": 85,
-        "last_frames": [
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 24,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 24,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 22,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 24,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 22,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 22,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 22,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 22,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 0,
-            "scene_ms": 35,
-            "flush_ms": 7
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 0,
-            "scene_ms": 35,
-            "flush_ms": 7
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 0,
-            "scene_ms": 35,
-            "flush_ms": 7
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 0,
-            "scene_ms": 35,
-            "flush_ms": 7
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 0,
-            "scene_ms": 35,
-            "flush_ms": 7
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 0,
-            "scene_ms": 35,
-            "flush_ms": 7
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 0,
-            "scene_ms": 35,
-            "flush_ms": 7
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 0,
-            "scene_ms": 35,
-            "flush_ms": 7
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 0,
-            "scene_ms": 35,
-            "flush_ms": 7
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 0,
-            "scene_ms": 35,
-            "flush_ms": 7
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 0,
-            "scene_ms": 35,
-            "flush_ms": 7
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 0,
-            "scene_ms": 35,
-            "flush_ms": 7
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 0,
-            "scene_ms": 35,
-            "flush_ms": 7
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 0,
-            "scene_ms": 35,
-            "flush_ms": 7
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 0,
-            "scene_ms": 35,
-            "flush_ms": 7
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 0,
-            "scene_ms": 35,
-            "flush_ms": 7
-          }
-        ],
-        "frame_ms_p50": 50,
-        "frame_ms_p95": 50,
-        "frame_ms_p99": 50,
-        "frame_ms_max": 50,
-        "scene_ms_p95": 35,
-        "sim_ms_p95": 4,
-        "flush_ms_p95": 10
-      },
-      "frame_pacing_address": "0x604a04c",
-      "frame_pacing_method": "map",
-      "performance_frame_pacing": {
-        "recent_samples": 64,
-        "frame_ms_p50": 50,
-        "frame_ms_p95": 50,
-        "frame_ms_p99": 50,
-        "frame_ms_max": 50,
-        "scene_ms_p95": 35,
-        "independent_display_fps": null
-      },
-      "actor_snapshot_alignment": {
-        "sonic_ticks": 203,
-        "controller_ticks": 203,
-        "delta_ticks": 0,
-        "x_delta_fixed": 0,
-        "z_delta_fixed": 0
-      },
-      "performance": {
-        "target_display_fps": 30,
-        "measured_submission_rate_hz": 20.0,
-        "terminal_frame_ms": 50,
-        "simulated_physics_hz": 60,
-        "display_cadence_independently_verified": false
-      }
-    },
-    "offroad_right": {
-      "exit": 0,
-      "frames_requested": 180,
-      "screenshots_expected": [
-        64,
-        90,
-        115,
-        145,
-        179
-      ],
-      "screenshots_missing": [],
-      "boot": {
-        "magic": 1480741937,
-        "version": 1,
-        "stage": 7,
-        "error": 0,
-        "main_entries": 1,
-        "frames": 63
-      },
-      "boot_address": "0x604a45c",
-      "boot_method": "map",
-      "sonic": {
-        "magic": 1398292803,
-        "version": 3,
-        "enabled": 1,
-        "ready": 1,
-        "error": 0,
-        "vertices": 125,
-        "faces": 159,
-        "textures": 148,
-        "joints": 11,
-        "clip": 0,
-        "ticks": 172,
-        "draws": 63,
-        "animation_ms": 0,
-        "skin_ms": 1,
-        "draw_ms": 4,
-        "pos_x": 1853316,
-        "pos_y": 928877,
-        "pos_z": -138421,
-        "registry_capacity": 164,
-        "init_stage": 7,
-        "vram_free": 264232,
-        "clip_mask": 27,
-        "clip_changes": 5,
-        "takeoffs": 0,
-        "landings": 1,
-        "ground_ticks": 159,
-        "air_ticks": 13,
-        "position_m": [
-          28.27935791015625,
-          14.173538208007812,
-          -2.1121368408203125
-        ]
-      },
-      "sonic_address": "0x60669d8",
-      "sonic_method": "map",
-      "pc_after_run": "0x600bcc4",
-      "telemetry": {
-        "magic": 1481917506,
-        "version": 3,
-        "bytes": 336,
-        "frames": 63,
-        "ticks": 172,
+        "frames": 61,
+        "ticks": 120,
         "ticks_frame": 2,
         "dropped_ms": 0,
         "error": 0,
         "hud_error": 0,
-        "page": 0,
+        "page": 1,
         "geometry": 0,
         "viewer": 0,
         "grounded": 1,
         "respawns": 0,
-        "pos_x": 1853316,
-        "pos_y": 845293,
-        "pos_z": -138421,
+        "pos_x": 0,
+        "pos_y": 643985,
+        "pos_z": -131072,
         "vel_x": 0,
         "vel_y": 0,
         "vel_z": 0,
-        "normal_x": -13686,
-        "normal_y": 63869,
-        "normal_z": -5322,
-        "eye_x": 1853310,
-        "eye_y": 1074626,
-        "eye_z": 320334,
-        "target_x": 1853310,
-        "target_y": 910786,
-        "target_z": -335026,
+        "normal_x": 0,
+        "normal_y": 65290,
+        "normal_z": -5665,
+        "eye_x": 0,
+        "eye_y": 971670,
+        "eye_z": 524288,
+        "target_x": 0,
+        "target_y": 709526,
+        "target_z": -393216,
         "input_x": 0,
         "input_z": 0,
         "held": 0,
@@ -2283,64 +102,64 @@
         "jump_pending": 0,
         "ray_valid": 1,
         "ray_hit": 1,
-        "ray_face": 95,
-        "ray_origin_x": 1853316,
-        "ray_origin_y": 887890,
-        "ray_origin_z": -138421,
-        "ray_point_x": 1853316,
-        "ray_point_y": 845293,
-        "ray_point_z": -138421,
-        "ray_normal_x": -13686,
-        "ray_normal_y": 63869,
-        "ray_normal_z": -5322,
+        "ray_face": 0,
+        "ray_origin_x": 0,
+        "ray_origin_y": 686584,
+        "ray_origin_z": -131072,
+        "ray_point_x": 0,
+        "ray_point_y": 643985,
+        "ray_point_z": -131072,
+        "ray_normal_x": 0,
+        "ray_normal_y": 65290,
+        "ray_normal_z": -5665,
         "ray_length": 98303,
-        "ray_distance": 42597,
-        "frame_ms": 34,
-        "submit_x10": 200,
-        "sim_ms": 2,
+        "ray_distance": 42599,
+        "frame_ms": 33,
+        "submit_x10": 300,
+        "sim_ms": 1,
         "camera_ms": 0,
-        "scene_ms": 20,
-        "flush_ms": 9,
+        "scene_ms": 22,
+        "flush_ms": 5,
         "hud_ms": 0,
-        "submitted": 288,
-        "flushed": 285,
-        "culled": 90,
-        "clipped": 9,
+        "submitted": 331,
+        "flushed": 331,
+        "culled": 163,
+        "clipped": 0,
         "skipped": 0,
         "rejected": 0,
         "blocked": 0,
-        "world_commands": 281,
+        "world_commands": 331,
         "command_capacity": 2048,
-        "hud_reserved": 0,
-        "hud_used": 0,
+        "hud_reserved": 234,
+        "hud_used": 97,
         "frame_stats_valid": 1,
         "late_swaps": 0,
         "draw_waits": 0,
         "draw_timeouts": 0,
-        "vram_free": 231464,
+        "vram_free": 321440,
         "paused": 0,
         "steps": 0,
-        "ray_tick": 172,
+        "ray_tick": 120,
         "ray_sampled": 1,
         "sweep_queries": 0,
         "sweep_hits": 0,
         "jumps": 0,
         "landings": 1,
-        "snapshot_begin": 63,
-        "snapshot_end": 63,
+        "snapshot_begin": 61,
+        "snapshot_end": 61,
         "position_m": [
-          28.27935791015625,
-          12.898147583007812,
-          -2.1121368408203125
+          0.0,
+          9.826431274414062,
+          -2.0
         ],
         "velocity_m_s": [
           0.0,
           0.0,
           0.0
         ],
-        "submission_rate_hz": 20.0
+        "submission_rate_hz": 30.0
       },
-      "telemetry_address": "0x6052928",
+      "telemetry_address": "0x6034bf4",
       "address_method": "map",
       "checks": {
         "guest_running": true,
@@ -2348,15 +167,13 @@
         "hud_error_zero": true,
         "overlay_within_reservation": true,
         "expected_pause": true,
-        "left_original_road": true,
-        "still_grounded": true,
-        "no_respawn": true,
         "frame_history_available": true,
-        "frame_p95_30_target": false,
+        "frame_p95_30_target": true,
         "sonic_rendered": true,
         "actor_sim_sync": true,
         "actor_position_sync": true,
-        "submission_rate_30_target": false,
+        "idle_clip_visited": true,
+        "submission_rate_30_target": true,
         "terminal_frame_budget": true,
         "no_draw_timeout": true,
         "no_late_swap": true,
@@ -2365,418 +182,406 @@
       },
       "frame_pacing": {
         "version": 1,
-        "count": 63,
-        "total_frames_recorded": 63,
+        "count": 61,
+        "total_frames_recorded": 61,
         "last_frames": [
           {
-            "frame_ms": 3,
+            "frame_ms": 10,
+            "sim_ms": 0,
+            "scene_ms": 21,
+            "flush_ms": 5
+          },
+          {
+            "frame_ms": 33,
+            "sim_ms": 1,
+            "scene_ms": 21,
+            "flush_ms": 5
+          },
+          {
+            "frame_ms": 34,
             "sim_ms": 0,
             "scene_ms": 22,
-            "flush_ms": 9
+            "flush_ms": 5
           },
           {
             "frame_ms": 33,
-            "sim_ms": 2,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 3,
-            "scene_ms": 22,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 3,
-            "scene_ms": 22,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 3,
-            "scene_ms": 22,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 3,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 22,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 24,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 24,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 24,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 24,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 4,
-            "scene_ms": 24,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 3,
-            "scene_ms": 24,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 3,
-            "scene_ms": 25,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 3,
-            "scene_ms": 25,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 3,
-            "scene_ms": 25,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 3,
-            "scene_ms": 25,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 3,
-            "scene_ms": 25,
-            "flush_ms": 12
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 3,
-            "scene_ms": 24,
-            "flush_ms": 13
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 3,
-            "scene_ms": 24,
-            "flush_ms": 13
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 3,
-            "scene_ms": 24,
-            "flush_ms": 13
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 3,
-            "scene_ms": 24,
-            "flush_ms": 13
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 3,
-            "scene_ms": 24,
-            "flush_ms": 11
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 3,
-            "scene_ms": 24,
-            "flush_ms": 11
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 3,
-            "scene_ms": 24,
-            "flush_ms": 12
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 3,
-            "scene_ms": 24,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 3,
-            "scene_ms": 24,
-            "flush_ms": 11
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 3,
-            "scene_ms": 24,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 3,
-            "scene_ms": 24,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 3,
-            "scene_ms": 23,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 3,
-            "scene_ms": 22,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 3,
-            "scene_ms": 23,
-            "flush_ms": 8
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 3,
-            "scene_ms": 23,
-            "flush_ms": 8
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 3,
-            "scene_ms": 23,
-            "flush_ms": 8
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 3,
-            "scene_ms": 23,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 50,
-            "sim_ms": 3,
+            "sim_ms": 1,
             "scene_ms": 21,
-            "flush_ms": 9
+            "flush_ms": 5
+          },
+          {
+            "frame_ms": 33,
+            "sim_ms": 1,
+            "scene_ms": 21,
+            "flush_ms": 5
           },
           {
             "frame_ms": 34,
-            "sim_ms": 2,
-            "scene_ms": 20,
-            "flush_ms": 9
+            "sim_ms": 0,
+            "scene_ms": 22,
+            "flush_ms": 5
           },
           {
             "frame_ms": 33,
-            "sim_ms": 2,
-            "scene_ms": 20,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 33,
-            "sim_ms": 2,
+            "sim_ms": 1,
             "scene_ms": 21,
-            "flush_ms": 9
+            "flush_ms": 5
+          },
+          {
+            "frame_ms": 33,
+            "sim_ms": 1,
+            "scene_ms": 21,
+            "flush_ms": 5
           },
           {
             "frame_ms": 34,
-            "sim_ms": 2,
-            "scene_ms": 20,
-            "flush_ms": 9
+            "sim_ms": 1,
+            "scene_ms": 21,
+            "flush_ms": 5
           },
           {
             "frame_ms": 33,
-            "sim_ms": 2,
+            "sim_ms": 1,
             "scene_ms": 21,
-            "flush_ms": 9
+            "flush_ms": 5
           },
           {
             "frame_ms": 33,
-            "sim_ms": 2,
-            "scene_ms": 21,
-            "flush_ms": 9
+            "sim_ms": 1,
+            "scene_ms": 22,
+            "flush_ms": 5
           },
           {
             "frame_ms": 34,
-            "sim_ms": 2,
-            "scene_ms": 20,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 33,
-            "sim_ms": 2,
-            "scene_ms": 20,
-            "flush_ms": 10
-          },
-          {
-            "frame_ms": 33,
-            "sim_ms": 2,
-            "scene_ms": 20,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 34,
-            "sim_ms": 2,
-            "scene_ms": 20,
-            "flush_ms": 9
-          },
-          {
-            "frame_ms": 33,
-            "sim_ms": 2,
+            "sim_ms": 1,
             "scene_ms": 21,
-            "flush_ms": 9
+            "flush_ms": 5
           },
           {
             "frame_ms": 33,
-            "sim_ms": 2,
-            "scene_ms": 20,
-            "flush_ms": 9
+            "sim_ms": 1,
+            "scene_ms": 21,
+            "flush_ms": 5
+          },
+          {
+            "frame_ms": 33,
+            "sim_ms": 1,
+            "scene_ms": 22,
+            "flush_ms": 4
           },
           {
             "frame_ms": 34,
-            "sim_ms": 2,
-            "scene_ms": 20,
-            "flush_ms": 9
+            "sim_ms": 1,
+            "scene_ms": 21,
+            "flush_ms": 5
+          },
+          {
+            "frame_ms": 33,
+            "sim_ms": 1,
+            "scene_ms": 21,
+            "flush_ms": 5
+          },
+          {
+            "frame_ms": 33,
+            "sim_ms": 1,
+            "scene_ms": 22,
+            "flush_ms": 5
+          },
+          {
+            "frame_ms": 34,
+            "sim_ms": 1,
+            "scene_ms": 21,
+            "flush_ms": 5
+          },
+          {
+            "frame_ms": 33,
+            "sim_ms": 1,
+            "scene_ms": 21,
+            "flush_ms": 5
+          },
+          {
+            "frame_ms": 33,
+            "sim_ms": 1,
+            "scene_ms": 22,
+            "flush_ms": 5
+          },
+          {
+            "frame_ms": 34,
+            "sim_ms": 1,
+            "scene_ms": 21,
+            "flush_ms": 5
+          },
+          {
+            "frame_ms": 33,
+            "sim_ms": 1,
+            "scene_ms": 21,
+            "flush_ms": 5
+          },
+          {
+            "frame_ms": 33,
+            "sim_ms": 1,
+            "scene_ms": 22,
+            "flush_ms": 5
+          },
+          {
+            "frame_ms": 34,
+            "sim_ms": 1,
+            "scene_ms": 21,
+            "flush_ms": 5
+          },
+          {
+            "frame_ms": 33,
+            "sim_ms": 1,
+            "scene_ms": 21,
+            "flush_ms": 5
+          },
+          {
+            "frame_ms": 33,
+            "sim_ms": 1,
+            "scene_ms": 22,
+            "flush_ms": 5
+          },
+          {
+            "frame_ms": 34,
+            "sim_ms": 1,
+            "scene_ms": 21,
+            "flush_ms": 5
+          },
+          {
+            "frame_ms": 33,
+            "sim_ms": 1,
+            "scene_ms": 21,
+            "flush_ms": 6
+          },
+          {
+            "frame_ms": 33,
+            "sim_ms": 1,
+            "scene_ms": 22,
+            "flush_ms": 5
+          },
+          {
+            "frame_ms": 34,
+            "sim_ms": 1,
+            "scene_ms": 21,
+            "flush_ms": 5
+          },
+          {
+            "frame_ms": 33,
+            "sim_ms": 1,
+            "scene_ms": 21,
+            "flush_ms": 5
+          },
+          {
+            "frame_ms": 33,
+            "sim_ms": 1,
+            "scene_ms": 21,
+            "flush_ms": 5
+          },
+          {
+            "frame_ms": 34,
+            "sim_ms": 1,
+            "scene_ms": 21,
+            "flush_ms": 5
+          },
+          {
+            "frame_ms": 33,
+            "sim_ms": 1,
+            "scene_ms": 21,
+            "flush_ms": 5
+          },
+          {
+            "frame_ms": 33,
+            "sim_ms": 1,
+            "scene_ms": 21,
+            "flush_ms": 5
+          },
+          {
+            "frame_ms": 34,
+            "sim_ms": 1,
+            "scene_ms": 21,
+            "flush_ms": 5
+          },
+          {
+            "frame_ms": 33,
+            "sim_ms": 1,
+            "scene_ms": 21,
+            "flush_ms": 5
+          },
+          {
+            "frame_ms": 33,
+            "sim_ms": 1,
+            "scene_ms": 21,
+            "flush_ms": 5
+          },
+          {
+            "frame_ms": 34,
+            "sim_ms": 1,
+            "scene_ms": 21,
+            "flush_ms": 5
+          },
+          {
+            "frame_ms": 33,
+            "sim_ms": 1,
+            "scene_ms": 21,
+            "flush_ms": 6
+          },
+          {
+            "frame_ms": 33,
+            "sim_ms": 1,
+            "scene_ms": 21,
+            "flush_ms": 5
+          },
+          {
+            "frame_ms": 34,
+            "sim_ms": 1,
+            "scene_ms": 21,
+            "flush_ms": 5
+          },
+          {
+            "frame_ms": 33,
+            "sim_ms": 1,
+            "scene_ms": 22,
+            "flush_ms": 5
+          },
+          {
+            "frame_ms": 33,
+            "sim_ms": 1,
+            "scene_ms": 21,
+            "flush_ms": 5
+          },
+          {
+            "frame_ms": 34,
+            "sim_ms": 1,
+            "scene_ms": 21,
+            "flush_ms": 5
+          },
+          {
+            "frame_ms": 33,
+            "sim_ms": 1,
+            "scene_ms": 21,
+            "flush_ms": 5
+          },
+          {
+            "frame_ms": 33,
+            "sim_ms": 0,
+            "scene_ms": 21,
+            "flush_ms": 5
+          },
+          {
+            "frame_ms": 34,
+            "sim_ms": 1,
+            "scene_ms": 21,
+            "flush_ms": 5
+          },
+          {
+            "frame_ms": 33,
+            "sim_ms": 1,
+            "scene_ms": 22,
+            "flush_ms": 5
+          },
+          {
+            "frame_ms": 33,
+            "sim_ms": 0,
+            "scene_ms": 21,
+            "flush_ms": 5
+          },
+          {
+            "frame_ms": 34,
+            "sim_ms": 1,
+            "scene_ms": 21,
+            "flush_ms": 5
+          },
+          {
+            "frame_ms": 33,
+            "sim_ms": 1,
+            "scene_ms": 21,
+            "flush_ms": 5
+          },
+          {
+            "frame_ms": 34,
+            "sim_ms": 0,
+            "scene_ms": 21,
+            "flush_ms": 5
+          },
+          {
+            "frame_ms": 33,
+            "sim_ms": 1,
+            "scene_ms": 21,
+            "flush_ms": 5
+          },
+          {
+            "frame_ms": 33,
+            "sim_ms": 1,
+            "scene_ms": 21,
+            "flush_ms": 5
+          },
+          {
+            "frame_ms": 34,
+            "sim_ms": 0,
+            "scene_ms": 21,
+            "flush_ms": 5
+          },
+          {
+            "frame_ms": 33,
+            "sim_ms": 1,
+            "scene_ms": 21,
+            "flush_ms": 5
+          },
+          {
+            "frame_ms": 33,
+            "sim_ms": 1,
+            "scene_ms": 21,
+            "flush_ms": 5
+          },
+          {
+            "frame_ms": 34,
+            "sim_ms": 0,
+            "scene_ms": 21,
+            "flush_ms": 5
+          },
+          {
+            "frame_ms": 33,
+            "sim_ms": 1,
+            "scene_ms": 21,
+            "flush_ms": 5
+          },
+          {
+            "frame_ms": 33,
+            "sim_ms": 1,
+            "scene_ms": 22,
+            "flush_ms": 5
           }
         ],
-        "frame_ms_p50": 50,
-        "frame_ms_p95": 50,
-        "frame_ms_p99": 50,
-        "frame_ms_max": 50,
-        "scene_ms_p95": 25,
-        "sim_ms_p95": 4,
-        "flush_ms_p95": 13
+        "frame_ms_p50": 33,
+        "frame_ms_p95": 34,
+        "frame_ms_p99": 34,
+        "frame_ms_max": 34,
+        "scene_ms_p95": 22,
+        "sim_ms_p95": 1,
+        "flush_ms_p95": 5
       },
-      "frame_pacing_address": "0x604a04c",
+      "frame_pacing_address": "0x60341f4",
       "frame_pacing_method": "map",
       "performance_frame_pacing": {
-        "recent_samples": 63,
-        "frame_ms_p50": 50,
-        "frame_ms_p95": 50,
-        "frame_ms_p99": 50,
-        "frame_ms_max": 50,
-        "scene_ms_p95": 25,
+        "recent_samples": 61,
+        "frame_ms_p50": 33,
+        "frame_ms_p95": 34,
+        "frame_ms_p99": 34,
+        "frame_ms_max": 34,
+        "scene_ms_p95": 22,
         "independent_display_fps": null
       },
       "actor_snapshot_alignment": {
-        "sonic_ticks": 172,
-        "controller_ticks": 172,
+        "sonic_ticks": 120,
+        "controller_ticks": 120,
         "delta_ticks": 0,
         "x_delta_fixed": 0,
         "z_delta_fixed": 0
       },
       "performance": {
         "target_display_fps": 30,
-        "measured_submission_rate_hz": 20.0,
-        "terminal_frame_ms": 34,
+        "measured_submission_rate_hz": 30.0,
+        "terminal_frame_ms": 33,
         "simulated_physics_hz": 60,
         "display_cadence_independently_verified": false
       }
@@ -2784,9 +589,9 @@
   },
   "comparisons": {},
   "sonic_asset_present": true,
-  "sonic_asset_dir": "assets/sonic-r/lod-160",
-  "sonic_asset_sha256": "4e24dc26b7bc100aa54cd3bdfd2b934291c3588becd69566e0e8560370fef724",
-  "sonic_asset_source_sha256": "fbf5451620459a0601a19233bbee8b0c1a3bdc4b8c81d6160a69c6dd6200231e",
+  "sonic_asset_dir": "assets/sonic-r/lod-280",
+  "sonic_asset_sha256": "dd15f8ab9ede32ee32bacebb52b4204b2a3661d945c8f7e580679a4c8a5c2c71",
+  "sonic_asset_source_sha256": "9da9d470d765d282d7371f2dc3d78c1f4afc8af8c0aff20f2992d47c1030c00b",
   "performance_policy": {
     "display_target_fps": 30,
     "physics_target_hz": 60,
@@ -2797,18 +602,12 @@
     "display_cadence_independently_verified": false,
     "note": "A 1s submission-rate sample and terminal frame time are diagnostic gates, not display FPS or p95."
   },
-  "probe_sha256": "d0c29fe9865aeae642fd3d6040dfefd41c47fb30d5c7af39d592423098513391",
+  "probe_sha256": "86033c1fb35d8f40252ca8b8a1c472d53cea4e8efa7381f16ffaffb99b68ba25",
   "bios_sha256": "96e106f740ab448cf89f0dd49dfbac7fe5391cb6bd6e14ad5e3061c13330266f",
   "build_exit": 0,
-  "app_sha256": "0ed6f39827514f8bffb9a01fed73daca9e135e62cab809a3ead0da7eb82698ee",
+  "app_sha256": "ca117009ac8983752ce8b0e34005f42eb6699b9536d3ec5a78aeaac0c1afee6d",
   "cue_sha256": "1fc5c7464c17d92e90f8fb1f302ad5c9aa6639c23d04c2b674ac8f9d1e08bdba",
-  "bin_sha256": "7e59624a9153e10b026b3d23b09aca2920147161a62c7dd136f13d24fea77672",
-  "iso_sha256": "950a7bba56d3693d78f283d1467adb0f76e8ceb546677720c0ee436ad51567e5",
-  "failures": [
-    "idle: telemetry checks",
-    "jump_in_place: telemetry checks",
-    "curve_route: telemetry checks",
-    "hud_pages: telemetry checks",
-    "offroad_right: telemetry checks"
-  ]
+  "bin_sha256": "42cd78304b0ada95670eee30924887b0803240a70c3f4d2dd6074d24c6ca9b11",
+  "iso_sha256": "7c38624056063c62ab3f888e7c5377f8f8979cf3daf18acf18a7a36498e0e582",
+  "failures": []
 }
