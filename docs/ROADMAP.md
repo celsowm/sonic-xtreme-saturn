@@ -122,3 +122,25 @@ Responding to the visibly sparse v2 gameplay captures, Adventure scene authoring
 ## Jade Gully concept v4 — painting-faithful Blender reconstruction (2026-11-22)
 
 The v1–v3 Blender concept used region names and a +Y strip layout that are not in the approved painting. [Concept v4](concepts/JADE_GULLY_CONCEPT_V4.md) pins the real labels (Entry Hills, Tree Village, Sky Bridges, Hex Loop, Canyon Basin) and fits a reference camera to painted landmark positions. It rebuilds the scene with original procedural checker, foliage and water materials. **Evidence:** `python3 -m unittest discover -s tests -p 'test_jade_concept*.py'` (32 tests OK) and `bash scripts/build-jade-concept-v4-mac.sh` on Blender 5.2.2 LTS (full set 4 min 42 s). The colour-family L1 distance to the painting went from 0.591 to 0.269 across seven recorded iterations. A details pass closed every gap listed after the first review: rolling Entry Hills, the spiral village walkway, canyon channels and decks, soft clouds, items, the title, labels and legend, and the hex close-up. This is an offline art target only: no Saturn geometry, collision, frame-rate or hardware claim. The next steps are the F2 indexed8 textures, then Entry Hills only on Saturn.
+
+## Jade Gully concept V6 — measured painting match + Saturn Entry Hills slice (2026-11-29)
+
+[Concept V6](concepts/JADE_GULLY_CONCEPT_V6.md) adds a painting score (`tools/score_jade_concept.py`, annotated ground truth awaiting owner approval) and a painting-warped manifest (`assets/levels/jade_gully_concept_v6.json`, navigation unchanged).
+
+**Blender concept:**
+- Area-weighted class IoU rose from 0.285 to 0.330, dominant agreement from 0.333 to 0.425, and keypoint RMS fell from 8.11% to 0.63% of width. Measured with Blender 5.2.2 LTS, full build 5 min 59 s.
+- Only the keypoint gate passes. IoU (gate 0.6), agreement (gate 0.65) and ΔE (blue 12.1, grass 15.3 against a gate of 12) fail. The gates were not relaxed.
+
+**Saturn:** `XTREME_STAGE_LAYOUT=entry_hills` builds only Entry Hills:
+- 348 of 448 render triangles.
+- Original indexed8 64×64 textures in the painting palette.
+- Rings as one-quad indexed8 sprites.
+- A per-line VDP2 sky.
+
+**Ymir run 4** (game `848b61f`, LibSaturn `df14a5e`, toolkit `573fd8a`, local evidence):
+- `idle` and `jump_in_place` PASS: p95 34 ms, 30 submissions/s.
+- `entry_run` fails p95 only: 50 ms (p50 34 ms, 29.4/s, flush 17 ms facing the cliff). It was grounded with no respawn and covered 35.5 m.
+- `hud_pages` fails: p95 50 ms, scene 30 ms.
+- Zero errors, late swaps and draw timeouts in every case.
+
+These are emulator diagnostics, not display FPS. Mednafen and physical Saturn have not been run. Next: reduce the VDP1 fill from near cliff quads and the HUD scene cost, then run Mednafen and hardware. Do not expand beyond Entry Hills until these gates pass.
