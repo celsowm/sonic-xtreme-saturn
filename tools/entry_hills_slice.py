@@ -31,6 +31,8 @@ FOOTPRINT = .92          # terrace footprint as a fraction of manifest size
 SKIRT_DEPTH = 10.0
 ROUTE_LIFT = .6          # manifest route height above terrace tops
 GOAL_ROUTE_INDEX = 5     # main route station on Entry Upper, end of the slice
+RING_SPACING = 16.0       # m; each ring costs 8 VDP1 quads (Ymir run 1: 19 rings too costly)
+MIN_CELL = 12.0          # m; Ymir run 1 at 9.5 m measured p95 50 ms
 WATERFALL_DROP = 14.0    # painted falls run 40+ m; the slice shows the top
 PALMS = ((-114.0, 14.0), (-70.0, 20.0), (-110.0, 72.0))
 
@@ -211,7 +213,7 @@ def entities(data, terraces):
     out.append({'id': 'goal', 'kind': 'goal', 'position': (gx, gy, gz - ROUTE_LIFT + .5)})
     n = 0
     for a, b in zip(route, route[1:]):
-        steps = max(1, int(math.dist(a[:2], b[:2]) // 8))
+        steps = max(1, int(math.dist(a[:2], b[:2]) // RING_SPACING))
         for s in range(1, steps + 1):
             t = s / (steps + 1)
             x, y = a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t
@@ -242,7 +244,7 @@ def build(data=None, cell=None):
         if z is None:
             raise ValueError(f'palm {k} not on a terrace')
         fixed += palm_meshes(k, x, y, z)
-    sizes = [cell] if cell else [c / 2 for c in range(16, 41)]
+    sizes = [cell] if cell else [c / 2 for c in range(int(MIN_CELL * 2), 41)]
     for size in sizes:
         meshes = list(fixed)
         for idx, t in enumerate(terraces):

@@ -65,7 +65,8 @@ class Slice(unittest.TestCase):
                 top = eh.surface_height(terraces, x, y, slopes)
                 self.assertIsNotNone(top, e['id'])
                 self.assertGreater(z, top - 1.0, e['id'])
-        self.assertGreaterEqual(sum(e['kind'] == 'ring' for e in self.ents), 8)
+        # 16 m spacing: rings cost 8 VDP1 quads each (see RING_SPACING).
+        self.assertGreaterEqual(sum(e['kind'] == 'ring' for e in self.ents), 5)
 
     def test_entry_run_lane_is_continuous_lawn(self):
         """The Ymir entry_run case holds UP (+Y) from the spawn."""
