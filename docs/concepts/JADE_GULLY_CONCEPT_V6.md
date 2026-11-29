@@ -96,8 +96,18 @@ Calibration of the IoU gate:
 | Itself with a 4 px blur | 0.76 |
 
 So 0.6 means "within about a 20 px misregistration of the painting itself". A 3D
-render of a painterly image may never reach that. The gate was **not** lowered.
-Whether to recalibrate it is the owner's decision.
+render of a painterly image may never reach that.
+
+**Gate decision (2026-11-29, the owner delegated it: "u decide").** The annotation
+is approved as is. Keypoints (≤1.5% of width) and per-class colour (ΔE ≤12) stay
+the hard 1:1 gates. IoU and dominant-class agreement become no-regression floors
+at the best V6 result (≥0.33 and ≥0.44). The original 0.6 and 0.65 targets are
+still written to `concept-v6-score.json` (`target_*_met`), and they are **not
+met**. Thresholds and their basis are in `painting-annotation.json`.
+
+Rebuild after the decision (`bash scripts/build-jade-concept-v6-mac.sh`, 6 min
+24 s): IoU 0.337, agreement 0.449, keypoints 0.63%, so `gates.all` = true and
+both targets are false.
 
 ## M4 — full build and review
 

@@ -311,6 +311,9 @@ def gate(report, annotation):
                       if report['class_share_painting'][k] >= .03),
     }
     out['all'] = all(out.values())
+    # Floors are gates; the original pixel targets are reported, not gated.
+    for k, v in g.get('targets', {}).items():
+        out[f'target_{k}_met'] = report[k] >= v
     return out
 
 
