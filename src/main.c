@@ -234,14 +234,28 @@ static sat_result_t chase_step(void) {
      * ahead, and avoid the distant map-editor / 32X prototype composition. */
     const sat_vec3_t eye={0,FX(7)/2,FX(7)};
     const sat_vec3_t target={player.velocity.x*3,FX(1),-FX(3)+player.velocity.z*3};
-#else
-#ifdef XTREME_STAGE_ENTRY_HILLS
-    /* Between the Adventure preset and the classic chase: enough height and
-     * distance to see obstacles and terrace edges ahead (owner request). */
-    const sat_vec3_t eye={0,FX(5),FX(8)};
+#elif defined(XTREME_STAGE_ENTRY_HILLS)
+    /* SM64-style orbit (as sm64sd-saturn castle.c camera_candidate): the
+     * camera sits behind the direction of motion, at height 30/65 of its
+     * distance, and keeps its last heading while Sonic stands still. */
+    static sat_fx16_t back_x=0,back_z=-FX(1);
+    const sat_fx16_t vx=player.velocity.x, vz=player.velocity.z;
+    const sat_fx16_t ax=vx<0?-vx:vx, az=vz<0?-vz:vz;
+    const sat_fx16_t hi=ax>az?ax:az, lo=ax>az?az:ax;
+    const sat_fx16_t speed=hi+lo*3/8;
+    if (speed>FX(.05)) {
+        /* Ease the heading toward the motion; the offset is unit length. */
+        const sat_fx16_t dx=-(sat_fx16_t)((int64_t)vx*FX(1)/speed);
+        const sat_fx16_t dz=-(sat_fx16_t)((int64_t)vz*FX(1)/speed);
+        back_x+=(dx-back_x)/8;
+        back_z+=(dz-back_z)/8;
+    }
+    const sat_fx16_t dist=FX(10);
+    const sat_fx16_t height=(sat_fx16_t)((int64_t)dist*30/65);
+    const sat_vec3_t eye={(sat_fx16_t)((int64_t)back_x*dist/FX(1)),height,(sat_fx16_t)((int64_t)back_z*dist/FX(1))};
+    const sat_vec3_t target={0,FX(1),0};
 #else
     const sat_vec3_t eye={0,FX(5),FX(10)};
-#endif
     const sat_vec3_t target={player.velocity.x*4,FX(1),-FX(4)+player.velocity.z*4};
 #endif
     sat_result_t rc=sat_follow_camera3d_set_offsets(&chase,&eye,&target);

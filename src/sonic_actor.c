@@ -157,6 +157,8 @@ sat_result_t xtreme_sonic_init(void) {
     return SAT_OK;
 }
 
+#define AIR_GRACE_TICKS 6u
+static uint8_t air_grace=0;
 sat_result_t xtreme_sonic_tick(const xtreme_player_t* player) {
     if(!player||!actor.ready)return fail(SAT_ERR_INVALID_ARG);
     uint8_t next=SONIC_IDLE;
@@ -166,7 +168,14 @@ sat_result_t xtreme_sonic_tick(const xtreme_player_t* player) {
         ++sonic_debug_live.landings;
     if(player->grounded)++sonic_debug_live.ground_ticks;
     else ++sonic_debug_live.air_ticks;
-    if(!player->grounded)next=player->velocity.y>0?SONIC_JUMP:SONIC_FALLING;
+    /* The grounded flag drops for a few ticks at ground-probe seams while
+     * running (Ymir: 8 air ticks mid-run). Only a sustained drop counts as
+     * falling; a brief one keeps the current ground pose. */
+    if(player->grounded)air_grace=0;
+    else if(air_grace<255u)++air_grace;
+    if(!player->grounded&&player->velocity.y>0)next=SONIC_JUMP;
+    else if(!player->grounded&&air_grace>=AIR_GRACE_TICKS)next=SONIC_FALLING;
+    else if(!player->grounded)next=actor.current_clip;
     else {
         const sat_fx16_t vx=player->velocity.x;
         const sat_fx16_t vz=player->velocity.z;
