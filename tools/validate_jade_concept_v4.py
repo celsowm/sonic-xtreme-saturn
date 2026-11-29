@@ -31,9 +31,29 @@ def region_of(xy, regions):
     return None
 
 
+def route_regions(points, regions):
+    """Region rank of each route point. Painted regions may overlap (the
+    V6 layout is warped onto the illustrated map), so a point inside several
+    rectangles takes the lowest rank not earlier than the previous point's."""
+    ids = [r['id'] for r in regions]
+    order, last = [], 0
+    for p in points:
+        ranks = [k for k, r in enumerate(regions)
+                 if r['rect'][0] <= p[0] <= r['rect'][2] and r['rect'][1] <= p[1] <= r['rect'][3]]
+        if not ranks:
+            order.append(None)
+            continue
+        later = [k for k in ranks if k >= last]
+        last = min(later) if later else min(ranks)
+        order.append(ids[last])
+    return order
+
+
 def validate(data):
-    if data.get('schema_version') != 4:
-        raise ValueError('unsupported concept schema (expected 4)')
+    # Schema 6 is the painting-warped V6 layout derived from schema 4 by
+    # tools/warp_jade_concept_v6.py; it has the same structure.
+    if data.get('schema_version') not in (4, 6):
+        raise ValueError('unsupported concept schema (expected 4 or 6)')
     bounds = data['world_bounds']
 
     def point(coords, size=3):
@@ -122,7 +142,7 @@ def validate(data):
             len({r['id'] for r in routes}) != len(routes):
         raise ValueError('distinct routes with main first required')
     main = [point(p) for p in routes[0]['points']]
-    order = [region_of(p, regions) for p in main]
+    order = route_regions(main, regions)
     if None in order:
         raise ValueError('main route leaves the painted regions')
     rank = [[r['id'] for r in regions].index(o) for o in order]

@@ -321,15 +321,16 @@ def bridge_deck(stations, width=7.0, thickness=3.0):
     return verts, faces, mats
 
 
-def treehouse_thatch_roof(cx, cy, base_z, radius, seed=0, segments=16):
+def treehouse_thatch_roof(cx, cy, base_z, radius, seed=0, segments=16, pitch=1.0):
     """Broad uneven tiered-thatched pavilion roof, not a tall cone.
 
     The eaves turn slightly upward at four organic corner lobes. The top
     rises only 0.46*radius, giving the Tree Village the low, layered roofs
     of the approved painting. 0=gold thatch, 1=shadowed fringe, 2=highlight.
-    Deterministic Blender concept ART, not Saturn geometry.
+    Deterministic Blender concept ART, not Saturn geometry. V6 `pitch`
+    scales the heights (the painting's huts have steep straw cones).
     """
-    if radius <= 0 or segments < 12:
+    if radius <= 0 or segments < 12 or pitch <= 0:
         raise ValueError('invalid hut roof shape')
     phase = ((int(seed) % 1021) / 1021.0) * math.tau
     profile = [(1.12, .03), (1.01, .115), (.82, .20),
@@ -345,9 +346,9 @@ def treehouse_thatch_roof(cx, cy, base_z, radius, seed=0, segments=16):
                     .018 * math.sin(3*a + phase))
             vertices.append((cx + r*math.cos(a),
                              cy + r*math.sin(a),
-                             base_z + radius*(zz + lift)))
+                             base_z + radius*(zz + lift)*pitch))
     tip = len(vertices)
-    vertices.append((cx, cy, base_z + .46*radius))
+    vertices.append((cx, cy, base_z + .46*radius*pitch))
     faces, mats = [], []
     for ring in range(len(profile) - 1):
         for k in range(segments):
@@ -726,4 +727,66 @@ def mountain_range(x0, x1, y, base_z, peaks, seed=7, scale=1.0):
                           (peak[0] + drop * .6, peak[1] - front, peak[2] - drop)))
             faces.append((n + 1, n + 2, n))
             mats.append(1)
+    return verts, faces, mats
+
+
+def mountain_heightfield(x0, x1, y0, y1, base_z, peak_height, nx=96, ny=18,
+                         seed=7, snow_line=.62):
+    """V6 painted mountain range: a ridged multi-octave heightfield strip.
+
+    The painting's horizon is a continuous jagged snowy range, not separate
+    cones. Heights rise from base_z at the front edge (y0) to ridges in the
+    back half, with deterministic ridged noise. Returns (verts, faces, mats):
+    material 1 marks snow (quads whose mean height is above snow_line of the
+    local peak band), 0 rock.
+    """
+    if nx < 2 or ny < 2 or x1 <= x0 or y1 <= y0 or peak_height <= 0:
+        raise ValueError("heightfield needs nx, ny >= 2, x1 > x0, y1 > y0, peak > 0")
+
+    def hash2(i, j):
+        h = (i * 374761393 + j * 668265263 + seed * 2147483647) & 0xFFFFFFFF
+        h = ((h ^ (h >> 13)) * 1274126177) & 0xFFFFFFFF
+        return (h ^ (h >> 16)) / 0xFFFFFFFF
+
+    def value_noise(x, y):
+        i, j = math.floor(x), math.floor(y)
+        fx, fy = x - i, y - j
+        sx, sy = fx * fx * (3 - 2 * fx), fy * fy * (3 - 2 * fy)
+        a, b = hash2(i, j), hash2(i + 1, j)
+        c, d = hash2(i, j + 1), hash2(i + 1, j + 1)
+        return (a + (b - a) * sx) + ((c + (d - c) * sx) - (a + (b - a) * sx)) * sy
+
+    def ridged(x, y):
+        total, amp, freq, norm = 0.0, 1.0, 1.0, 0.0
+        for _ in range(5):
+            n = 1.0 - abs(value_noise(x * freq, y * freq) * 2 - 1)
+            total += n * n * amp
+            norm += amp
+            amp *= .5
+            freq *= 2.1
+        return total / norm
+
+    verts, faces, mats = [], [], []
+    heights = []
+    for j in range(ny + 1):
+        v = j / ny
+        envelope = math.sin(min(1.0, v * 1.4) * math.pi / 2)   # rises toward the back
+        for i in range(nx + 1):
+            u = i / nx
+            x = x0 + (x1 - x0) * u
+            y = y0 + (y1 - y0) * v
+            h = ridged(x / 140.0, y / 140.0) * envelope
+            h *= .55 + .45 * value_noise(x / 420.0, 3.7)        # vary peak band
+            z = base_z + peak_height * h
+            verts.append((x, y, z))
+            heights.append(h)
+    top = max(heights) or 1.0
+    row = nx + 1
+    for j in range(ny):
+        for i in range(nx):
+            a = j * row + i
+            quad = (a, a + 1, a + row + 1, a + row)
+            faces.append(quad)
+            mean = sum(heights[k] for k in quad) / 4
+            mats.append(1 if mean > snow_line * top else 0)
     return verts, faces, mats

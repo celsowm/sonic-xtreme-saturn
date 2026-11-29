@@ -1,0 +1,292 @@
+{
+  "schema": 1,
+  "source": "docs/concepts/jade-gully-act1-concept.png",
+  "image_size": [
+    1491,
+    1055
+  ],
+  "note": "Hand-measured on a 50 px grid of the full-resolution painting (estimated +/-15 px). World points come from assets/levels/jade_gully_concept_v4.json. Ground truth for tools/score_jade_concept.py; requires owner approval. Each keypoint \"ref\" resolves its world position in whichever manifest is scored (\"world\" is the V4 value).",
+  "camera": {
+    "location": [
+      50,
+      -156,
+      310
+    ],
+    "target": [
+      14,
+      148,
+      14
+    ],
+    "lens": 40
+  },
+  "keypoints": [
+    {
+      "id": "start_pad",
+      "painting_px": [
+        98,
+        980
+      ],
+      "world": [
+        -114,
+        5,
+        6
+      ],
+      "ref": [
+        "start"
+      ]
+    },
+    {
+      "id": "goal_pad",
+      "painting_px": [
+        1410,
+        163
+      ],
+      "world": [
+        182,
+        258,
+        80
+      ],
+      "ref": [
+        "goal"
+      ]
+    },
+    {
+      "id": "hex_centre",
+      "painting_px": [
+        1020,
+        330
+      ],
+      "world": [
+        81,
+        180,
+        60
+      ],
+      "ref": [
+        "hex_loop",
+        "center"
+      ]
+    },
+    {
+      "id": "arch_apex",
+      "painting_px": [
+        470,
+        660
+      ],
+      "world": [
+        -48,
+        79,
+        26
+      ],
+      "ref": [
+        "arches",
+        "entry_grass_arch",
+        "center"
+      ],
+      "z": 26
+    },
+    {
+      "id": "arch_pool",
+      "painting_px": [
+        425,
+        790
+      ],
+      "world": [
+        -48,
+        81,
+        8
+      ],
+      "ref": [
+        "pools",
+        "entry_pool_arch",
+        "center"
+      ],
+      "z": 8,
+      "warp": false
+    },
+    {
+      "id": "entry_pool_south",
+      "painting_px": [
+        320,
+        885
+      ],
+      "world": [
+        -46,
+        19,
+        3
+      ],
+      "ref": [
+        "pools",
+        "entry_pool_south",
+        "center"
+      ],
+      "z": 3
+    },
+    {
+      "id": "main_hut_deck",
+      "painting_px": [
+        375,
+        415
+      ],
+      "world": [
+        -104,
+        161,
+        50
+      ],
+      "ref": [
+        "huts",
+        "village_main_hut",
+        "deck"
+      ]
+    },
+    {
+      "id": "hut_west_deck",
+      "painting_px": [
+        95,
+        510
+      ],
+      "world": [
+        -153,
+        143,
+        32
+      ],
+      "ref": [
+        "huts",
+        "village_hut_west",
+        "deck"
+      ]
+    },
+    {
+      "id": "hut_north_deck",
+      "painting_px": [
+        215,
+        395
+      ],
+      "world": [
+        -135,
+        207,
+        58
+      ],
+      "ref": [
+        "huts",
+        "village_hut_north",
+        "deck"
+      ]
+    },
+    {
+      "id": "hut_lookout_deck",
+      "painting_px": [
+        510,
+        405
+      ],
+      "world": [
+        -71,
+        193,
+        54
+      ],
+      "ref": [
+        "huts",
+        "village_hut_lookout",
+        "deck"
+      ]
+    },
+    {
+      "id": "hut_east_deck",
+      "painting_px": [
+        545,
+        510
+      ],
+      "world": [
+        -79,
+        151,
+        46
+      ],
+      "ref": [
+        "huts",
+        "village_hut_east",
+        "deck"
+      ]
+    },
+    {
+      "id": "tree_trunk_base",
+      "painting_px": [
+        420,
+        580
+      ],
+      "world": [
+        -113,
+        187,
+        10
+      ],
+      "ref": [
+        "giant_tree",
+        "base"
+      ]
+    }
+  ],
+  "exclude_boxes": [
+    [
+      0,
+      0,
+      790,
+      95
+    ],
+    [
+      346,
+      218,
+      540,
+      310
+    ],
+    [
+      669,
+      183,
+      863,
+      272
+    ],
+    [
+      935,
+      112,
+      1129,
+      205
+    ],
+    [
+      1255,
+      422,
+      1477,
+      535
+    ],
+    [
+      375,
+      840,
+      592,
+      935
+    ],
+    [
+      1200,
+      803,
+      1468,
+      1010
+    ],
+    [
+      55,
+      910,
+      152,
+      952
+    ],
+    [
+      1373,
+      83,
+      1462,
+      124
+    ]
+  ],
+  "gates": {
+    "keypoint_rms_pct_width": 1.5,
+    "area_weighted_iou": 0.6,
+    "dominant_class_agreement": 0.65,
+    "class_delta_e": 12.0
+  },
+  "overrides": {
+    "hex_loop.yaw_deg": 30,
+    "hex_loop.radius": 28
+  }
+}

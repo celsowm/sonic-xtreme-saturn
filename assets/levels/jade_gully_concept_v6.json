@@ -1,0 +1,2972 @@
+{
+  "schema_version": 6,
+  "name": "Jade Gully Act 1 \u2014 painting-faithful concept v4",
+  "coordinates": "metres, Blender RH Z-up; +X = right of the painting, +Y = away from the viewer",
+  "source_concept": "docs/concepts/jade-gully-act1-concept.png",
+  "status": "V6 painting-warped layout (derived from schema 4 by tools/warp_jade_concept_v6.py); offline art only",
+  "world_bounds": {
+    "x": [
+      -200,
+      240
+    ],
+    "y": [
+      -60,
+      320
+    ],
+    "z": [
+      -70,
+      120
+    ]
+  },
+  "regions": [
+    {
+      "id": "entry_hills",
+      "number": 1,
+      "title": "ENTRY HILLS",
+      "rect": [
+        -140.22,
+        -12.47,
+        -1.67,
+        120.3
+      ],
+      "notes": [
+        "Open grassy fields",
+        "Rolling terrain & pools",
+        "Exploration and ring routes"
+      ],
+      "label_uv": [
+        0.323,
+        0.842
+      ]
+    },
+    {
+      "id": "tree_village",
+      "number": 2,
+      "title": "TREE VILLAGE",
+      "rect": [
+        -190.45,
+        106.51,
+        -18.89,
+        223.88
+      ],
+      "notes": [
+        "Elevated walkways & huts",
+        "Multi-level routes",
+        "Hidden rings & shortcuts"
+      ],
+      "label_uv": [
+        0.293,
+        0.25
+      ]
+    },
+    {
+      "id": "sky_bridges",
+      "number": 3,
+      "title": "SKY BRIDGES",
+      "rect": [
+        -54.37,
+        38.22,
+        46.78,
+        227.74
+      ],
+      "notes": [
+        "Narrow checker bridges",
+        "Cloud-jump platforms",
+        "Gravity-bending setpieces"
+      ],
+      "label_uv": [
+        0.511,
+        0.214
+      ]
+    },
+    {
+      "id": "hex_loop",
+      "number": 4,
+      "title": "HEX LOOP",
+      "rect": [
+        54.98,
+        151.34,
+        110.1,
+        211.41
+      ],
+      "notes": [
+        "Massive hexagonal loop",
+        "Ring trails and half-pipes",
+        "Multiple routes (inside / around)"
+      ],
+      "label_uv": [
+        0.69,
+        0.148
+      ]
+    },
+    {
+      "id": "canyon_basin",
+      "number": 5,
+      "title": "CANYON BASIN",
+      "rect": [
+        132.9,
+        115.96,
+        219.0,
+        281.24
+      ],
+      "notes": [
+        "Large multi-level valley",
+        "Waterfalls & water channels",
+        "Wooden platforms & final climb",
+        "Goal platform"
+      ],
+      "label_uv": [
+        0.914,
+        0.453
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "main",
+      "kind": "main",
+      "points": [
+        [
+          -104.16,
+          7.43,
+          6.6
+        ],
+        [
+          -89.71,
+          26.23,
+          6.6
+        ],
+        [
+          -79.5,
+          50.51,
+          6.6
+        ],
+        [
+          -83.39,
+          64.49,
+          9
+        ],
+        [
+          -98.3,
+          77.4,
+          12.6
+        ],
+        [
+          -86.23,
+          93.91,
+          12.6
+        ],
+        [
+          -98.19,
+          110.54,
+          22
+        ],
+        [
+          -142.83,
+          118.25,
+          32.6
+        ],
+        [
+          -104.48,
+          136.28,
+          40.6
+        ],
+        [
+          -71.67,
+          135.78,
+          50.6
+        ],
+        [
+          -32.86,
+          118.23,
+          46.6
+        ],
+        [
+          -13.5,
+          113.92,
+          43
+        ],
+        [
+          -9.38,
+          135.1,
+          40.6
+        ],
+        [
+          -3.24,
+          156.98,
+          44
+        ],
+        [
+          7.0,
+          173.67,
+          46.6
+        ],
+        [
+          21.99,
+          167.23,
+          48.6
+        ],
+        [
+          33.37,
+          177.39,
+          51.1
+        ],
+        [
+          44.94,
+          169.28,
+          48
+        ],
+        [
+          61.23,
+          178.88,
+          39
+        ],
+        [
+          80.93,
+          178.68,
+          35.5
+        ],
+        [
+          99.29,
+          178.88,
+          45
+        ],
+        [
+          103.43,
+          178.96,
+          64
+        ],
+        [
+          89.02,
+          178.74,
+          84
+        ],
+        [
+          67.07,
+          178.78,
+          84
+        ],
+        [
+          55.44,
+          179.0,
+          64
+        ],
+        [
+          61.24,
+          180.88,
+          45
+        ],
+        [
+          82.96,
+          182.7,
+          37
+        ],
+        [
+          103.45,
+          184.94,
+          38
+        ],
+        [
+          158.73,
+          177.22,
+          40.6
+        ],
+        [
+          165.11,
+          196.31,
+          52.6
+        ],
+        [
+          160.62,
+          204.22,
+          52.6
+        ],
+        [
+          173.25,
+          204.49,
+          56.1
+        ],
+        [
+          148.67,
+          209.64,
+          59.6
+        ],
+        [
+          156.22,
+          210.51,
+          62.6
+        ],
+        [
+          155.81,
+          214.69,
+          62.6
+        ],
+        [
+          160.9,
+          218.66,
+          62.6
+        ],
+        [
+          182.69,
+          214.69,
+          67.6
+        ],
+        [
+          160.33,
+          224.13,
+          74.6
+        ],
+        [
+          171.28,
+          227.57,
+          80.6
+        ],
+        [
+          176.96,
+          236.15,
+          80.6
+        ]
+      ]
+    },
+    {
+      "id": "village_drop",
+      "kind": "alternate",
+      "points": [
+        [
+          -104.48,
+          136.28,
+          40.6
+        ],
+        [
+          -148.4,
+          129.93,
+          30
+        ],
+        [
+          -162.62,
+          111.22,
+          20
+        ],
+        [
+          -98.3,
+          77.4,
+          12.6
+        ]
+      ]
+    },
+    {
+      "id": "lower_islands",
+      "kind": "alternate",
+      "points": [
+        [
+          -13.5,
+          113.92,
+          43
+        ],
+        [
+          -16.9,
+          107.01,
+          18.6
+        ],
+        [
+          -8.25,
+          102.71,
+          17.6
+        ],
+        [
+          3.78,
+          95.29,
+          14.6
+        ],
+        [
+          15.84,
+          102.44,
+          17.6
+        ],
+        [
+          28.27,
+          108.12,
+          20.6
+        ],
+        [
+          43.65,
+          135.73,
+          30.6
+        ],
+        [
+          45.18,
+          155.43,
+          34.6
+        ],
+        [
+          61.23,
+          178.88,
+          39
+        ]
+      ]
+    },
+    {
+      "id": "hex_bypass",
+      "kind": "alternate",
+      "points": [
+        [
+          44.94,
+          169.28,
+          48
+        ],
+        [
+          75.6,
+          207.09,
+          44
+        ],
+        [
+          101.82,
+          207.01,
+          36
+        ],
+        [
+          158.73,
+          177.22,
+          40.6
+        ]
+      ]
+    },
+    {
+      "id": "village_north_decks",
+      "kind": "alternate",
+      "evidence": "connected_hut_walkways",
+      "visual_only": true,
+      "render_style": "candidate",
+      "points": [
+        [
+          -104.48,
+          136.28,
+          40.6
+        ],
+        [
+          -72.31,
+          126.53,
+          49.6
+        ],
+        [
+          -110.74,
+          135.44,
+          58.6
+        ],
+        [
+          -71.67,
+          135.78,
+          50.6
+        ]
+      ]
+    },
+    {
+      "id": "village_lookout_decks",
+      "kind": "alternate",
+      "evidence": "connected_hut_walkways",
+      "visual_only": true,
+      "render_style": "candidate",
+      "points": [
+        [
+          -71.67,
+          135.78,
+          50.6
+        ],
+        [
+          -41.98,
+          143.71,
+          54.6
+        ],
+        [
+          -32.86,
+          118.23,
+          46.6
+        ]
+      ]
+    },
+    {
+      "id": "sky_high_e",
+      "kind": "alternate",
+      "evidence": "platform_ring_hint",
+      "visual_only": true,
+      "render_style": "candidate",
+      "points": [
+        [
+          -9.38,
+          135.1,
+          40.6
+        ],
+        [
+          -2.65,
+          158.33,
+          46.6
+        ],
+        [
+          -8.78,
+          190.06,
+          55.6
+        ],
+        [
+          7.0,
+          173.67,
+          46.6
+        ]
+      ]
+    },
+    {
+      "id": "sky_middle_d",
+      "kind": "alternate",
+      "evidence": "platform_ring_hint",
+      "visual_only": true,
+      "render_style": "candidate",
+      "points": [
+        [
+          -9.38,
+          135.1,
+          40.6
+        ],
+        [
+          0.33,
+          136.72,
+          38.6
+        ],
+        [
+          24.24,
+          139.61,
+          34.6
+        ],
+        [
+          20.26,
+          157.22,
+          43.6
+        ],
+        [
+          33.37,
+          177.39,
+          51.1
+        ]
+      ]
+    },
+    {
+      "id": "hex_lower_underpass",
+      "kind": "alternate",
+      "visual_only": true,
+      "render_style": "candidate",
+      "evidence": "platform_ring_hint",
+      "points": [
+        [
+          61.23,
+          178.88,
+          39
+        ],
+        [
+          79.23,
+          196.86,
+          31.6
+        ],
+        [
+          95.18,
+          182.81,
+          33.6
+        ],
+        [
+          109.74,
+          193.0,
+          40.6
+        ],
+        [
+          134.39,
+          185.13,
+          38.6
+        ],
+        [
+          158.73,
+          177.22,
+          40.6
+        ]
+      ]
+    },
+    {
+      "id": "canyon_mid_stairs",
+      "kind": "alternate",
+      "visual_only": true,
+      "render_style": "candidate",
+      "evidence": "platform_ring_hint",
+      "points": [
+        [
+          158.73,
+          177.22,
+          40.6
+        ],
+        [
+          163.5,
+          188.06,
+          40.6
+        ],
+        [
+          177.59,
+          184.31,
+          44.6
+        ],
+        [
+          156.48,
+          189.18,
+          48.6
+        ],
+        [
+          167.27,
+          193.0,
+          52.6
+        ],
+        [
+          165.11,
+          196.31,
+          52.6
+        ]
+      ]
+    },
+    {
+      "id": "canyon_lower_docks",
+      "kind": "alternate",
+      "visual_only": true,
+      "render_style": "candidate",
+      "evidence": "platform_ring_hint",
+      "points": [
+        [
+          158.73,
+          177.22,
+          40.6
+        ],
+        [
+          159.58,
+          185.51,
+          16.6
+        ],
+        [
+          154.86,
+          159.8,
+          13.6
+        ],
+        [
+          167.98,
+          137.97,
+          18.6
+        ],
+        [
+          181.91,
+          165.66,
+          22.6
+        ],
+        [
+          164.43,
+          189.76,
+          16.6
+        ],
+        [
+          175.35,
+          210.57,
+          19.6
+        ],
+        [
+          164.54,
+          203.81,
+          37.6
+        ],
+        [
+          155.81,
+          214.69,
+          62.6
+        ]
+      ]
+    }
+  ],
+  "canyon_shelves": [
+    {
+      "id": "ledge_southwest",
+      "center": [
+        142.76,
+        154.8
+      ],
+      "size": [
+        22,
+        18
+      ],
+      "top": 23
+    },
+    {
+      "id": "ledge_southeast",
+      "center": [
+        205.96,
+        160.84
+      ],
+      "size": [
+        23,
+        17
+      ],
+      "top": 28
+    },
+    {
+      "id": "ledge_middlewest",
+      "center": [
+        141.16,
+        203.24
+      ],
+      "size": [
+        25,
+        18
+      ],
+      "top": 37
+    },
+    {
+      "id": "ledge_middleeast",
+      "center": [
+        208.74,
+        207.54
+      ],
+      "size": [
+        22,
+        19
+      ],
+      "top": 44
+    },
+    {
+      "id": "ledge_upperwest",
+      "center": [
+        153.46,
+        232.72
+      ],
+      "size": [
+        25,
+        20
+      ],
+      "top": 54
+    },
+    {
+      "id": "ledge_uppereast",
+      "center": [
+        202.27,
+        235.85
+      ],
+      "size": [
+        18,
+        17
+      ],
+      "top": 67
+    }
+  ],
+  "canyon_river": {
+    "id": "canyon_river_meander",
+    "region": "canyon_basin",
+    "stations": [
+      [
+        165.98,
+        129.98
+      ],
+      [
+        163.95,
+        146.93
+      ],
+      [
+        177.91,
+        164.69
+      ],
+      [
+        173.54,
+        186.1
+      ],
+      [
+        179.3,
+        203.66
+      ],
+      [
+        187.35,
+        218.21
+      ],
+      [
+        177.98,
+        233.26
+      ],
+      [
+        183.57,
+        253.8
+      ]
+    ],
+    "widths": [
+      13,
+      15,
+      20,
+      17,
+      19,
+      22,
+      17,
+      12
+    ]
+  },
+  "canyon_rim_stations": [
+    [
+      222.0,
+      132.0,
+      31
+    ],
+    [
+      223.99,
+      152.96,
+      38
+    ],
+    [
+      227.94,
+      175.72,
+      51
+    ],
+    [
+      230.77,
+      195.0,
+      62
+    ],
+    [
+      229.32,
+      213.07,
+      68
+    ],
+    [
+      224.38,
+      231.97,
+      77
+    ],
+    [
+      217.54,
+      250.34,
+      85
+    ],
+    [
+      213.96,
+      275.16,
+      91
+    ]
+  ],
+  "terraces": [
+    {
+      "id": "entry_lawn",
+      "region": "entry_hills",
+      "center": [
+        -92.07,
+        29.18
+      ],
+      "size": [
+        64,
+        52
+      ],
+      "top": 6,
+      "corner": 9
+    },
+    {
+      "id": "entry_pool_terrace",
+      "region": "entry_hills",
+      "center": [
+        -63.14,
+        38.29
+      ],
+      "size": [
+        42,
+        48
+      ],
+      "top": 3,
+      "corner": 7
+    },
+    {
+      "id": "entry_upper",
+      "region": "entry_hills",
+      "center": [
+        -96.99,
+        84.25
+      ],
+      "size": [
+        56,
+        46
+      ],
+      "top": 12,
+      "corner": 8
+    },
+    {
+      "id": "entry_arch_shelf",
+      "region": "entry_hills",
+      "center": [
+        -42.06,
+        84.91
+      ],
+      "size": [
+        52,
+        40
+      ],
+      "top": 8,
+      "corner": 7
+    },
+    {
+      "id": "entry_front_ledge",
+      "region": "entry_hills",
+      "center": [
+        -27.73,
+        12.4
+      ],
+      "size": [
+        24,
+        28
+      ],
+      "top": 1,
+      "corner": 5
+    },
+    {
+      "id": "village_floor",
+      "region": "tree_village",
+      "center": [
+        -90.35,
+        131.44
+      ],
+      "size": [
+        100,
+        76
+      ],
+      "top": 10,
+      "corner": 12
+    },
+    {
+      "id": "canyon_floor",
+      "region": "canyon_basin",
+      "center": [
+        172.99,
+        196.73
+      ],
+      "size": [
+        84,
+        150
+      ],
+      "top": 8,
+      "corner": 10
+    },
+    {
+      "id": "canyon_dock",
+      "region": "canyon_basin",
+      "center": [
+        159.71,
+        179.09
+      ],
+      "size": [
+        20,
+        20
+      ],
+      "top": 40,
+      "corner": 3
+    },
+    {
+      "id": "canyon_mid",
+      "region": "canyon_basin",
+      "center": [
+        166.99,
+        197.76
+      ],
+      "size": [
+        22,
+        20
+      ],
+      "top": 52,
+      "corner": 3
+    },
+    {
+      "id": "canyon_high",
+      "region": "canyon_basin",
+      "center": [
+        153.78,
+        216.54
+      ],
+      "size": [
+        22,
+        20
+      ],
+      "top": 62,
+      "corner": 3
+    },
+    {
+      "id": "canyon_goal",
+      "region": "canyon_basin",
+      "center": [
+        178.98,
+        238.24
+      ],
+      "size": [
+        32,
+        28
+      ],
+      "top": 80,
+      "corner": 4
+    },
+    {
+      "id": "canyon_left_column",
+      "region": "canyon_basin",
+      "center": [
+        137.92,
+        241.12
+      ],
+      "size": [
+        20,
+        22
+      ],
+      "top": 74,
+      "corner": 3
+    },
+    {
+      "id": "canyon_right_column",
+      "region": "canyon_basin",
+      "center": [
+        199.97,
+        211.21
+      ],
+      "size": [
+        22,
+        34
+      ],
+      "top": 68,
+      "corner": 3
+    },
+    {
+      "id": "canyon_front_column",
+      "region": "canyon_basin",
+      "center": [
+        195.99,
+        147.95
+      ],
+      "size": [
+        26,
+        24
+      ],
+      "top": 30,
+      "corner": 3
+    },
+    {
+      "id": "canyon_far_right",
+      "region": "canyon_basin",
+      "center": [
+        208.82,
+        238.24
+      ],
+      "size": [
+        14,
+        22
+      ],
+      "top": 92,
+      "corner": 3
+    },
+    {
+      "id": "canyon_water_block_a",
+      "region": "canyon_basin",
+      "center": [
+        159.45,
+        189.94
+      ],
+      "size": [
+        10,
+        10
+      ],
+      "top": 16,
+      "corner": 2
+    },
+    {
+      "id": "canyon_water_block_b",
+      "region": "canyon_basin",
+      "center": [
+        191.79,
+        177.12
+      ],
+      "size": [
+        12,
+        10
+      ],
+      "top": 14,
+      "corner": 2
+    },
+    {
+      "id": "canyon_water_block_c",
+      "region": "canyon_basin",
+      "center": [
+        175.35,
+        210.57
+      ],
+      "size": [
+        10,
+        10
+      ],
+      "top": 19,
+      "corner": 2
+    },
+    {
+      "id": "canyon_water_block_d",
+      "region": "canyon_basin",
+      "center": [
+        149.81,
+        159.78
+      ],
+      "size": [
+        10,
+        8
+      ],
+      "top": 13,
+      "corner": 2
+    },
+    {
+      "id": "canyon_back_column",
+      "region": "canyon_basin",
+      "center": [
+        165.86,
+        256.07
+      ],
+      "size": [
+        18,
+        14
+      ],
+      "top": 86,
+      "corner": 3
+    },
+    {
+      "id": "canyon_low_left",
+      "region": "canyon_basin",
+      "center": [
+        143.57,
+        181.2
+      ],
+      "size": [
+        12,
+        12
+      ],
+      "top": 24,
+      "corner": 2
+    },
+    {
+      "id": "canyon_low_right",
+      "region": "canyon_basin",
+      "center": [
+        207.58,
+        190.18
+      ],
+      "size": [
+        12,
+        14
+      ],
+      "top": 22,
+      "corner": 2
+    }
+  ],
+  "islands": [
+    {
+      "id": "sky_a",
+      "region": "sky_bridges",
+      "center": [
+        -9.38,
+        135.1
+      ],
+      "size": [
+        18,
+        16
+      ],
+      "top": 40,
+      "depth": 24
+    },
+    {
+      "id": "sky_b",
+      "region": "sky_bridges",
+      "center": [
+        7.0,
+        173.67
+      ],
+      "size": [
+        16,
+        14
+      ],
+      "top": 46,
+      "depth": 22
+    },
+    {
+      "id": "sky_c",
+      "region": "sky_bridges",
+      "center": [
+        33.37,
+        177.39
+      ],
+      "size": [
+        14,
+        12
+      ],
+      "top": 50.5,
+      "depth": 20
+    },
+    {
+      "id": "sky_d",
+      "region": "sky_bridges",
+      "center": [
+        24.24,
+        139.61
+      ],
+      "size": [
+        12,
+        12
+      ],
+      "top": 34,
+      "depth": 18
+    },
+    {
+      "id": "sky_e",
+      "region": "sky_bridges",
+      "center": [
+        -8.78,
+        190.06
+      ],
+      "size": [
+        12,
+        10
+      ],
+      "top": 55,
+      "depth": 18
+    },
+    {
+      "id": "low_a",
+      "region": "sky_bridges",
+      "center": [
+        -16.9,
+        107.01
+      ],
+      "size": [
+        22,
+        18
+      ],
+      "top": 18,
+      "depth": 30
+    },
+    {
+      "id": "low_b",
+      "region": "sky_bridges",
+      "center": [
+        3.78,
+        95.29
+      ],
+      "size": [
+        20,
+        16
+      ],
+      "top": 14,
+      "depth": 28
+    },
+    {
+      "id": "low_c",
+      "region": "sky_bridges",
+      "center": [
+        28.27,
+        108.12
+      ],
+      "size": [
+        18,
+        16
+      ],
+      "top": 20,
+      "depth": 28
+    },
+    {
+      "id": "low_d",
+      "region": "sky_bridges",
+      "center": [
+        43.65,
+        135.73
+      ],
+      "size": [
+        16,
+        14
+      ],
+      "top": 30,
+      "depth": 26
+    },
+    {
+      "id": "low_e",
+      "region": "sky_bridges",
+      "center": [
+        -11.55,
+        60.09
+      ],
+      "size": [
+        32,
+        24
+      ],
+      "top": 6,
+      "depth": 34
+    },
+    {
+      "id": "low_f",
+      "region": "sky_bridges",
+      "center": [
+        33.59,
+        50.56
+      ],
+      "size": [
+        28,
+        22
+      ],
+      "top": 10,
+      "depth": 34
+    },
+    {
+      "id": "low_g",
+      "region": "hex_loop",
+      "center": [
+        78.93,
+        178.68
+      ],
+      "size": [
+        34,
+        20
+      ],
+      "top": 24,
+      "depth": 26
+    }
+  ],
+  "hex_loop": {
+    "id": "hex_loop_main",
+    "region": "hex_loop",
+    "center": [
+      78.93,
+      178.68,
+      60
+    ],
+    "radius": 28,
+    "inner_ratio": 0.7,
+    "depth": 30,
+    "yaw_deg": 30
+  },
+  "arches": [
+    {
+      "id": "entry_grass_arch",
+      "region": "entry_hills",
+      "center": [
+        -42.06,
+        84.91
+      ],
+      "base_z": 8,
+      "radius": 18,
+      "thickness": 5,
+      "width": 9
+    }
+  ],
+  "pools": [
+    {
+      "id": "entry_pool_south",
+      "region": "entry_hills",
+      "center": [
+        -65.18,
+        36.26
+      ],
+      "size": [
+        28,
+        32
+      ],
+      "z": 3.06
+    },
+    {
+      "id": "entry_pool_arch",
+      "region": "entry_hills",
+      "center": [
+        -41.21,
+        86.27
+      ],
+      "size": [
+        26,
+        18
+      ],
+      "z": 8.06
+    },
+    {
+      "id": "entry_pool_west",
+      "region": "entry_hills",
+      "center": [
+        -121.19,
+        59.32
+      ],
+      "size": [
+        16,
+        18
+      ],
+      "z": 12.06
+    },
+    {
+      "id": "canyon_basin_water",
+      "region": "canyon_basin",
+      "center": [
+        172.99,
+        196.73
+      ],
+      "size": [
+        80,
+        146
+      ],
+      "z": 10
+    }
+  ],
+  "waterfalls": [
+    {
+      "id": "entry_front_fall",
+      "region": "entry_hills",
+      "top": [
+        -83.8,
+        3.92,
+        6
+      ],
+      "width": 10,
+      "height": 44
+    },
+    {
+      "id": "entry_pool_fall",
+      "region": "entry_hills",
+      "top": [
+        -53.27,
+        9.14,
+        3
+      ],
+      "width": 12,
+      "height": 41
+    },
+    {
+      "id": "island_e_fall",
+      "region": "sky_bridges",
+      "top": [
+        -9.71,
+        47.91,
+        6
+      ],
+      "width": 9,
+      "height": 44
+    },
+    {
+      "id": "island_f_fall",
+      "region": "sky_bridges",
+      "top": [
+        39.6,
+        39.0,
+        10
+      ],
+      "width": 9,
+      "height": 48
+    },
+    {
+      "id": "canyon_front_fall",
+      "region": "canyon_basin",
+      "top": [
+        196.0,
+        135.59,
+        30
+      ],
+      "width": 10,
+      "height": 20
+    },
+    {
+      "id": "canyon_mid_fall",
+      "region": "canyon_basin",
+      "top": [
+        167.43,
+        189.32,
+        52
+      ],
+      "width": 9,
+      "height": 42
+    },
+    {
+      "id": "canyon_left_fall",
+      "region": "canyon_basin",
+      "top": [
+        138.18,
+        230.97,
+        74
+      ],
+      "width": 11,
+      "height": 64
+    },
+    {
+      "id": "canyon_goal_fall",
+      "region": "canyon_basin",
+      "top": [
+        189.65,
+        226.74,
+        80
+      ],
+      "width": 12,
+      "height": 70
+    },
+    {
+      "id": "canyon_right_fall",
+      "region": "canyon_basin",
+      "top": [
+        201.09,
+        198.66,
+        68
+      ],
+      "width": 10,
+      "height": 58
+    },
+    {
+      "id": "canyon_far_fall",
+      "region": "canyon_basin",
+      "top": [
+        209.22,
+        228.54,
+        92
+      ],
+      "width": 8,
+      "height": 82
+    }
+  ],
+  "giant_tree": {
+    "id": "village_giant_tree",
+    "region": "tree_village",
+    "base": [
+      -70.13,
+      126.0,
+      10
+    ],
+    "height": 50,
+    "radius": 12,
+    "canopy_radius": 44
+  },
+  "huts": [
+    {
+      "id": "village_main_hut",
+      "region": "tree_village",
+      "deck": [
+        -71.67,
+        135.78,
+        50
+      ],
+      "size": 18.2,
+      "tiers": 2
+    },
+    {
+      "id": "village_hut_west",
+      "region": "tree_village",
+      "deck": [
+        -142.83,
+        118.25,
+        32
+      ],
+      "size": 10.4,
+      "tiers": 1
+    },
+    {
+      "id": "village_hut_north",
+      "region": "tree_village",
+      "deck": [
+        -110.74,
+        135.44,
+        58
+      ],
+      "size": 10.4,
+      "tiers": 1
+    },
+    {
+      "id": "village_hut_east",
+      "region": "tree_village",
+      "deck": [
+        -32.86,
+        118.23,
+        46
+      ],
+      "size": 10.4,
+      "tiers": 1
+    },
+    {
+      "id": "village_hut_lookout",
+      "region": "tree_village",
+      "deck": [
+        -41.98,
+        143.71,
+        54
+      ],
+      "size": 11.7,
+      "tiers": 1
+    }
+  ],
+  "walkways": [
+    {
+      "id": "village_stairs",
+      "kind": "stairs",
+      "from": [
+        -86.23,
+        93.91,
+        12.6
+      ],
+      "to": [
+        -142.83,
+        118.25,
+        32
+      ]
+    },
+    {
+      "id": "village_rope_west",
+      "kind": "rope",
+      "from": [
+        -142.83,
+        118.25,
+        32
+      ],
+      "to": [
+        -104.48,
+        136.28,
+        40
+      ]
+    },
+    {
+      "id": "village_ramp_main",
+      "kind": "stairs",
+      "from": [
+        -104.48,
+        136.28,
+        40
+      ],
+      "to": [
+        -71.67,
+        135.78,
+        50
+      ]
+    },
+    {
+      "id": "village_rope_east",
+      "kind": "rope",
+      "from": [
+        -71.67,
+        135.78,
+        50
+      ],
+      "to": [
+        -32.86,
+        118.23,
+        46
+      ]
+    },
+    {
+      "id": "village_rope_north",
+      "kind": "rope",
+      "from": [
+        -71.67,
+        135.78,
+        50
+      ],
+      "to": [
+        -110.74,
+        135.44,
+        58
+      ]
+    },
+    {
+      "id": "village_rope_lookout",
+      "kind": "rope",
+      "from": [
+        -71.67,
+        135.78,
+        50
+      ],
+      "to": [
+        -41.98,
+        143.71,
+        54
+      ]
+    },
+    {
+      "id": "village_long_bridge",
+      "kind": "rope",
+      "from": [
+        -32.86,
+        118.23,
+        46
+      ],
+      "to": [
+        -9.38,
+        135.1,
+        40
+      ]
+    },
+    {
+      "id": "sky_checker_ab",
+      "kind": "checker",
+      "from": [
+        -7.36,
+        144.36,
+        40
+      ],
+      "to": [
+        2.18,
+        166.41,
+        46
+      ]
+    },
+    {
+      "id": "sky_checker_bc",
+      "kind": "checker",
+      "from": [
+        13.4,
+        174.6,
+        46
+      ],
+      "to": [
+        27.61,
+        177.36,
+        50.5
+      ]
+    },
+    {
+      "id": "sky_checker_c_hex",
+      "kind": "checker",
+      "from": [
+        39.14,
+        175.35,
+        50.5
+      ],
+      "to": [
+        63.17,
+        178.84,
+        33
+      ]
+    },
+    {
+      "id": "canyon_dock_walk",
+      "kind": "plank",
+      "from": [
+        95.18,
+        182.81,
+        33
+      ],
+      "to": [
+        109.74,
+        193.0,
+        40
+      ]
+    },
+    {
+      "id": "canyon_stairs_mid",
+      "kind": "stairs",
+      "from": [
+        163.5,
+        188.06,
+        40
+      ],
+      "to": [
+        167.27,
+        193.0,
+        52
+      ],
+      "via": [
+        [
+          177.59,
+          184.31,
+          44
+        ],
+        [
+          156.48,
+          189.18,
+          48
+        ]
+      ]
+    },
+    {
+      "id": "canyon_stairs_high",
+      "kind": "stairs",
+      "from": [
+        160.62,
+        204.22,
+        52
+      ],
+      "to": [
+        156.22,
+        210.51,
+        62
+      ],
+      "via": [
+        [
+          173.25,
+          204.49,
+          55.5
+        ],
+        [
+          148.67,
+          209.64,
+          59
+        ]
+      ]
+    },
+    {
+      "id": "canyon_stairs_goal",
+      "kind": "stairs",
+      "from": [
+        160.9,
+        218.66,
+        62
+      ],
+      "to": [
+        171.28,
+        227.57,
+        80
+      ],
+      "via": [
+        [
+          182.69,
+          214.69,
+          67
+        ],
+        [
+          160.33,
+          224.13,
+          74
+        ]
+      ]
+    },
+    {
+      "id": "canyon_dock_a",
+      "kind": "plank",
+      "from": [
+        164.43,
+        189.76,
+        16
+      ],
+      "to": [
+        175.35,
+        210.57,
+        19
+      ]
+    },
+    {
+      "id": "canyon_dock_b",
+      "kind": "plank",
+      "from": [
+        154.86,
+        159.8,
+        13
+      ],
+      "to": [
+        159.58,
+        185.51,
+        16
+      ]
+    },
+    {
+      "id": "village_rope_lookout_east",
+      "kind": "rope",
+      "from": [
+        -41.98,
+        143.71,
+        54
+      ],
+      "to": [
+        -32.86,
+        118.23,
+        46
+      ]
+    },
+    {
+      "id": "village_trunk_ramp_a",
+      "kind": "stairs",
+      "from": [
+        -104.48,
+        136.28,
+        40
+      ],
+      "to": [
+        -72.31,
+        126.53,
+        49
+      ],
+      "curvature": 3.8,
+      "structure": "root_supported"
+    },
+    {
+      "id": "village_trunk_ramp_b",
+      "kind": "stairs",
+      "from": [
+        -72.31,
+        126.53,
+        49
+      ],
+      "to": [
+        -110.74,
+        135.44,
+        58
+      ],
+      "curvature": -3,
+      "structure": "root_supported"
+    },
+    {
+      "id": "canyon_mid_stairs_exit",
+      "kind": "plank",
+      "from": [
+        167.41,
+        192.78,
+        52.0
+      ],
+      "to": [
+        164.97,
+        196.53,
+        52.0
+      ]
+    }
+  ],
+  "navigation_transfers": [
+    {
+      "id": "sky_high_a_cloud_spring",
+      "route": "sky_high_e",
+      "from": [
+        -9.38,
+        135.1,
+        40.6
+      ],
+      "to": [
+        -2.65,
+        158.33,
+        46.6
+      ],
+      "mode": "spring",
+      "landing": "sky_cloud_high",
+      "physics_verified": false
+    },
+    {
+      "id": "sky_high_cloud_e_spring",
+      "route": "sky_high_e",
+      "from": [
+        -2.65,
+        158.33,
+        46.6
+      ],
+      "to": [
+        -8.78,
+        190.06,
+        55.6
+      ],
+      "mode": "spring",
+      "landing": "sky_e",
+      "physics_verified": false
+    },
+    {
+      "id": "sky_high_e_drop",
+      "route": "sky_high_e",
+      "from": [
+        -8.78,
+        190.06,
+        55.6
+      ],
+      "to": [
+        7.0,
+        173.67,
+        46.6
+      ],
+      "mode": "drop",
+      "landing": "sky_b",
+      "physics_verified": false
+    },
+    {
+      "id": "sky_mid_a_cloud_drop",
+      "route": "sky_middle_d",
+      "from": [
+        -9.38,
+        135.1,
+        40.6
+      ],
+      "to": [
+        0.33,
+        136.72,
+        38.6
+      ],
+      "mode": "drop",
+      "landing": "sky_cloud_mid",
+      "physics_verified": false
+    },
+    {
+      "id": "sky_mid_cloud_d_jump",
+      "route": "sky_middle_d",
+      "from": [
+        0.33,
+        136.72,
+        38.6
+      ],
+      "to": [
+        24.24,
+        139.61,
+        34.6
+      ],
+      "mode": "jump",
+      "landing": "sky_d",
+      "physics_verified": false
+    },
+    {
+      "id": "sky_mid_d_east_cloud_spring",
+      "route": "sky_middle_d",
+      "from": [
+        24.24,
+        139.61,
+        34.6
+      ],
+      "to": [
+        20.26,
+        157.22,
+        43.6
+      ],
+      "mode": "spring",
+      "landing": "sky_cloud_mid_east",
+      "physics_verified": false
+    },
+    {
+      "id": "sky_mid_east_cloud_c_spring",
+      "route": "sky_middle_d",
+      "from": [
+        20.26,
+        157.22,
+        43.6
+      ],
+      "to": [
+        33.37,
+        177.39,
+        51.1
+      ],
+      "mode": "spring",
+      "landing": "sky_c",
+      "physics_verified": false
+    },
+    {
+      "id": "low_entry_drop",
+      "route": "lower_islands",
+      "from": [
+        -13.5,
+        113.92,
+        43
+      ],
+      "to": [
+        -16.9,
+        107.01,
+        18.6
+      ],
+      "mode": "drop",
+      "landing": "low_a",
+      "physics_verified": false
+    },
+    {
+      "id": "low_a_cloud_west_jump",
+      "route": "lower_islands",
+      "from": [
+        -16.9,
+        107.01,
+        18.6
+      ],
+      "to": [
+        -8.25,
+        102.71,
+        17.6
+      ],
+      "mode": "jump",
+      "landing": "sky_cloud_low_west",
+      "physics_verified": false
+    },
+    {
+      "id": "low_cloud_west_b_drop",
+      "route": "lower_islands",
+      "from": [
+        -8.25,
+        102.71,
+        17.6
+      ],
+      "to": [
+        3.78,
+        95.29,
+        14.6
+      ],
+      "mode": "drop",
+      "landing": "low_b",
+      "physics_verified": false
+    },
+    {
+      "id": "low_b_cloud_east_spring",
+      "route": "lower_islands",
+      "from": [
+        3.78,
+        95.29,
+        14.6
+      ],
+      "to": [
+        15.84,
+        102.44,
+        17.6
+      ],
+      "mode": "spring",
+      "landing": "sky_cloud_low_east",
+      "physics_verified": false
+    },
+    {
+      "id": "low_cloud_east_c_jump",
+      "route": "lower_islands",
+      "from": [
+        15.84,
+        102.44,
+        17.6
+      ],
+      "to": [
+        28.27,
+        108.12,
+        20.6
+      ],
+      "mode": "jump",
+      "landing": "low_c",
+      "physics_verified": false
+    },
+    {
+      "id": "low_c_d_jump",
+      "route": "lower_islands",
+      "from": [
+        28.27,
+        108.12,
+        20.6
+      ],
+      "to": [
+        43.65,
+        135.73,
+        30.6
+      ],
+      "mode": "jump",
+      "landing": "low_d",
+      "physics_verified": false
+    },
+    {
+      "id": "low_d_cloud_hex_jump",
+      "route": "lower_islands",
+      "from": [
+        43.65,
+        135.73,
+        30.6
+      ],
+      "to": [
+        45.18,
+        155.43,
+        34.6
+      ],
+      "mode": "jump",
+      "landing": "sky_cloud_hex_entry",
+      "physics_verified": false
+    },
+    {
+      "id": "low_cloud_hex_rejoin",
+      "route": "lower_islands",
+      "from": [
+        45.18,
+        155.43,
+        34.6
+      ],
+      "to": [
+        61.23,
+        178.88,
+        39
+      ],
+      "mode": "jump",
+      "landing": "main",
+      "physics_verified": false
+    },
+    {
+      "id": "hex_under_entry_drop",
+      "route": "hex_lower_underpass",
+      "from": [
+        61.23,
+        178.88,
+        39
+      ],
+      "to": [
+        79.23,
+        196.86,
+        31.6
+      ],
+      "mode": "drop",
+      "landing": "hex_lower_step_a",
+      "physics_verified": false
+    },
+    {
+      "id": "hex_under_first_jump",
+      "route": "hex_lower_underpass",
+      "from": [
+        79.23,
+        196.86,
+        31.6
+      ],
+      "to": [
+        95.18,
+        182.81,
+        33.6
+      ],
+      "mode": "jump",
+      "landing": "hex_lower_step_b",
+      "physics_verified": false
+    },
+    {
+      "id": "hex_under_canyon_jump",
+      "route": "hex_lower_underpass",
+      "from": [
+        109.74,
+        193.0,
+        40.6
+      ],
+      "to": [
+        134.39,
+        185.13,
+        38.6
+      ],
+      "mode": "jump",
+      "landing": "hex_lower_step_d",
+      "physics_verified": false
+    },
+    {
+      "id": "hex_under_rejoin",
+      "route": "hex_lower_underpass",
+      "from": [
+        134.39,
+        185.13,
+        38.6
+      ],
+      "to": [
+        158.73,
+        177.22,
+        40.6
+      ],
+      "mode": "jump",
+      "landing": "main",
+      "physics_verified": false
+    },
+    {
+      "id": "canyon_mid_side_entry",
+      "route": "canyon_mid_stairs",
+      "from": [
+        158.73,
+        177.22,
+        40.6
+      ],
+      "to": [
+        163.5,
+        188.06,
+        40.6
+      ],
+      "mode": "jump",
+      "landing": "canyon_middle_stair_start",
+      "physics_verified": false
+    },
+    {
+      "id": "canyon_low_drop",
+      "route": "canyon_lower_docks",
+      "from": [
+        158.73,
+        177.22,
+        40.6
+      ],
+      "to": [
+        159.58,
+        185.51,
+        16.6
+      ],
+      "mode": "drop",
+      "landing": "canyon_low_dock_south",
+      "physics_verified": false
+    },
+    {
+      "id": "canyon_low_to_deck_c",
+      "route": "canyon_lower_docks",
+      "from": [
+        154.86,
+        159.8,
+        13.6
+      ],
+      "to": [
+        167.98,
+        137.97,
+        18.6
+      ],
+      "mode": "jump",
+      "landing": "canyon_deck_c",
+      "physics_verified": false
+    },
+    {
+      "id": "canyon_low_c_to_a",
+      "route": "canyon_lower_docks",
+      "from": [
+        167.98,
+        137.97,
+        18.6
+      ],
+      "to": [
+        181.91,
+        165.66,
+        22.6
+      ],
+      "mode": "jump",
+      "landing": "canyon_deck_a",
+      "physics_verified": false
+    },
+    {
+      "id": "canyon_low_a_to_dock",
+      "route": "canyon_lower_docks",
+      "from": [
+        181.91,
+        165.66,
+        22.6
+      ],
+      "to": [
+        164.43,
+        189.76,
+        16.6
+      ],
+      "mode": "drop",
+      "landing": "canyon_low_dock_north",
+      "physics_verified": false
+    },
+    {
+      "id": "canyon_low_spring_step",
+      "route": "canyon_lower_docks",
+      "from": [
+        175.35,
+        210.57,
+        19.6
+      ],
+      "to": [
+        164.54,
+        203.81,
+        37.6
+      ],
+      "mode": "spring",
+      "landing": "canyon_middle_step",
+      "physics_verified": false
+    },
+    {
+      "id": "canyon_low_step_rejoin",
+      "route": "canyon_lower_docks",
+      "from": [
+        164.54,
+        203.81,
+        37.6
+      ],
+      "to": [
+        155.81,
+        214.69,
+        62.6
+      ],
+      "mode": "spring",
+      "landing": "main",
+      "physics_verified": false
+    }
+  ],
+  "clouds": [
+    {
+      "id": "cloud_platform_1",
+      "region": "sky_bridges",
+      "center": [
+        -2.65,
+        158.33,
+        43
+      ],
+      "radius": 5
+    },
+    {
+      "id": "cloud_platform_2",
+      "region": "sky_bridges",
+      "center": [
+        20.26,
+        157.22,
+        42
+      ],
+      "radius": 4.5
+    },
+    {
+      "id": "cloud_platform_3",
+      "region": "sky_bridges",
+      "center": [
+        13.18,
+        125.55,
+        28
+      ],
+      "radius": 5
+    }
+  ],
+  "springs": [
+    [
+      -80.94,
+      57.43,
+      6
+    ],
+    [
+      -45.9,
+      51.55,
+      3
+    ],
+    [
+      -83.55,
+      93.76,
+      12
+    ],
+    [
+      3.78,
+      95.29,
+      14
+    ],
+    [
+      28.27,
+      108.12,
+      20
+    ],
+    [
+      -16.9,
+      107.01,
+      18
+    ],
+    [
+      33.59,
+      50.56,
+      10
+    ]
+  ],
+  "start": [
+    -104.16,
+    7.43,
+    6
+  ],
+  "goal": [
+    176.96,
+    236.15,
+    80
+  ],
+  "render": {
+    "width": 1491,
+    "height": 1055,
+    "samples": 48
+  },
+  "overlay": {
+    "title": "JADE GULLY - MAP CONCEPT",
+    "subtitle": "ACT 1  -  LAYOUT / EXPLORATION MAP",
+    "title_uv": [
+      0.354,
+      0.047
+    ],
+    "legend_uv": [
+      0.894,
+      0.855
+    ]
+  },
+  "hills": [
+    {
+      "id": "hill_lawn_west",
+      "region": "entry_hills",
+      "center": [
+        -108.77,
+        36.14
+      ],
+      "radii": [
+        10,
+        8.8
+      ],
+      "base_z": 6,
+      "height": 7.2
+    },
+    {
+      "id": "hill_lawn_east",
+      "region": "entry_hills",
+      "center": [
+        -79.89,
+        17.92
+      ],
+      "radii": [
+        8.8,
+        7.5
+      ],
+      "base_z": 6,
+      "height": 5.4
+    },
+    {
+      "id": "hill_upper_west",
+      "region": "entry_hills",
+      "center": [
+        -116.56,
+        92.98
+      ],
+      "radii": [
+        10,
+        10
+      ],
+      "base_z": 12,
+      "height": 9
+    },
+    {
+      "id": "hill_upper_east",
+      "region": "entry_hills",
+      "center": [
+        -76.22,
+        84.38
+      ],
+      "radii": [
+        7.5,
+        7.5
+      ],
+      "base_z": 12,
+      "height": 5.4
+    },
+    {
+      "id": "hill_arch_shelf",
+      "region": "entry_hills",
+      "center": [
+        -30.74,
+        74.57
+      ],
+      "radii": [
+        7.5,
+        6.2
+      ],
+      "base_z": 8,
+      "height": 5.4
+    },
+    {
+      "id": "hill_pool_terrace",
+      "region": "entry_hills",
+      "center": [
+        -66.53,
+        55.16
+      ],
+      "radii": [
+        6.2,
+        5
+      ],
+      "base_z": 3,
+      "height": 4.5
+    },
+    {
+      "id": "hill_front_ledge",
+      "region": "entry_hills",
+      "center": [
+        -23.01,
+        16.91
+      ],
+      "radii": [
+        6.2,
+        6.2
+      ],
+      "base_z": 1,
+      "height": 4.5
+    }
+  ],
+  "slopes": [
+    {
+      "id": "slope_lawn_upper",
+      "region": "entry_hills",
+      "from": [
+        -86.11,
+        51.52,
+        6
+      ],
+      "to": [
+        -81.74,
+        70.35,
+        12
+      ],
+      "width": 16
+    },
+    {
+      "id": "slope_lawn_arch",
+      "region": "entry_hills",
+      "from": [
+        -73.96,
+        56.29,
+        6
+      ],
+      "to": [
+        -62.89,
+        71.25,
+        8
+      ],
+      "width": 10
+    }
+  ],
+  "spiral": {
+    "id": "village_spiral_stair",
+    "region": "tree_village",
+    "center": [
+      -70.13,
+      126.0
+    ],
+    "radius": 22,
+    "z0": 12,
+    "z1": 46,
+    "turns": 1.25,
+    "deck_z": 46
+  },
+  "platforms": [
+    {
+      "id": "canyon_deck_a",
+      "region": "canyon_basin",
+      "deck": [
+        181.91,
+        165.66,
+        22
+      ],
+      "size": 6
+    },
+    {
+      "id": "canyon_deck_b",
+      "region": "canyon_basin",
+      "deck": [
+        145.12,
+        202.85,
+        30
+      ],
+      "size": 5
+    },
+    {
+      "id": "canyon_deck_c",
+      "region": "canyon_basin",
+      "deck": [
+        167.98,
+        137.97,
+        18
+      ],
+      "size": 6
+    },
+    {
+      "id": "canyon_deck_d",
+      "region": "canyon_basin",
+      "deck": [
+        213.89,
+        175.52,
+        20
+      ],
+      "size": 5
+    }
+  ],
+  "channels": [
+    {
+      "id": "channel_goal",
+      "region": "canyon_basin",
+      "from": [
+        183.39,
+        250.01,
+        80
+      ],
+      "to": [
+        189.57,
+        227.83,
+        80
+      ],
+      "width": 5
+    },
+    {
+      "id": "channel_right",
+      "region": "canyon_basin",
+      "from": [
+        198.88,
+        220.51,
+        68
+      ],
+      "to": [
+        201.02,
+        199.75,
+        68
+      ],
+      "width": 5
+    },
+    {
+      "id": "channel_left",
+      "region": "canyon_basin",
+      "from": [
+        137.87,
+        249.85,
+        74
+      ],
+      "to": [
+        138.14,
+        232.17,
+        74
+      ],
+      "width": 5
+    },
+    {
+      "id": "channel_far",
+      "region": "canyon_basin",
+      "from": [
+        208.78,
+        247.06,
+        92
+      ],
+      "to": [
+        209.15,
+        229.66,
+        92
+      ],
+      "width": 4
+    }
+  ],
+  "monitors": [
+    [
+      -99.15,
+      33.85,
+      6
+    ],
+    [
+      -52.66,
+      90.92,
+      8
+    ],
+    [
+      -113.3,
+      79.11,
+      12
+    ],
+    [
+      -29.81,
+      9.42,
+      1
+    ],
+    [
+      -10.52,
+      135.62,
+      40
+    ],
+    [
+      -18.95,
+      59.79,
+      6
+    ],
+    [
+      185.27,
+      245.49,
+      80
+    ]
+  ],
+  "stars": [
+    [
+      -3.98,
+      163.84,
+      54
+    ],
+    [
+      48.96,
+      159.31,
+      60
+    ],
+    [
+      119.13,
+      208.55,
+      62
+    ],
+    [
+      -21.17,
+      105.32,
+      34
+    ],
+    [
+      147.37,
+      228.75,
+      84
+    ]
+  ],
+  "sky_cloud_landings": [
+    {
+      "id": "sky_cloud_high",
+      "region": "sky_bridges",
+      "center": [
+        -2.65,
+        158.33,
+        46
+      ],
+      "radius": 6.3,
+      "tier": "high",
+      "structure": "cloud_landing"
+    },
+    {
+      "id": "sky_cloud_mid",
+      "region": "sky_bridges",
+      "center": [
+        0.33,
+        136.72,
+        38
+      ],
+      "radius": 6,
+      "tier": "middle",
+      "structure": "cloud_landing"
+    },
+    {
+      "id": "sky_cloud_low_west",
+      "region": "sky_bridges",
+      "center": [
+        -8.25,
+        102.71,
+        17
+      ],
+      "radius": 5.6,
+      "tier": "low",
+      "structure": "cloud_landing"
+    },
+    {
+      "id": "sky_cloud_low_east",
+      "region": "sky_bridges",
+      "center": [
+        15.84,
+        102.44,
+        17
+      ],
+      "radius": 5.6,
+      "tier": "low",
+      "structure": "cloud_landing"
+    },
+    {
+      "id": "sky_cloud_mid_east",
+      "region": "sky_bridges",
+      "center": [
+        20.26,
+        157.22,
+        43
+      ],
+      "radius": 5.8,
+      "tier": "middle",
+      "structure": "cloud_landing"
+    },
+    {
+      "id": "sky_cloud_hex_entry",
+      "region": "sky_bridges",
+      "center": [
+        45.18,
+        155.43,
+        34
+      ],
+      "radius": 5.6,
+      "tier": "low",
+      "structure": "cloud_landing"
+    }
+  ],
+  "canyon_route_landings": [
+    {
+      "id": "hex_lower_step_a",
+      "region": "hex_loop",
+      "center": [
+        79.23,
+        196.86,
+        31
+      ],
+      "radius": 6.5,
+      "material": "checker_rock",
+      "collision_verified": false
+    },
+    {
+      "id": "hex_lower_step_b",
+      "region": "hex_loop",
+      "center": [
+        95.18,
+        182.81,
+        33
+      ],
+      "radius": 6,
+      "material": "checker_rock",
+      "collision_verified": false
+    },
+    {
+      "id": "hex_lower_step_c",
+      "region": "hex_loop",
+      "center": [
+        109.74,
+        193.0,
+        40
+      ],
+      "radius": 6,
+      "material": "checker_rock",
+      "collision_verified": false
+    },
+    {
+      "id": "hex_lower_step_d",
+      "region": "canyon_basin",
+      "center": [
+        134.39,
+        185.13,
+        38
+      ],
+      "radius": 7,
+      "material": "checker_rock",
+      "collision_verified": false
+    },
+    {
+      "id": "canyon_low_dock_south",
+      "region": "canyon_basin",
+      "center": [
+        159.58,
+        185.51,
+        16
+      ],
+      "radius": 5.8,
+      "material": "wood",
+      "collision_verified": false
+    },
+    {
+      "id": "canyon_low_dock_west",
+      "region": "canyon_basin",
+      "center": [
+        154.86,
+        159.8,
+        13
+      ],
+      "radius": 5.8,
+      "material": "wood",
+      "collision_verified": false
+    },
+    {
+      "id": "canyon_low_dock_north",
+      "region": "canyon_basin",
+      "center": [
+        164.43,
+        189.76,
+        16
+      ],
+      "radius": 5.8,
+      "material": "wood",
+      "collision_verified": false
+    },
+    {
+      "id": "canyon_low_dock_east",
+      "region": "canyon_basin",
+      "center": [
+        175.35,
+        210.57,
+        19
+      ],
+      "radius": 5.8,
+      "material": "wood",
+      "collision_verified": false
+    },
+    {
+      "id": "canyon_middle_step",
+      "region": "canyon_basin",
+      "center": [
+        164.54,
+        203.81,
+        37
+      ],
+      "radius": 7,
+      "material": "checker_rock",
+      "collision_verified": false
+    },
+    {
+      "id": "canyon_middle_stair_start",
+      "region": "canyon_basin",
+      "center": [
+        163.5,
+        188.06,
+        40
+      ],
+      "radius": 5.5,
+      "material": "checker_rock",
+      "collision_verified": false
+    },
+    {
+      "id": "canyon_middle_stair_exit",
+      "region": "canyon_basin",
+      "center": [
+        167.27,
+        193.0,
+        52
+      ],
+      "radius": 5.5,
+      "material": "checker_rock",
+      "collision_verified": false
+    }
+  ]
+}

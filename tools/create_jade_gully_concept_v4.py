@@ -25,6 +25,11 @@ sys.path.insert(0, str(ROOT))
 from tools.validate_jade_concept_v4 import DEFAULT, validate  # noqa: E402
 from tools import jade_concept_v4_geometry as geo  # noqa: E402
 from tools.compile_jade_navigation_v5 import compile_navigation  # noqa: E402
+from tools import score_jade_concept as score  # noqa: E402
+import os  # noqa: E402
+
+# V6: build from the painting-warped manifest unless told otherwise.
+MANIFEST = Path(os.environ.get('JADE_MANIFEST', str(DEFAULT)))
 
 CONCEPT_PNG = ROOT / 'docs/concepts/jade-gully-act1-concept.png'
 OVERLAY = 'MAP_OVERLAY'
@@ -100,11 +105,11 @@ def waterfall_material(name):
     wave = nodes.new('ShaderNodeTexWave')
     wave.wave_type = 'BANDS'
     wave.bands_direction = 'X'
-    wave.inputs['Scale'].default_value = .22
-    wave.inputs['Distortion'].default_value = 4.0
+    wave.inputs['Scale'].default_value = .6     # V6: finer streaks than V5
+    wave.inputs['Distortion'].default_value = 2.0
     ramp = nodes.new('ShaderNodeValToRGB')
-    ramp.color_ramp.elements[0].color = (.06, .32, .85, 1)
-    ramp.color_ramp.elements[1].position = .8
+    ramp.color_ramp.elements[0].color = (.08, .36, .88, 1)
+    ramp.color_ramp.elements[1].position = .72
     ramp.color_ramp.elements[1].color = (.85, .95, 1.0, 1)
     links.new(coord.outputs['Object'], wave.inputs['Vector'])
     links.new(wave.outputs['Fac'], ramp.inputs['Fac'])
@@ -112,7 +117,7 @@ def waterfall_material(name):
     links.new(ramp.outputs['Color'], b.inputs['Base Color'])
     socket = b.inputs.get('Emission Color') or b.inputs.get('Emission')
     links.new(ramp.outputs['Color'], socket)
-    b.inputs['Emission Strength'].default_value = .18
+    b.inputs['Emission Strength'].default_value = .22
     return m
 
 
@@ -229,9 +234,10 @@ def sky_panel_material(name):
 def build_palette():
     """Colours sampled by eye from the approved painting (sRGB-ish linear)."""
     return {
-        'grass': checker('grass checker (painting top)', (.045, .33, .02), (.15, .50, .03), 4.0),
+        # V6 colours re-sampled against the painting's measured class means.
+        'grass': checker('grass checker (painting top)', (.07, .34, .004), (.22, .56, .006), 4.0),
         'grass_dark': checker('grass checker arch shade', (.03, .26, .02), (.10, .40, .03), 3.0),
-        'cliff': checker('ochre/brown checker cliff', (.56, .17, .025), (.19, .05, .012), 4.0),
+        'cliff': checker('ochre/brown checker cliff', (.66, .16, .018), (.24, .06, .01), 4.0),
         'underside': flat('floating island rock underside', (.28, .14, .06), .95),
         'hex_outer': checker('hex loop green checker shell', (.05, .34, .06), (.12, .52, .10), 4.0),
         'hex_inner': checker('hex loop blue running surface', (.03, .14, .55), (.08, .30, .80), 4.0, emission=.10),
@@ -259,10 +265,12 @@ def build_palette():
         'hud_brown': hud_material('legend island side', (.55, .22, .04)),
         'abyss': flat('blue void under the clouds', (.02, .10, .55), 1.0, emission=.9),
         'bark': flat('giant tree bark', (.16, .08, .03), .9),
-        'canopy': leafy('tree canopy', (.02, .18, .02), (.07, .40, .03), .45),
-        'canopy_light': leafy('tree canopy light', (.05, .30, .02), (.16, .55, .04), .45),
-        'jungle': leafy('jungle canopy', (.006, .06, .012), (.03, .22, .03), .5),
-        'jungle_light': leafy('jungle canopy lit', (.02, .14, .02), (.08, .36, .04), .5),
+        # V6: the painted giant-tree crown and back forest are deep green.
+        'canopy': leafy('tree canopy', (.008, .07, .012), (.035, .20, .02), .45),
+        'canopy_light': leafy('tree canopy light', (.02, .13, .015), (.07, .30, .03), .45),
+        # V6: the painted jungle is sunlit and saturated, not near-black.
+        'jungle': leafy('jungle canopy', (.012, .09, .018), (.07, .34, .035), .5),
+        'jungle_light': leafy('jungle canopy lit', (.03, .17, .02), (.10, .38, .03), .5),
         'bush': leafy('bush', (.02, .20, .02), (.07, .40, .03), .9),
         'sky_panel': sky_panel_material('painted sky backdrop'),
         'palm': flat('palm fronds', (.08, .48, .05), .8),
@@ -270,24 +278,56 @@ def build_palette():
         'wood': flat('wood deck', (.40, .20, .06), .85),
         'plank': flat('light planks', (.62, .36, .12), .85),
         'rope': flat('rope', (.70, .52, .26), .9),
-        'thatch': flat('sunlit woven thatch', (.66, .43, .12), .9, emission=.025),
+        'thatch': flat('sunlit woven thatch', (.80, .50, .06), .9, emission=.03),
         'thatch_shadow': flat('layered thatch shadow fringe', (.28, .16, .065), 1.0),
-        'thatch_highlight': flat('sunlit woven thatch highlights', (.85, .64, .25), .9),
+        'thatch_highlight': flat('sunlit woven thatch highlights', (.95, .72, .18), .9),
         'riverbank': flat('river forest bank', (.085, .23, .045), .95),
         'hut_wall': flat('hut wall', (.55, .32, .10), .9),
         'warm_window': flat('hut warm windows', (1.0, .55, .11), .7, emission=.60),
         'dark': flat('door shadow', (.04, .03, .02), 1.0),
-        'gold': flat('rings', (1.0, .72, .05), .3, emission=.55, metallic=.6),
+        'gold': flat('rings', (1.0, .62, .02), .3, emission=.3, metallic=.6),
         'route': flat('main route arrow', (1.0, .80, .12), .5, emission=.9),
         'alt_route': flat('alternate route dots', (.55, .10, .95), .5, emission=.8),
         'nav_candidate': flat('candidate bridge route dots', (.12, .88, .72), .5, emission=.7),
         'spring_base': flat('spring base', (.55, .55, .60), .5),
         'spring_top': flat('spring pad', (.95, .20, .60), .4, emission=.35),
         'pad_glow': flat('start/goal glow', (1.0, .70, .95), .4, emission=1.6),
-        'mountain': flat('distant mountain', (.20, .22, .48), 1.0, emission=.30),
-        'snow': flat('snow cap', (.90, .92, 1.0), 1.0, emission=.35),
+        'mountain': flat('distant mountain', (.16, .20, .38), 1.0, emission=.10),
+        'snow': flat('snow cap', (.92, .94, 1.0), .9, emission=.25),
         'far_hill': flat('far jungle hill', (.03, .16, .10), 1.0, emission=.05),
     }
+
+
+HAZE_RGB = (.42, .58, .95)      # painted aerial-perspective blue
+HAZE_NEAR, HAZE_FAR, HAZE_MAX = 420.0, 950.0, .42
+
+
+def apply_aerial_haze(skip=('hud', 'label', 'title', 'legend', 'badge', 'sky backdrop')):
+    """V6: the painting fades distant islands, jungle and mountains toward
+    blue. Insert a camera-distance mix toward a haze emission into every
+    scene material (HUD and sky panel excluded). Offline art only."""
+    for m in bpy.data.materials:
+        if any(k in m.name.lower() for k in skip) or not m.node_tree:
+            continue
+        nodes, links = m.node_tree.nodes, m.node_tree.links
+        out = next((n for n in nodes if n.type == 'OUTPUT_MATERIAL'), None)
+        if out is None or not out.inputs['Surface'].is_linked:
+            continue
+        src = out.inputs['Surface'].links[0].from_socket
+        cam = nodes.new('ShaderNodeCameraData')
+        rng = nodes.new('ShaderNodeMapRange')
+        rng.inputs['From Min'].default_value = HAZE_NEAR
+        rng.inputs['From Max'].default_value = HAZE_FAR
+        rng.inputs['To Max'].default_value = HAZE_MAX
+        rng.clamp = True
+        haze = nodes.new('ShaderNodeEmission')
+        haze.inputs['Color'].default_value = (*HAZE_RGB, 1)
+        mix = nodes.new('ShaderNodeMixShader')
+        links.new(cam.outputs['View Distance'], rng.inputs['Value'])
+        links.new(rng.outputs['Result'], mix.inputs['Fac'])
+        links.new(src, mix.inputs[1])
+        links.new(haze.outputs['Emission'], mix.inputs[2])
+        links.new(mix.outputs['Shader'], out.inputs['Surface'])
 
 
 # ---------------------------------------------------------------- builders
@@ -442,13 +482,16 @@ def build_ground(data, pal):
                                      roughness=.13 if t['region'] == 'canyon_basin' else .10)
         v, f, m = geo.stratified_plateau(poly, t['top'], CLIFF_FOOT,
                                          lip=1.6 if t['region'] == 'canyon_basin' else 1.2)
+        # V6: the painting has no lawn under the tree village, only jungle
+        # floor below the trunk and decks.
+        top_mat = pal['jungle'] if t['id'] == 'village_floor' else pal['grass']
         mesh('terrace_' + t['id'], v, f,
-             [pal['grass'], pal['cliff'], pal['underside']], m)
+             [top_mat, pal['cliff'], pal['underside']], m)
     for i in data['islands']:
         seed = sum((k + 1) * ord(ch) for k, ch in enumerate(i['id']))
         poly = geo.organic_footprint(*i['center'], *i['size'], seed=seed,
                                      segments=20, roughness=.15)
-        band = min(6.0, i['depth'] * .3)
+        band = min(11.0, i['depth'] * .5)   # V6: thicker painted checker band
         v, f, m = geo.floating_island(poly, i['top'], band, i['depth'])
         mesh('island_' + i['id'], v, f,
              [pal['grass'], pal['cliff'], pal['underside'], pal['underside']], m)
@@ -497,7 +540,11 @@ def hex_tilt_matrix(data):
     # 60% of the full face-on tilt: the opening reads as a hexagon while
     # the blue running surface inside stays visible, as painted.
     angle = -.6 * math.atan2(to_cam.z, -to_cam.y)
-    return Matrix.Translation(c) @ Matrix.Rotation(angle, 4, 'X') @ Matrix.Translation(-c), angle
+    # V6: the painting sees the tube three-quarter on, its depth receding to
+    # the right; yaw it so the green outer shell and tube thickness show.
+    yaw = math.radians(h.get('yaw_deg', 0.0))
+    return (Matrix.Translation(c) @ Matrix.Rotation(yaw, 4, 'Z') @ Matrix.Rotation(angle, 4, 'X')
+            @ Matrix.Translation(-c)), angle
 
 
 def in_hex(data, p):
@@ -517,10 +564,10 @@ def build_pillars(data, pal):
     solids = [(item['center'], max(item['size']) / 2) for item in data['terraces'] + data['islands']]
     placed = []
     for k in range(400):
-        if len(placed) >= 24:
+        if len(placed) >= 34:   # V6: the painting's centre is full of checker columns
             break
-        x = -36 + rnd('pillar_x', k) * 156
-        y = 66 + rnd('pillar_y', k) * 180
+        x = -36 + rnd('pillar_x', k) * 226
+        y = 60 + rnd('pillar_y', k) * 180
         w = 7 + rnd('pillar_w', k) * 8
         if any(math.dist((x, y), c) < r + w * .7 + 4 for c, r in solids + placed):
             continue
@@ -532,6 +579,43 @@ def build_pillars(data, pal):
         soften(mesh('pillar_%02d' % len(placed), v, f, [pal['grass'], pal['cliff'], pal['underside']], m), .7)
         if rnd('pillar_palm', k) > .5:
             palm('pillar_palm_%02d' % len(placed), x, y, top, 9 + 5 * rnd('pp', k), pal)
+        placed.append(((x, y), w / 2))
+    return len(placed)
+
+
+def build_void_islands(data, pal):
+    """V6: the painting's lower right is a cloud void studded with many small
+    floating checker islands (palms, springs, falls). Decorative only: no
+    route, walkway or collision uses them."""
+    solids = [(item['center'], max(item['size']) / 2) for item in data['terraces'] + data['islands']]
+    route_pts = [p for r in data['routes'] for p in r['points']]
+    placed = []
+    for k in range(600):
+        if len(placed) >= 14:
+            break
+        x = 40 + rnd('void_x', k) * 175
+        y = 60 + rnd('void_y', k) * 75
+        w = 9 + rnd('void_w', k) * 10
+        if not in_void(x, y):
+            continue
+        if any(math.dist((x, y), c) < r + w * .6 + 5 for c, r in solids + placed):
+            continue
+        if any(math.dist((x, y), p[:2]) < w * .6 + 6 for p in route_pts):
+            continue
+        top = -12 + rnd('void_top', k) * 30
+        depth = 22 + rnd('void_depth', k) * 18
+        poly = geo.organic_footprint(x, y, w, w * (.75 + .4 * rnd('void_d', k)),
+                                     seed=k * 37 + 11, segments=18, roughness=.15)
+        v, f, m = geo.floating_island(poly, top, min(11.0, depth * .5), depth)
+        mesh('void_island_%02d' % len(placed), v, f,
+             [pal['grass'], pal['cliff'], pal['underside'], pal['underside']], m)
+        if rnd('void_palm', k) > .45:
+            palm('void_island_palm_%02d' % len(placed), x, y, top, 8 + 5 * rnd('vp', k), pal)
+        if rnd('void_fall', k) > .7:
+            mesh('void_island_fall_%02d' % len(placed),
+                 [(x - 2.5, y - w * .45, top - 1), (x + 2.5, y - w * .45, top - 1),
+                  (x + 3, y - w * .45 - 1, top - depth), (x - 3, y - w * .45 - 1, top - depth)],
+                 [(3, 2, 1, 0)], [pal['falls']])
         placed.append(((x, y), w / 2))
     return len(placed)
 
@@ -561,9 +645,11 @@ def build_hex(data, pal):
     for k in range(9):
         a = math.pi * .15 + math.pi * 1.3 * k / 8
         pos = matrix @ Vector((cx + inner * math.sin(a), cy - h['depth'] * .2, cz - inner * math.cos(a)))
+        ring_rot = (Matrix.Rotation(math.radians(h.get('yaw_deg', 0.0)), 3, 'Z')
+                    @ Matrix.Rotation(math.pi / 2 + angle, 3, 'X')).to_euler()
         prim('torus', 'hex_ring_%d' % k, tuple(pos),
              pal['gold'], major_radius=1.6, minor_radius=.36,
-             rotation=(math.pi / 2 + angle, 0, 0), major_segments=16, minor_segments=6)
+             rotation=tuple(ring_rot), major_segments=16, minor_segments=6)
 
 
 def build_village(data, pal):
@@ -586,13 +672,17 @@ def build_village(data, pal):
                by + math.sin(a) * t['canopy_radius'] * .5, top + 4 + (k % 2) * 6)
         tube(t['id'] + '_branch_%d' % k, [start, end], pal['bark'], 2.0)
         branches.append(end)
-    crown = [(bx, by + 6, top + 8, t['canopy_radius'] * .55, 1.25, 1.0, .7, 0)]
+    # V6: the painted crown spreads BEHIND and above the huts (which stay in
+    # front, fully readable); it is pushed back along +Y and made smaller.
+    back = t['canopy_radius'] * .5
+    cr = t['canopy_radius'] * .8
+    crown = [(bx, by + back, top + 12, cr * .55, 1.35, 1.0, .65, 0)]
     for k, (x, y, z) in enumerate(branches):
-        crown.append((x, y, z + 2, t['canopy_radius'] * (.30 + .06 * (k % 3)), 1.2, 1.0, .75, k % 2))
+        crown.append((x, y + back * .8, z + 6, cr * (.30 + .06 * (k % 3)), 1.2, 1.0, .7, k % 2))
     for k in range(14):
         a = math.tau * k / 14
-        crown.append((bx + math.cos(a) * t['canopy_radius'] * .6, by + 8 + math.sin(a) * t['canopy_radius'] * .45,
-                      top + 12 + (k % 3) * 3, t['canopy_radius'] * .24, 1.1, 1.0, .85, (k + 1) % 2))
+        crown.append((bx + math.cos(a) * cr * .7, by + back + math.sin(a) * cr * .4,
+                      top + 14 + (k % 3) * 3, cr * .24, 1.1, 1.0, .8, (k + 1) % 2))
     leafy_field(t['id'] + '_canopy', crown, [pal['canopy'], pal['canopy_light']])
 
     # Real woody construction replaces the previous six pencil-thin 40m
@@ -661,7 +751,7 @@ def build_village(data, pal):
         # Shallow, uneven layered eaves visually integrate with the giant
         # canopy: the old two stacked cones read as an umbrella from afar.
         seed = sum((k+1)*ord(ch) for k,ch in enumerate(hut['id']))
-        v, f, m = geo.treehouse_thatch_roof(x, y, roof_z, s, seed=seed)
+        v, f, m = geo.treehouse_thatch_roof(x, y, roof_z, s, seed=seed, pitch=2.3)
         mesh(hut['id'] + '_thatch_roof', v, f,
              [pal['thatch'], pal['thatch_shadow'], pal['thatch_highlight']], m)
         for k in range(8):
@@ -674,7 +764,7 @@ def build_village(data, pal):
             prim('cylinder', hut['id'] + '_upper_walls', (x, y, roof_z + s * .55), pal['hut_wall'],
                  vertices=10, radius=s * .38, depth=s * .4)
             v, f, m = geo.treehouse_thatch_roof(
-                x, y, roof_z + s * .79, s * .65, seed=seed+17)
+                x, y, roof_z + s * .79, s * .65, seed=seed+17, pitch=2.3)
             mesh(hut['id'] + '_upper_roof', v, f,
                  [pal['thatch'], pal['thatch_shadow'], pal['thatch_highlight']], m)
         prim('cube', hut['id'] + '_door', (x, y - s * .6, z + s * .25), pal['dark'],
@@ -1084,6 +1174,12 @@ def surface_top(data, x, y):
     return None
 
 
+def in_void(x, y):
+    """V6: the painting's open cloud/haze void spans the centre AND the
+    lower right (under the floating islands), not only the sky bridges."""
+    return (-40 < x < 125 and 62 < y < 250) or (40 < x < 215 and 60 < y < 135)
+
+
 def build_vegetation(data, pal):
     palms = 0
     for item in data['terraces'] + data['islands']:
@@ -1123,17 +1219,25 @@ def build_vegetation(data, pal):
     jungle = []
     step = 9
     for gx in range(-260, 300, step):
-        for gy in range(-90, 360, step):
-            if -40 < gx < 125 and 62 < gy < 250:
+        for gy in range(-90, 380, step):
+            if gy > 300 and gx > -60:   # V6: open horizon except the painted back-left forest
+                continue
+            if in_void(gx, gy):
                 continue
             j = rnd('jungle', gx * 1000 + gy)
+            back_left = gx < -60 and gy > 200
+            # V6: the painted back-left forest rises as dark hills to the horizon.
+            rise = min(22.0, max(0.0, gy - 200) * .2) if back_left else 0.0
             jungle.append((gx + (j - .5) * 6, gy + (rnd('jy', gx + gy * 7) - .5) * 6,
-                           JUNGLE_Z + j * 9, 5 + j * 4, 1.0, 1.0, .85, int(j * 10) % 2))
-    leafy_field('jungle_canopy', jungle, [pal['jungle'], pal['jungle_light']])
+                           JUNGLE_Z + j * 9 + rise, 5 + j * 4, 1.0, 1.0, .85,
+                           2 if gy > 180 else int(j * 10) % 2))
+    # V6: far jungle (behind the village and canyon) is the painting's deep
+    # shadowed green; only the near jungle is sunlit.
+    leafy_field('jungle_canopy', jungle, [pal['jungle'], pal['jungle_light'], pal['canopy']])
     for k in range(36):
         x = -250 + rnd('jpx', k) * 540
         y = -80 + rnd('jpy', k) * 420
-        if -40 < x < 125 and 62 < y < 250:
+        if in_void(x, y):
             continue
         palm('jungle_palm_%02d' % k, x, y, JUNGLE_Z + 4, 18 + 10 * rnd('jph', k), pal)
         palms += 1
@@ -1144,11 +1248,11 @@ def build_vegetation(data, pal):
     for gx in range(-44, 130, 11):
         for gy in range(58, 256, 11):
             j = rnd('underbridge_jungle', gx * 1009 + gy)
-            if j < .14:
+            if j < .8:       # V6: sparse, deep jungle so the haze reads as void
                 continue
             understorey.append((gx + (j - .5) * 5,
                                gy + (rnd('underjy', gx + gy * 7) - .5) * 5,
-                               JUNGLE_Z - 8 + j * 8, 3.8 + j * 2.0,
+                               JUNGLE_Z - 22 + j * 8, 3.8 + j * 2.0,
                                1.25, 1.2, .7, int(j * 9) % 2))
     leafy_field('underbridge_jungle_canopy', understorey,
                 [pal['jungle'], pal['jungle_light']])
@@ -1164,22 +1268,27 @@ def build_vegetation(data, pal):
         for i in data['islands'] if i['region'] == 'sky_bridges'
     ]
     sea = []
-    for gx in range(-44, 130, 8):
-        for gy in range(58, 256, 8):
+    for gx in range(-44, 216, 8):
+        for gy in range(60, 256, 8):
+            if not in_void(gx, gy):
+                continue
             j = rnd('sea', gx * 997 + gy)
-            if j < .91:
+            if j < .94:
                 continue
             x, y = gx + (j - .5) * 5, gy + (rnd('sy', gx + gy) - .5) * 5
             if any(math.hypot(x-a, y-b) < rad for a,b,rad in sky_landing_clearance):
                 continue
-            sea.append((x, y, CLOUD_SEA_Z + j * 4,
-                        4.5 + j * 1.0, 1.7, 1.5, .23, 0))
-            if rnd('sea_puff', gx * 31 + gy * 17) > .91:
-                sea.append((x + 2.2, y + 1.5, CLOUD_SEA_Z + j * 4 + 1.0,
-                            2.2, 1.5, 1.2, .22, 0))
+            # V6: billowing cumulus clusters (not flat white discs), lower in
+            # the void so the aerial haze tints them blue like the painting.
+            base_z = CLOUD_SEA_Z - 10 + j * 4
+            sea.append((x, y, base_z, 4.0 + j * 1.2, 1.6, 1.4, .55, 0))
+            for q in range(3):
+                a = rnd('sea_q', gx * 13 + gy * 7 + q) * math.tau
+                sea.append((x + math.cos(a) * 3.6, y + math.sin(a) * 3.0, base_z + 1.2,
+                            2.4 + rnd('sea_r', gx + gy + q), 1.2, 1.1, .7, 0))
     blob_field('cloud_sea', sea, [pal['cloud']], 2)
     # Deep painted-blue void below the cloud banks (the painting's centre).
-    poly = geo.rounded_rect(42, 150, 220, 260, 30)
+    poly = geo.rounded_rect(72, 140, 290, 280, 30)
     v, f, m = geo.prism(poly, -78, -80)
     mesh('sky_abyss', v, f, [pal['abyss']] * 3, m)
     return palms
@@ -1201,8 +1310,10 @@ def build_backdrop(data, pal):
     panel.data.materials.append(pal['sky_panel'])
     panel['stage_role'] = 'concept_v4_visual_only'
     panel.visible_shadow = False
-    v, f, m = geo.mountain_range(-560, 620, 470, -118, 26, seed=11, scale=.45)
-    mesh('backdrop_mountains', v, f, [pal['mountain'], pal['snow']], m)
+    # V6: one continuous jagged snowy range (ridged heightfield), as painted,
+    # replacing the row of separate low-poly cones.
+    v, f, m = geo.mountain_heightfield(-760, 860, 450, 590, -125, 135, nx=160, ny=20, seed=11)
+    mesh('backdrop_mountains', v, f, [pal['mountain'], pal['snow']], m, smooth=True)
     hills = []
     for k in range(64):
         x = -520 + k * 18
@@ -1380,6 +1491,7 @@ def setup_world(data):
     sun = bpy.context.object
     sun.name = 'ART_Sun'
     sun.data.energy = 4.2
+    sun.data.color = (1.0, .92, .76)   # V6: warm painted sunlight (yellow-green grass)
     sun.data.angle = math.radians(8)
     sun.rotation_euler = (math.radians(38), math.radians(-22), math.radians(-30))
     scene = bpy.context.scene
@@ -1396,7 +1508,6 @@ def setup_world(data):
     # In that environment render raw samples; the Mac's Blender build keeps
     # its normal denoiser. Both legacy scene.cycles and current view-layer
     # switches must be handled for Blender 3.x/4.x/5.x compatibility.
-    import os
     disable_denoiser = os.environ.get('JADE_DISABLE_DENOISER') == '1'
     try:
         scene.cycles.use_denoising = not disable_denoiser
@@ -1456,6 +1567,7 @@ def create_cameras(data):
 
 
 # ---------------------------------------------------------------- review
+MANIFEST_DATA = None
 def load_pixels(path):
     import numpy as np
     image = bpy.data.images.load(str(path), check_existing=False)
@@ -1502,14 +1614,30 @@ def review(out, render_path):
     height = 640
     left, right = fit(concept, height), fit(render, height)
     gap = np.ones((height, 12, 3), dtype=np.float32)
-    combined = np.concatenate((left, gap, right), axis=1)
+    blend = (left + right) * .5     # 50% overlay: misplaced shapes show as ghosts
+    combined = np.concatenate((left, gap, right, gap, blend), axis=1)
     rgba = np.concatenate((combined, np.ones((*combined.shape[:2], 1), dtype=np.float32)), axis=2)
     img = bpy.data.images.new('jade_v4_compare', combined.shape[1], combined.shape[0], alpha=False)
     img.pixels.foreach_set(rgba.ravel())
     img.filepath_raw = str(out / 'jade-gully-v4-compare.png')
     img.file_format = 'PNG'
     img.save()
+    # V6 measured fidelity (tools/score_jade_concept.py). Images are bottom-up
+    # in Blender; flip them to top-down like the annotation.
+    ann = score.load_annotation()
+    measured, maps = score.full_report(concept[::-1].astype(np.float64), render[::-1].astype(np.float64),
+                                       ann, ann['camera'], MANIFEST_DATA)
+    diff = score.diff_image(*maps)[::-1].astype(np.float32) / 255.0
+    rgba = np.concatenate((diff, np.ones((*diff.shape[:2], 1), dtype=np.float32)), axis=2)
+    img = bpy.data.images.new('jade_v6_class_diff', diff.shape[1], diff.shape[0], alpha=False)
+    img.pixels.foreach_set(rgba.ravel())
+    img.filepath_raw = str(out / 'jade-gully-v6-class-diff.png')
+    img.file_format = 'PNG'
+    img.save()
+    (out / 'concept-v6-score.json').write_text(json.dumps(measured, indent=2) + '\n', encoding='utf-8')
     return {'concept': a, 'render': b, 'family_share_l1_distance': distance,
+            'v6_score': {k: measured[k] for k in ('area_weighted_iou', 'dominant_class_agreement',
+                                                   'keypoint_rms_pct_width', 'gates')},
             'note': 'colour-family shares only; NOT a perceptual or layout match score'}
 
 
@@ -1520,12 +1648,16 @@ def main():
         raise SystemExit('Usage: -- OUTPUT_DIRECTORY')
     out = Path(args[0]).resolve()
     out.mkdir(parents=True, exist_ok=True)
-    data = json.loads(DEFAULT.read_text(encoding='utf-8'))
+    global MANIFEST_DATA
+    data = json.loads(MANIFEST.read_text(encoding='utf-8'))
+    MANIFEST_DATA = data
     report = validate(data)
+    report['manifest'] = str(MANIFEST.relative_to(ROOT)) if MANIFEST.is_relative_to(ROOT) else str(MANIFEST)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     pal = build_palette()
     build_ground(data, pal)
     report['pillars'] = build_pillars(data, pal)
+    report['void_islands'] = build_void_islands(data, pal)
     build_hex(data, pal)
     build_village(data, pal)
     build_walkways(data, pal)
@@ -1542,6 +1674,7 @@ def main():
     (out / 'jade-gully-v5-navigation.json').write_text(
         json.dumps(nav_graph, indent=2) + '\n', encoding='utf-8')
     build_backdrop(data, pal)
+    apply_aerial_haze()
     setup_world(data)
     cams = create_cameras(data)
     hud = build_map_hud(data, pal, cams['map'])
@@ -1574,9 +1707,14 @@ def main():
         bpy.ops.render.render(write_still=True)
         return scene.render.filepath
 
-    import os
     quick = os.environ.get('JADE_V4_QUICK') == '1'   # map, clean + comparison
     map_png = shoot('map', cams['map'], True)
+    if os.environ.get('JADE_V6_SCORE_ONLY') == '1':
+        # Iteration mode: one painting-framed render, score and .blend.
+        report['review'] = review(out, map_png)
+        (out / 'concept-v4-contract.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
+        bpy.ops.wm.save_as_mainfile(filepath=str(out / 'jade_gully_act1_concept_v4.blend'))
+        return
     # Route-only proof: show gold main, historical purple alternatives and
     # cyan new candidates without titles obscuring branch junctions.
     shoot('routes', cams['map'], True)
