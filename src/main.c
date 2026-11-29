@@ -235,7 +235,13 @@ static sat_result_t chase_step(void) {
     const sat_vec3_t eye={0,FX(7)/2,FX(7)};
     const sat_vec3_t target={player.velocity.x*3,FX(1),-FX(3)+player.velocity.z*3};
 #else
+#ifdef XTREME_STAGE_ENTRY_HILLS
+    /* Higher than the classic 5 m so the player sees obstacles and the
+     * terrace edges ahead (owner request). */
+    const sat_vec3_t eye={0,FX(8),FX(10)};
+#else
     const sat_vec3_t eye={0,FX(5),FX(10)};
+#endif
     const sat_vec3_t target={player.velocity.x*4,FX(1),-FX(4)+player.velocity.z*4};
 #endif
     sat_result_t rc=sat_follow_camera3d_set_offsets(&chase,&eye,&target);
