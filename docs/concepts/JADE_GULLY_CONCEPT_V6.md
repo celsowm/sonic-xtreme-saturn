@@ -4,8 +4,8 @@
 concept closer to the approved painting
 [`jade-gully-act1-concept.png`](jade-gully-act1-concept.png). It then builds
 **Entry Hills only** on Saturn. The keypoint gate passes. The layout and colour
-gates **do not pass yet**. The Saturn slice runs in Ymir, and 2 of its 4 cases
-pass the frame-time gate. Mednafen and real hardware have **not** been run.
+gates **do not pass yet**. The Saturn slice passes all four Ymir cases (run 7,
+status `pass`, emulator only). Mednafen and real hardware have **not** been run.
 The SONIC X-TREME logo and characters are not reproduced.
 
 ![V6 compare: painting, render, 50% blend](v6/concept-v6-compare.jpg)
@@ -150,6 +150,8 @@ manifest. Classic and Adventure are unchanged.
 | 3 `f9c533a` | rings as sprites, 10 rings | **34 ms pass** | 51 ms (50, 20/s) | 50 ms |
 | 4 `848b61f` | rear cull 12 m, 7 m cliffs | **34 ms pass** | 50 ms (34, 29.4/s) | 50 ms |
 | 5 `5a674f3` | 8 palms as 2D sprites, monitors dropped (306 tris) | **pass** (30/s, ~275 commands) | fails p95 only (30.0/s, terminal 34 ms) | 50 ms (24.2/s) |
+| 6 `7129cf5` | cull box 40 m side / 70 m ahead | **pass** (~214 commands) | **pass** p95 34 (33, 30/s) | 50 ms: viewer draws whole stage |
+| 7 `c4b1ec9` | debug viewer culls 45 m around its look-at point | **pass** | **pass** p95 34 (33, 30/s, scene 17) | **pass** p95 34 |
 
 Run 4:
 - `idle` and `jump_in_place` pass every gate: about 313 world commands, scene
@@ -163,13 +165,22 @@ measurement.
 
 ![Ymir run 4: idle, entry_run fields 100/140/199](v6/ymir-entry-hills-run4.png)
 
+Run 7 (idle; entry_run fields 100 and 199; debug viewer with the memory page). Palms and rings are sprites:
+
+![Ymir run 7](v6/ymir-entry-hills-run7.png)
+
+Run 7 trade-offs: scenery beyond 70 m ahead or 40 m to the side pops in
+(LibSaturn `world_lod3d` / `world_lod_fade3d` are the planned fix), and the
+debug viewer shows only 45 m around its target.
+
 Visible issues:
 - The SDK draws near-plane-clipped faces in their flat fallback colour (the
   flat green at the bottom of the frame).
 - Cliff strata stretch on large quads.
 - Painter-order overlap at terrace edges.
 
-**Not done:** Mednafen comparison, physical Saturn, ring collection, hills
+**Not done:** Mednafen measurements (the build boots and runs in Mednafen 1.32 for play; no
+timings recorded), physical Saturn, VDP2 cloud and far-jungle layers, distance fade, ring collection, hills
 (dropped for budget), and anything beyond Entry Hills.
 
 ## Commands
