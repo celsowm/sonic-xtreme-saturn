@@ -34,7 +34,9 @@ GOAL_ROUTE_INDEX = 5     # main route station on Entry Upper, end of the slice
 RING_SPACING = 8.0        # m; each ring is one VDP1 sprite quad
 MIN_CELL = 12.0          # m; Ymir run 1 at 9.5 m measured p95 50 ms
 WATERFALL_DROP = 14.0    # painted falls run 40+ m; the slice shows the top
-PALMS = ((-114.0, 14.0), (-70.0, 20.0), (-110.0, 72.0))
+# Palms are 2D: one camera-facing indexed8 sprite quad each (runtime), no mesh.
+PALMS = ((-114.0, 14.0), (-118.0, 42.0), (-72.0, 18.0), (-110.0, 72.0),
+         (-80.0, 100.0), (-28.0, 70.0), (-24.0, 22.0), (-52.0, 96.0))
 
 
 def load(path=MANIFEST):
@@ -166,27 +168,6 @@ def waterfall_mesh(fall, terraces):
     return m
 
 
-def palm_meshes(k, x, y, z):
-    h, r = 7.0, .55
-    trunk, crown = Mesh(f'palm_{k}_trunk_eh_bark'), Mesh(f'palm_{k}_crown_eh_leaves')
-    ring = [(x + r * math.cos(a), y + r * math.sin(a)) for a in (0, 2 * math.pi / 3, 4 * math.pi / 3)]
-    for i in range(3):
-        (ax, ay), (bx, by) = ring[i], ring[(i + 1) % 3]
-        crown_lean = .8
-        trunk.add([(round(ax, 3), round(ay, 3), z), (round(bx, 3), round(by, 3), z),
-                   (round(bx + crown_lean, 3), round(by, 3), z + h),
-                   (round(ax + crown_lean, 3), round(ay, 3), z + h)],
-                  ((ax + bx) / 2 - x, (ay + by) / 2 - y, 0))
-    cx, top = x + .8, z + h
-    rim = [(round(cx + 4.2 * math.cos(a), 3), round(y + 4.2 * math.sin(a), 3), top - .8)
-           for a in (k * .7 + q * math.pi / 2 for q in range(4))]
-    for i in range(4):
-        a, b = rim[i], rim[(i + 1) % 4]
-        crown.add([a, b, (cx, y, top + 1.4)], (0, 0, 1))
-        crown.add([b, a, (cx, y, top - 1.6)], (0, 0, -1))
-    return [trunk, crown]
-
-
 def surface_height(terraces, x, y, slopes=()):
     """Highest walkable top (terrace or ramp) under (x, y), or None."""
     best = None
@@ -224,6 +205,11 @@ def entities(data, terraces):
     inside = lambda p: region[0] <= p[0] <= region[2] and region[1] <= p[1] <= region[3]  # noqa: E731
     for k, p in enumerate(q for q in data['springs'] if inside(q)):
         out.append({'id': f'spring_{k}', 'kind': 'spring', 'position': (p[0], p[1], p[2] + .3)})
+    for k, (x, y) in enumerate(PALMS):
+        z = surface_height(terraces, x, y)
+        if z is None:
+            raise ValueError(f'palm {k} not on a terrace')
+        out.append({'id': f'palm_{k}', 'kind': 'palm', 'position': (x, y, z)})
     for k, p in enumerate(q for q in data['monitors'] if inside(q)):
         out.append({'id': f'monitor_{k}', 'kind': 'prop', 'position': (p[0], p[1], p[2] + .8)})
     return [dict(e, position=tuple(round(c, 3) for c in e['position'])) for e in out]
@@ -239,11 +225,7 @@ def build(data=None, cell=None):
     fixed = [ramp_mesh(s) for s in data['slopes'] if s['region'] == REGION]
     fixed += [m for a in data['arches'] if a['region'] == REGION for m in arch_meshes(a)]
     fixed += [waterfall_mesh(f, terraces) for f in data['waterfalls'] if f['region'] == REGION]
-    for k, (x, y) in enumerate(PALMS):
-        z = surface_height(terraces, x, y)
-        if z is None:
-            raise ValueError(f'palm {k} not on a terrace')
-        fixed += palm_meshes(k, x, y, z)
+
     sizes = [cell] if cell else [c / 2 for c in range(int(MIN_CELL * 2), 41)]
     for size in sizes:
         meshes = list(fixed)

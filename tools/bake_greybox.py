@@ -40,7 +40,8 @@ PALETTE = {
     "meadow": (6, 6),
     "terrace": (7, 7),
 }
-KINDS = ("player_spawn", "ring", "spring", "checkpoint", "enemy", "goal", "camera_anchor", "prop")
+# Appended kinds keep earlier indices stable for existing layouts.
+KINDS = ("player_spawn", "ring", "spring", "checkpoint", "enemy", "goal", "camera_anchor", "prop", "palm")
 
 def fixed(value):
     try:

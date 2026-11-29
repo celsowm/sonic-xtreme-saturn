@@ -50,6 +50,12 @@ class Slice(unittest.TestCase):
         for m in self.meshes:
             self.assertTrue(any(m.name.endswith('_' + s) for s in expected), m.name)
 
+    def test_palms_are_sprites_not_meshes(self):
+        self.assertFalse(any('palm' in m.name for m in self.meshes))
+        self.assertEqual(sum(e['kind'] == 'palm' for e in self.ents), len(eh.PALMS))
+        self.assertIn('palm', baker.KINDS)
+        self.assertEqual(baker.KINDS.index('palm'), 8)    # src/main.c kind 8u
+
     def test_checker_alternates(self):
         names = [m.name for m in self.meshes]
         self.assertTrue(any(n.endswith('_eh_grass_a') for n in names))
@@ -60,7 +66,7 @@ class Slice(unittest.TestCase):
         terraces = [t for t in data['terraces'] if t.get('region') == eh.REGION]
         slopes = [s for s in data['slopes'] if s['region'] == eh.REGION]
         for e in self.ents:
-            if e['kind'] in ('player_spawn', 'goal', 'ring'):
+            if e['kind'] in ('player_spawn', 'goal', 'ring', 'palm'):
                 x, y, z = e['position']
                 top = eh.surface_height(terraces, x, y, slopes)
                 self.assertIsNotNone(top, e['id'])
@@ -99,6 +105,14 @@ class Textures(unittest.TestCase):
         band = tex.RING_BAND * 32
         self.assertTrue(all(palette[band + tex.RING_FIRST_SLOT + k] & 0x8000
                             for k in range(len(tex.RING_COLOURS))))
+
+    def test_palm_sprite_has_transparent_sky_and_trunk_base(self):
+        px = tex.palm_pixels()
+        self.assertEqual(len(px), 64 * 64)
+        self.assertEqual(px[0], 0)
+        self.assertNotEqual(px[63 * 64 + 31], 0)          # trunk reaches the ground
+        self.assertTrue(all(p == 0 or tex.PALM_FIRST_SLOT <= p < 32 for p in px))
+        self.assertGreater(sum(p != 0 for p in px), 600)
 
     def test_deterministic_header(self):
         a = tex.emit(*tex.build()[:3])

@@ -9,7 +9,7 @@
 #include "stage_textures.h"
 #endif
 #ifdef XTREME_STAGE_ENTRY_HILLS
-#include "entry_ring.h"
+#include "entry_sprites.h"
 #include <saturn/render3d.h>
 #include <saturn/vdp2_layers.h>
 #include <saturn/video.h>
@@ -279,7 +279,7 @@ static const uint16_t colors[] = {
 static const uint16_t marker_colors[] = {
     SAT_RGB555(4,12,31), SAT_RGB555(31,26,2), SAT_RGB555(31,4,4),
     SAT_RGB555(3,25,28), SAT_RGB555(22,5,20), SAT_RGB555(31,31,31),
-    SAT_RGB555(13,20,31), SAT_RGB555(18,18,18)
+    SAT_RGB555(13,20,31), SAT_RGB555(18,18,18), SAT_RGB555(5,20,5)
 };
 
 static sat_vec3_t vec(int x, int y, int z) {
@@ -318,6 +318,17 @@ static sat_result_t submit(const sat_quad3_t* q, uint16_t rgb) {
     return sat_scene_submit_quad(&scene,q,&material,0u);
 }
 #ifdef XTREME_STAGE_ADVENTURE
+#ifdef XTREME_STAGE_ENTRY_HILLS
+/* 8 m palm sprite standing on the ground at pos (camera right is +X). */
+static sat_result_t draw_palm(const sat_vec3_t* pos) {
+    const sat_scene3d_material_t* material=xtreme_entry_palm_material();
+    if(!material)return SAT_ERR_INVALID_ARG;
+    sat_quad3_t q;
+    sat_quad3_billboard(&q,pos->x,pos->z,FX(1),0,FX(4),FX(8));
+    for(unsigned k=0;k<4;++k)q.v[k].y+=pos->y;
+    return sat_scene_submit_quad(&scene,&q,material,0u);
+}
+#endif
 static sat_result_t draw_gold_ring(const sat_vec3_t* pos) {
 #ifdef XTREME_STAGE_ENTRY_HILLS
     /* One camera-facing textured sprite, 1.5 m across, centred on the ring
@@ -442,6 +453,13 @@ static sat_result_t draw_stage(void) {
             if(rc!=SAT_OK)return rc;
             continue;
         }
+#ifdef XTREME_STAGE_ENTRY_HILLS
+        if(e->kind==8u) {
+            rc=draw_palm(&p);
+            if(rc!=SAT_OK)return rc;
+            continue;
+        }
+#endif
         /* Other scripted entities have no gameplay mesh yet. Never render
          * the magenta/cyan editor diamonds in the normal Adventure view. */
         if(page==DBG_OFF)continue;
@@ -646,7 +664,7 @@ int main(void) {
     rc=xtreme_stage_textures_init();
     if(rc!=SAT_OK)return fail(rc);
 #ifdef XTREME_STAGE_ENTRY_HILLS
-    rc=xtreme_entry_ring_init();
+    rc=xtreme_entry_sprites_init();
     if(rc!=SAT_OK)return fail(rc);
 #endif
     stage_prepare_bounds();

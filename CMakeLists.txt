@@ -33,7 +33,7 @@ if(XTREME_STAGE_LAYOUT STREQUAL "entry_hills")
         DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/tools/bake_entry_hills_textures.py"
         COMMENT "Baking original Entry Hills indexed8 textures (V6 palette)"
         VERBATIM)
-    target_sources(xtreme PRIVATE src/stage_textures.c src/entry_ring.c
+    target_sources(xtreme PRIVATE src/stage_textures.c src/entry_sprites.c
         "${STAGE_TEXTURE_HEADER}" "${ENTRY_RING_HEADER}")
 elseif(XTREME_STAGE_LAYOUT STREQUAL "adventure")
     target_compile_definitions(xtreme PRIVATE XTREME_STAGE_ADVENTURE=1)
